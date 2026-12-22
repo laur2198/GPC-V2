@@ -1,0 +1,58 @@
+---
+import type { RichBlock } from '../../i18n/richBlocks';
+import { SHOW_PLACEHOLDERS } from '../../data/publishing';
+import EmptyWorkSlot from '../work/EmptyWorkSlot.astro';
+import CtaBox from './CtaBox.astro';
+import RichFunnel from './RichFunnel.astro';
+import RichTable from './RichTable.astro';
+import RichText from './RichText.astro';
+import RichWork from './RichWork.astro';
+// The block vocabulary of the articles and the case stories (i18n/richBlocks.ts), with an even rhythm (the call to action
+// stands further apart). `slot` blocks (labelled empty frames) exist in preview only. `wide` = the opening of a report:
+// its empty frame is a banner.
+interface Props { blocks: readonly RichBlock[]; values?: Record<string, string>; wide?: boolean; eager?: boolean; class?: string }
+const { blocks, values, wide = false, eager = false, class: className = '' } = Astro.props;
+const shown = blocks.filter((b) => !('slot' in b) || SHOW_PLACEHOLDERS);
+---
+<div class={className}>
+  {shown.map((block, i) => (
+    <div class={i === 0 ? '' : 'cta' in block ? 'mt-12' : 'mt-6'}>
+      {'p' in block && <p class="type-body leading-[1.65]"><RichText text={block.p} values={values} /></p>}
+      {'h3' in block && <h3 class="type-h3 max-w-[28ch] pt-4">{block.h3}</h3>}
+      {'list' in block && (
+        <ul class="type-body space-y-3.5">
+          {block.list.map((item) => <li class="relative pl-7"><span aria-hidden="true" class="absolute left-0 top-[0.62em] h-2.5 w-2.5 bg-terracotta"></span><RichText text={item} values={values} /></li>)}
+        </ul>
+      )}
+      {'steps' in block && (
+        <ol class="type-body space-y-5">
+          {block.steps.map((item, n) => (
+            <li class="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-2">
+              <span aria-hidden="true" class="type-figure pt-1 text-[2rem] text-terracotta [.bg-sand_&]:text-ink">{String(n + 1).padStart(2, '0')}</span>
+              <span><RichText text={item} values={values} /></span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {'points' in block && (
+        <ol class="border-t border-ink">
+          {block.points.map((point, n) => (
+            <li class="grid gap-x-5 gap-y-2 border-b border-line py-6 last:border-ink sm:grid-cols-[4rem_minmax(0,1fr)]">
+              <span aria-hidden="true" class="type-figure text-[2.5rem] text-terracotta sm:pt-1">{String(n + 1).padStart(2, '0')}</span>
+              <div>
+                <p class="text-balance font-display text-[1.375rem] font-medium leading-[1.15] md:text-[1.625rem]">{point.title}</p>
+                <p class="type-body mt-2"><RichText text={point.text} values={values} /></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      {'table' in block && <RichTable table={block.table} />}
+      {'funnel' in block && <RichFunnel funnel={block.funnel} />}
+      {'work' in block && <RichWork ids={block.work} eager={eager} />}
+      {'slot' in block && <EmptyWorkSlot wide label={block.slot.label} note={block.slot.note} class={wide ? 'aspect-[5/2] min-h-[11rem] w-full' : 'aspect-[16/9] min-h-[11rem] w-full'} />}
+      {'note' in block && <p class="max-w-[66ch] border-l-[3px] border-ink bg-sand px-5 py-4 text-lg leading-[1.6] text-ink [.bg-sand_&]:bg-paper"><RichText text={block.note} values={values} /></p>}
+      {'cta' in block && <CtaBox text={block.cta} />}
+    </div>
+  ))}
+</div>

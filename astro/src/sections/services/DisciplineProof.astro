@@ -1,0 +1,30 @@
+---
+import BrowserFrame from '../../components/work/BrowserFrame.astro';
+import EmptyWorkSlot from '../../components/work/EmptyWorkSlot.astro';
+import WorkImage from '../../components/work/WorkImage.astro';
+import type { Discipline } from '../../data/disciplines';
+import { fill } from '../../data/figures';
+import { getShot } from '../../data/work';
+import { i18n } from '../../i18n/astro';
+// What stands next to a line of the Cuprins: the real work. The pilot's figure (content.pilot), a real screenshot of a
+// published client site, or a LABELLED empty frame (preview only). Never an AI or stock picture.
+interface Props { discipline: Discipline }
+const { discipline } = Astro.props;
+const { m } = i18n(Astro.currentLocale);
+const copy = m.pages.services.lines;
+const proof = discipline.proof;
+const [visits, budget] = m.content.pilot.metrics;
+const shot = proof.kind === 'shot' ? getShot(proof.shot) : undefined;
+---
+{proof.kind === 'pilot' && (
+  <div class="flex items-baseline gap-4 bg-sand px-5 py-4">
+    <span class="font-display text-[3.5rem] font-medium leading-none tabular-nums text-terracotta">{visits.value}</span>
+    <span class="text-lg leading-snug">{fill(copy.pilotLine, { budget: budget.value })}<span class="source block">{copy.pilotSource}</span></span>
+  </div>
+)}
+{shot && (
+  <BrowserFrame domain={shot.domain} class="max-h-[12rem]">
+    <WorkImage shot={shot} alt={m.content.work[shot.id].alt} sizes="(min-width: 1024px) 30vw, 100vw" />
+  </BrowserFrame>
+)}
+{proof.kind === 'slot' && <EmptyWorkSlot label={copy.slots[proof.slot].label} note={copy.slots[proof.slot].note} class="h-28 md:h-32" />}

@@ -1,130 +1,162 @@
 ---
+// Despre ("Editorial", /despre/): cream hero with the author's fact sheet → sand letter (portrait frame bleeding left in
+// preview; text alone in production until the real photos exist) → cream story of the two names → sand roles → cream
+// values → sand languages → cream Brașov → the global closing band. letter.quote is the founder's exact sentence.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import CTA from '../components/CTA.astro';
-import { type Locale, t, localizedPath } from '../utils/i18n';
+import Card from '../components/Card.astro';
+import PageHero from '../components/PageHero.astro';
+import ArrowLink from '../components/ui/ArrowLink.astro';
+import Button from '../components/ui/Button.astro';
+import Folio from '../components/ui/Folio.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import EmptyWorkSlot from '../components/work/EmptyWorkSlot.astro';
+import { SHOW_PLACEHOLDERS } from '../data/publishing';
+import { site } from '../data/site';
+import { i18n } from '../i18n/astro';
+import { localize, paths } from '../paths';
 
-const locale: Locale = 'ro';
-
-interface AboutCopy {
-  meta: { title: string; description: string };
-  h1: string;
-  subHeadline: string;
-  section1: { title: string; p1: string; p2: string; p3: string };
-  section2: {
-    title: string;
-    belief1: { title: string; body: string };
-    belief2: { title: string; body: string };
-    belief3: { title: string; body: string };
-    belief4: { title: string; body: string };
-  };
-  section3: { title: string; p1: string; p3: string; p4: string };
-  section4: { title: string; bg1: string; bg2: string; bg3: string; bg4: string };
-  section5: { title: string; body: string; cta: string };
-}
-const about = t<AboutCopy>(locale, 'about');
-const breadcrumbs = [{ name: 'Despre', href: localizedPath(locale, '/despre') }];
-
-const beliefs = [about.section2.belief1, about.section2.belief2, about.section2.belief3, about.section2.belief4];
-const howWork = [about.section3.p1, about.section3.p3, about.section3.p4];
-const background = [about.section4.bg1, about.section4.bg2, about.section4.bg3, about.section4.bg4];
+const { lang, t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.about;
+const booking = localize(lang, site.bookingHref);
+const facts = [
+  { term: copy.hero.facts.nameLabel, value: copy.hero.facts.name },
+  { term: copy.hero.facts.roleLabel, value: copy.hero.facts.role },
+  { term: copy.hero.facts.cityLabel, value: copy.hero.facts.city },
+  { term: copy.hero.facts.languagesLabel, value: m.pages.home.hero.languages },
+  { term: copy.hero.facts.hoursLabel, value: t('footer.hours') },
+];
+const valueIcons = ['handshake', 'eye', 'pen-tool'] as const;
+const L = copy.letter;
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: copy.title,
+  mainEntity: { '@id': 'https://greenpheonixconcept.com/despre#person' },
+};
 ---
 
-<BaseLayout title={about.meta.title} description={about.meta.description} locale={locale} breadcrumbs={breadcrumbs}>
-  <Hero locale={locale} variant="compact" title={about.h1} subtitle={about.subHeadline} />
+<BaseLayout title={copy.meta.title} description={copy.meta.description} locale="ro" breadcrumbs={[{ name: t('nav.about'), href: localize(lang, paths.about) }]} jsonLd={[personSchema]}>
+  <PageHero breadcrumbs={[{ label: t('nav.about') }]} eyebrow={copy.hero.eyebrow} title={copy.title} folio={{ n: 1, label: copy.folio }}>
+    <Fragment slot="lead">{copy.hero.lead}</Fragment>
+    <Fragment slot="actions">
+      <Button href={booking}>{copy.hero.primary}</Button>
+      <Button href={localize(lang, paths.process)} variant="outline" arrow={false}>{copy.hero.secondary}</Button>
+    </Fragment>
+    <div slot="aside">
+      <p class="kicker mb-3">{copy.hero.factsLabel}</p>
+      <dl class="border-t-[3px] border-ink">
+        {facts.map((fact) => (
+          <div class="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-b border-line py-3.5">
+            <dt class="kicker">{fact.term}</dt>
+            <dd class="text-lg leading-snug tabular-nums">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </PageHero>
 
-  <!-- Section 1 — Why Green Pheonix exists -->
-  <section class="reveal border-t border-gpc-border bg-gpc-white">
-    <div class="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-12">
-      <aside class="lg:col-span-4">
-        <div class="border border-gpc-border bg-gpc-card/30 p-2">
-          <img
-            src="/founder.webp"
-            alt="Laurentiu Bogdan, fondator Green Pheonix"
-            width="533"
-            height="800"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="aspect-[4/5] w-full object-cover grayscale"
-          />
-        </div>
-        <div class="mt-4 border-l-2 border-gpc-green pl-4">
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-gpc-green">FOUNDER</p>
-          <p class="mt-1 font-display text-xl text-gpc-ink">Laurentiu Bogdan</p>
-          <p class="mt-1 font-mono text-xs text-gpc-ink/60">Brașov · Brand &amp; Performance</p>
-        </div>
-      </aside>
-
-      <div class="space-y-5 lg:col-span-8">
-        <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">// {about.section1.title}</p>
-        <h2 class="font-display text-3xl text-gpc-ink md:text-4xl">{about.section1.title}</h2>
-        <p class="font-sans text-base leading-relaxed text-gpc-ink/85">{about.section1.p1}</p>
-        <p class="font-sans text-base leading-relaxed text-gpc-ink/85">{about.section1.p2}</p>
-        <p class="font-sans text-base leading-relaxed text-gpc-ink/85">{about.section1.p3}</p>
+  <section aria-labelledby="about-letter-title" class="relative bg-sand">
+    <Folio n={2} label={L.folio} class="top-14" />
+    <div class:list={SHOW_PLACEHOLDERS ? 'mx-auto grid max-w-[2000px] lg:grid-cols-12 lg:items-stretch lg:gap-x-6' : 'container-site grid lg:grid-cols-12 lg:gap-x-6'}>
+      {SHOW_PLACEHOLDERS && (
+        <figure class="lg:col-span-5 lg:flex lg:flex-col">
+          <EmptyWorkSlot label={L.portraitLabel} note={L.portraitNote} class="aspect-[4/3] border-x-0 border-t-0 lg:aspect-auto lg:min-h-[34rem] lg:flex-1 lg:border-y-0 lg:border-l-0" />
+          <figcaption class="source px-5 py-3 sm:px-8 md:px-14 lg:px-0 lg:pl-[6%]">{L.portraitCaption}</figcaption>
+        </figure>
+      )}
+      <div class:list={SHOW_PLACEHOLDERS ? 'px-5 py-10 sm:px-8 md:px-14 md:py-14 lg:col-span-6 lg:col-start-7 lg:px-0 lg:py-16 lg:pr-[6%]' : 'py-14 md:py-20 lg:col-span-8 lg:col-start-3'}>
+        <p class="kicker">{L.eyebrow}</p>
+        <h2 id="about-letter-title" class="type-h2 mt-3 max-w-[16ch]">{L.title}</h2>
+        <blockquote class="mt-7 max-w-[24ch] text-balance font-display text-[1.875rem] font-medium italic leading-[1.2] md:text-[2.5rem]">„{L.quote}”</blockquote>
+        <div class="mt-7 space-y-5">{L.paragraphs.map((para) => <p class="type-body">{para}</p>)}</div>
+        <p class="mt-6 font-display text-[2rem] font-medium italic leading-none">{L.signature}</p>
+        <div class="mt-8"><Button href={booking}>{L.cta}</Button></div>
       </div>
     </div>
   </section>
 
-  <!-- Section 2 — The four core beliefs -->
-  <section class="reveal border-t border-gpc-border bg-gpc-card/10">
-    <div class="mx-auto max-w-7xl px-6 py-20">
-      <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">// CREDO</p>
-      <h2 class="mt-3 font-display text-3xl text-gpc-ink md:text-4xl">{about.section2.title}</h2>
-      <div class="mt-12 grid gap-6 md:grid-cols-2">
-        {beliefs.map((b, i) => (
-          <article class="border border-gpc-border bg-gpc-white p-6 transition-colors duration-300 hover:border-gpc-green md:p-8">
-            <div class="flex items-baseline gap-3">
-              <span class="font-mono text-sm uppercase tracking-[0.3em] text-gpc-green">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span aria-hidden="true" class="font-mono text-xs text-gpc-ink/30">/</span>
-            </div>
-            <h3 class="mt-3 font-mono text-sm font-bold uppercase tracking-[0.15em] text-gpc-ink">
-              {b.title}
-            </h3>
-            <p class="mt-4 font-sans text-base leading-relaxed text-gpc-text-secondary">{b.body}</p>
-          </article>
-        ))}
+  <Section tone="paper" labelledBy="about-name-title" folio={{ n: 3, label: copy.name.folio }}>
+    <div class="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+      <div class="reveal lg:col-span-4">
+        <p class="kicker">{copy.name.eyebrow}</p>
+        <h2 id="about-name-title" class="type-h2 mt-3 max-w-[12ch]">{copy.name.title}</h2>
+      </div>
+      <div class="lg:col-span-7 lg:col-start-6">
+        <ol aria-label={copy.name.listLabel} class="border-t-[3px] border-ink">
+          {copy.name.items.map((item, i) => (
+            <li class="reveal grid gap-x-8 gap-y-3 border-b border-line py-8 md:grid-cols-[minmax(0,19rem)_1fr] md:py-10" style={`--reveal-delay: ${i * 80}ms`}>
+              <div>
+                <p class="type-figure break-words text-[clamp(2.5rem,1.9rem+2.2vw,3.5rem)] leading-[1.02] text-terracotta" lang={i === 0 ? 'it' : undefined}>{item.word}</p>
+                <p class="source mt-2">{item.gloss}</p>
+              </div>
+              <p class="type-body">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="reveal mt-8 max-w-[26ch] text-balance font-display text-[1.625rem] font-medium italic leading-[1.2] md:text-[2rem]">{copy.name.closing}</p>
       </div>
     </div>
-  </section>
+  </Section>
 
-  <!-- Section 3 — How I work -->
-  <section class="reveal border-t border-gpc-border bg-gpc-white">
-    <div class="mx-auto max-w-4xl px-6 py-20">
-      <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">// {about.section3.title}</p>
-      <h2 class="mt-3 font-display text-3xl text-gpc-ink md:text-4xl">{about.section3.title}</h2>
-      <div class="mt-8 space-y-5">
-        {howWork.map((p) => (
-          <p class="font-sans text-base leading-relaxed text-gpc-ink/85">{p}</p>
-        ))}
+  <Section tone="sand" space="sm" labelledBy="about-roles-title" folio={{ n: 4, label: copy.roles.folio }}>
+    <SectionHeader id="about-roles-title" eyebrow={copy.roles.eyebrow} title={copy.roles.title} intro={copy.roles.intro} />
+    <ol aria-label={copy.roles.listLabel} class="border-t-[3px] border-ink">
+      {copy.roles.items.map((item, i) => (
+        <li class="reveal grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2 border-b border-ink/25 py-5 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1.1fr)_auto] md:gap-x-6 md:py-6" style={`--reveal-delay: ${i * 60}ms`}>
+          <span aria-hidden="true" class="type-figure text-[2.5rem] text-terracotta md:text-[3.25rem]">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="type-h3 !text-[1.625rem]">{item.role}</h3>
+          <p class="col-start-2 text-lg leading-[1.5] text-muted md:col-start-auto">{item.note}</p>
+          <p class="col-start-2 w-fit border border-ink px-3 py-1 font-mono text-sm font-medium uppercase tracking-[0.08em] md:col-start-auto">{copy.roles.name}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="reveal mt-8 max-w-[40ch] text-balance font-display text-[1.625rem] font-medium italic leading-[1.2] md:text-[2rem]">{copy.roles.footnote}</p>
+  </Section>
+
+  <Section tone="paper" space="sm" labelledBy="about-values-title" folio={{ n: 5, label: copy.values.folio }}>
+    <SectionHeader id="about-values-title" eyebrow={copy.values.eyebrow} title={copy.values.title} />
+    <ul class="grid gap-6 md:grid-cols-3">
+      {copy.values.items.map((item, i) => (
+        <li class="reveal" style={`--reveal-delay: ${i * 80}ms`}><Card icon={valueIcons[i]} eyebrow={String(i + 1).padStart(2, '0')} title={item.title} text={item.text} /></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section tone="sand" labelledBy="about-languages-title" folio={{ n: 6, label: copy.languages.folio }}>
+    <SectionHeader id="about-languages-title" eyebrow={copy.languages.eyebrow} title={copy.languages.title} intro={copy.languages.intro}>
+      <ArrowLink slot="action" href={localize(lang, paths.process)} tone="ink">{copy.languages.cta}</ArrowLink>
+    </SectionHeader>
+    <ul aria-label={copy.languages.listLabel} class="grid border-t-[3px] border-ink md:grid-cols-3">
+      {copy.languages.items.map((item, i) => (
+        <li class="reveal border-b border-ink/25 py-8 md:border-b-0 md:py-10 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-ink/25 md:[&:not(:first-child)]:pl-8 md:[&:not(:last-child)]:pr-8" style={`--reveal-delay: ${i * 90}ms`}>
+          <p aria-hidden="true" class="type-figure text-[clamp(5rem,3.2rem+6vw,9rem)] leading-none text-terracotta">{item.code}</p>
+          <h3 lang={item.code.toLowerCase()} class="type-h3 mt-5 !text-[1.625rem]">{item.name}</h3>
+          <p class="mt-3 max-w-[34ch] text-lg leading-[1.55] text-muted">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section tone="paper" labelledBy="about-studio-title" folio={{ n: 7, label: copy.studio.folio }}>
+    <div class="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+      <div class:list={['reveal', SHOW_PLACEHOLDERS ? 'lg:col-span-4 lg:pr-6' : 'lg:col-span-8']}>
+        <p class="kicker">{copy.studio.eyebrow}</p>
+        <h2 id="about-studio-title" class="type-h2 mt-3 max-w-[14ch]">{copy.studio.title}</h2>
+        <p class="type-body mt-6 text-muted">{copy.studio.text}</p>
       </div>
+      {SHOW_PLACEHOLDERS && (
+        <Fragment>
+          <figure class="reveal lg:col-span-5 lg:col-start-5" style="--reveal-delay: 80ms">
+            <EmptyWorkSlot label={copy.studio.citySlot} note={copy.studio.cityNote} class="aspect-[4/3]" />
+            <figcaption class="source mt-3">{copy.studio.cityCaption}</figcaption>
+          </figure>
+          <figure class="reveal lg:col-span-3 lg:mt-24" style="--reveal-delay: 160ms">
+            <EmptyWorkSlot label={copy.studio.workSlot} note={copy.studio.workNote} class="aspect-[16/10] sm:aspect-[4/3] lg:aspect-[4/5]" />
+            <figcaption class="source mt-3">{copy.studio.workCaption}</figcaption>
+          </figure>
+        </Fragment>
+      )}
     </div>
-  </section>
-
-  <!-- Section 4 — Background -->
-  <section class="reveal border-t border-gpc-border bg-gpc-card/10">
-    <div class="mx-auto max-w-4xl px-6 py-20">
-      <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">// {about.section4.title}</p>
-      <h2 class="mt-3 font-display text-3xl text-gpc-ink md:text-4xl">{about.section4.title}</h2>
-      <ul class="mt-8 divide-y divide-gpc-border border-y border-gpc-border">
-        {background.map((item, i) => (
-          <li class="flex gap-4 py-5">
-            <span class="font-mono text-sm uppercase tracking-[0.2em] text-gpc-green">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <p class="font-sans text-base leading-relaxed text-gpc-ink/85">{item}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <CTA
-    heading={about.section5.title}
-    subtext={about.section5.body}
-    buttonText={about.section5.cta}
-    buttonLink={localizedPath(locale, '/contact')}
-  />
+  </Section>
 </BaseLayout>

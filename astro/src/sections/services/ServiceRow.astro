@@ -1,0 +1,45 @@
+---
+import PriceCard from '../../components/PriceCard.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import CheckList from '../../components/ui/CheckList.astro';
+import type { Service } from '../../data/services';
+import { site } from '../../data/site';
+import { i18n } from '../../i18n/astro';
+import { localize, paths } from '../../paths';
+// One service inside a line of the Cuprins: title, sentence, what it includes (6 columns), its starting price (4 columns
+// from col 9) read from content.plans; a service without a public price says so and sends to the call. Each row is an
+// anchor target (/servicii/#meta-ads …) and links to its own page.
+interface Props { service: Service }
+const { service } = Astro.props;
+const { lang, m } = i18n(Astro.currentLocale);
+const copy = m.pages.services.list;
+const text = m.content.services[service.id];
+const plan = service.plan ? m.content.plans[service.plan] : undefined;
+const titleId = `service-${service.anchor}`;
+const href = localize(lang, service.to);
+---
+<div id={service.anchor} role="group" aria-labelledby={titleId} class="grid scroll-mt-28 gap-x-6 gap-y-6 border-t border-line py-8 lg:grid-cols-12">
+  <div class="lg:col-span-6 lg:col-start-3">
+    <h4 id={titleId} class="text-balance font-display text-[1.625rem] font-medium leading-[1.12] md:text-[1.875rem]">
+      <a href={href} class="underline decoration-terracotta decoration-[0.06em] underline-offset-[0.16em] hover:decoration-[0.12em]">{text.title}</a>
+    </h4>
+    <p class="mt-3 max-w-[56ch] text-lg leading-[1.55] text-muted">{text.text}</p>
+    <p class="kicker mb-3 mt-6">{copy.includesLabel}</p>
+    <CheckList items={text.includes} />
+    <p class="mt-4"><ArrowLink href={href}>{copy.detailsCta}</ArrowLink></p>
+  </div>
+  <div class="lg:col-span-4 lg:col-start-9">
+    <p class="kicker mb-2">{plan ? copy.startingPrice : copy.price}</p>
+    {plan ? (
+      <PriceCard variant="card" name={plan.name} prefix={plan.prefix} amount={plan.amount} period={plan.period} fineprint={plan.fineprint}>
+        <ArrowLink slot="action" href={localize(lang, paths.pricing)}>{copy.pricingCta}</ArrowLink>
+      </PriceCard>
+    ) : (
+      <div class="flex h-full flex-col border border-ink bg-paper p-6 md:p-7">
+        <p class="font-display text-[1.75rem] font-medium leading-[1.12] md:text-[2rem]">{copy.priceOnCall}</p>
+        <p class="mt-4 text-lg leading-[1.5] text-muted">{copy.priceOnCallText}</p>
+        <div class="mt-auto pt-5"><ArrowLink href={localize(lang, site.bookingHref)}>{copy.callCta}</ArrowLink></div>
+      </div>
+    )}
+  </div>
+</div>

@@ -1,0 +1,154 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import PriceCard from '../../components/PriceCard.astro';
+import ReportCard from '../../components/ReportCard.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import Button from '../../components/ui/Button.astro';
+import CheckList from '../../components/ui/CheckList.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import BrowserFrame from '../../components/work/BrowserFrame.astro';
+import WorkImage from '../../components/work/WorkImage.astro';
+import { fill, formatNumber, speedFigure } from '../../data/figures';
+import { getPost } from '../../data/posts';
+import { services, type ServiceId } from '../../data/services';
+import { site } from '../../data/site';
+import { getShot } from '../../data/work';
+import { i18n } from '../../i18n/astro';
+import { serviceDetails, type ServiceDetailKey } from '../../i18n/ro/serviceDetails';
+import { localize, paths } from '../../paths';
+// One of the five kept service pages, on the Revista system: hero (breadcrumbs, kicker, H1, lead) → for whom (fit / misfit)
+// → approach (numbered ruled rows) → deliverables (cards) → how success is measured (3 columns) → [format] → [the related
+// report, sourced] → starting price (content.plans, or "priced on the call") → the global closing band.
+interface Props { detail: ServiceDetailKey; serviceId: ServiceId; folio: string }
+const { detail, serviceId, folio } = Astro.props;
+const { lang, t, m } = i18n(Astro.currentLocale);
+const s = serviceDetails[detail];
+const service = services.find((x) => x.id === serviceId)!;
+const plan = service.plan ? m.content.plans[service.plan] : undefined;
+const listCopy = m.pages.services.list;
+const audit = m.content.plans.audit.amount;
+const booking = localize(lang, site.bookingHref);
+const format = 'format' in s ? s.format : undefined;
+const kpiIntro = 'intro' in s.kpi ? s.kpi.intro : undefined;
+// The web page shows the sourced report on Ioana Bălan's site speed (the old example named a firm without consent).
+const related = detail === 'webDev';
+const shot = getShot('ioanaDesktop');
+const f = speedFigure;
+const reports = m.pages.home.reports;
+let n = 1;
+const next = () => ++n;
+---
+<PageHero breadcrumbs={[{ label: t('nav.services'), href: localize(lang, paths.services) }, { label: m.content.services[serviceId].title }]} eyebrow={s.eyebrow} title={s.h1} folio={{ n: 1, label: folio }}>
+  <Fragment slot="lead">{s.subHeadline}</Fragment>
+  <Fragment slot="actions">
+    <Button href={booking}>{m.pages.home.hero.primary}</Button>
+    <Button href="#pret" variant="outline" arrow={false}>{m.pages.serviceMetaAds.hero.secondary}</Button>
+  </Fragment>
+</PageHero>
+
+<Section tone="sand" labelledBy="for-who-title" folio={{ n: next(), label: s.forWho.heading }}>
+  <SectionHeader id="for-who-title" title={s.forWho.heading} />
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
+    <div class="reveal border-t-[3px] border-ink pt-5 lg:col-span-7">
+      <h3 class="type-h3 mb-6">{s.forWho.goodTitle}</h3>
+      <CheckList items={s.forWho.good} html />
+    </div>
+    <div class="reveal border-t border-ink pt-5 lg:col-span-4 lg:col-start-9" style="--reveal-delay: 100ms">
+      <h3 class="type-h3 mb-6">{s.forWho.badTitle}</h3>
+      <CheckList items={s.forWho.bad} marker="minus" html />
+    </div>
+  </div>
+</Section>
+
+<Section tone="paper" labelledBy="approach-title" folio={{ n: next(), label: s.approach.eyebrow }}>
+  <SectionHeader id="approach-title" eyebrow={s.approach.eyebrow} title={s.approach.heading} />
+  <ol class="border-t border-ink">
+    {s.approach.points.map((point, i) => (
+      <li class="reveal grid gap-x-6 gap-y-3 border-b border-line py-6 md:grid-cols-12 md:py-7" style={`--reveal-delay: ${i * 60}ms`}>
+        <p aria-hidden="true" class="font-display text-[2.5rem] font-medium leading-none tabular-nums text-terracotta md:col-span-2 md:text-[3rem]">{String(i + 1).padStart(2, '0')}</p>
+        {'title' in point && point.title ? (
+          <Fragment>
+            <h3 class="text-balance font-display text-[1.5rem] font-medium leading-[1.15] md:col-span-4 md:text-[1.75rem]">{point.title}</h3>
+            <p class="type-body md:col-span-6" set:html={point.body} />
+          </Fragment>
+        ) : (
+          <p class="type-body md:col-span-10" set:html={point.body} />
+        )}
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<Section tone="sand" space="sm" labelledBy="deliverables-title" folio={{ n: next(), label: s.deliverables.eyebrow }}>
+  <SectionHeader id="deliverables-title" eyebrow={s.deliverables.eyebrow} title={s.deliverables.heading} />
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {s.deliverables.items.map((item, i) => (
+      <li class="reveal flex flex-col border border-ink bg-paper p-6 md:p-7" style={`--reveal-delay: ${(i % 3) * 80}ms`}>
+        <p class="kicker mb-3">{item.num}</p>
+        <h3 class="text-balance font-display text-[1.625rem] font-medium leading-[1.12] md:text-[1.875rem]">{item.title}</h3>
+        {'bullets' in item && item.bullets && <CheckList items={item.bullets} html class="mt-5 border-t border-ink pt-5 [&_li]:text-base" />}
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<Section tone="paper" labelledBy="kpi-title" folio={{ n: next(), label: s.kpi.eyebrow }}>
+  <SectionHeader id="kpi-title" eyebrow={s.kpi.eyebrow} title={s.kpi.heading} intro={kpiIntro} />
+  <div class="grid gap-10 md:grid-cols-3 md:gap-x-6">
+    {[
+      { title: s.kpi.primaryTitle, items: s.kpi.primary, marker: 'dot' as const, rule: 'border-t-[3px]' },
+      { title: s.kpi.secondaryTitle, items: s.kpi.secondary, marker: 'dot' as const, rule: 'border-t' },
+      { title: s.kpi.avoidTitle, items: s.kpi.avoid, marker: 'minus' as const, rule: 'border-t' },
+    ].map((col, i) => (
+      <div class:list={['reveal border-ink pt-5', col.rule]} style={`--reveal-delay: ${i * 80}ms`}>
+        <h3 class="kicker mb-4">{col.title}</h3>
+        <CheckList items={col.items} marker={col.marker} html />
+      </div>
+    ))}
+  </div>
+</Section>
+
+{format && (
+  <Section tone="sand" labelledBy="format-title" folio={{ n: next(), label: format.eyebrow }}>
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-x-6">
+      <div class="reveal lg:col-span-4">
+        <Eyebrow class="mb-3">{format.eyebrow}</Eyebrow>
+        <h2 id="format-title" class="type-h2">{format.heading}</h2>
+      </div>
+      <div class="reveal space-y-5 lg:col-span-7 lg:col-start-6">
+        {format.paragraphs.map((para) => <p class="type-body" set:html={fill(para, { audit })} />)}
+      </div>
+    </div>
+  </Section>
+)}
+
+{related && (
+  <Section tone="paper" labelledBy="related-title" folio={{ n: next(), label: m.pages.serviceMetaAds.relatedCase.folio }}>
+    <SectionHeader id="related-title" eyebrow={reports.items.ioanaSpeed.rubric} title={m.pages.serviceMetaAds.relatedCase.title} />
+    <div class="reveal lg:w-7/12">
+      <ReportCard size="lead" href={localize(lang, getPost('ioanaSpeed').to)} rubric={reports.items.ioanaSpeed.rubric} title={fill(reports.speedTitle, { before: formatNumber(f.lcpBefore, lang), after: formatNumber(f.lcpAfter, lang) })} meta={reports.items.ioanaSpeed.meta} figure={`${formatNumber(f.lcpAfter, lang)} ${m.pages.home.cover.unit}`} figureLabel={reports.items.ioanaSpeed.figureLabel} linkLabel={reports.read}>
+        <BrowserFrame domain={shot.domain}><WorkImage shot={shot} alt={m.content.work[shot.id].alt} /></BrowserFrame>
+      </ReportCard>
+    </div>
+  </Section>
+)}
+
+<Section tone="paper" id="pret" rule labelledBy="service-price-title" class="scroll-mt-20" folio={{ n: next(), label: listCopy.startingPrice }}>
+  <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-6">
+    <div class="reveal lg:col-span-6">
+      <Eyebrow class="mb-4">{plan ? listCopy.startingPrice : listCopy.price}</Eyebrow>
+      <h2 id="service-price-title" class="type-h2 max-w-[18ch]">{plan ? plan.name : listCopy.priceOnCall}</h2>
+      <p class="type-body mt-5 text-muted">{plan ? plan.summary : listCopy.priceOnCallText}</p>
+      <p class="mt-4"><ArrowLink href={localize(lang, paths.pricing)}>{m.pages.home.subscriptions.all}</ArrowLink></p>
+    </div>
+    {plan && (
+      <div class="reveal lg:col-span-4 lg:col-start-9" style="--reveal-delay: 100ms">
+        <PriceCard variant="card" name={plan.name} prefix={plan.prefix} amount={plan.amount} period={plan.period} features={plan.features} fineprint={plan.fineprint}>
+          <Button slot="action" href={booking}>{m.pages.home.hero.primary}</Button>
+        </PriceCard>
+      </div>
+    )}
+  </div>
+</Section>

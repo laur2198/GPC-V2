@@ -1,0 +1,190 @@
+---
+import { CircleAlert } from '@lucide/astro';
+import Button from '../../components/ui/Button.astro';
+import { services } from '../../data/services';
+import { i18n } from '../../i18n/astro';
+import { LEGAL_PATHS } from '../../utils/legal-routes.mjs';
+import { localize, paths } from '../../paths';
+// The short contact form → Formspree (mjgznoda), as on the live site: honeypot `_gotcha`, conversion events (GA4
+// form_submit, Meta Lead, TikTok SubmitForm, each only if its consented script is loaded), then /multumim/.
+// Validation in plain JS (Ribalta rules): errors appear after the first submit, update live, an error summary takes
+// focus; each error is text + icon, linked with aria-describedby. Without JS the browser posts straight to Formspree,
+// which redirects to `_next`.
+const { lang, m } = i18n(Astro.currentLocale);
+const copy = m.pages.contact.form;
+const thanks = new URL(localize(lang, paths.thanks), 'https://greenpheonixconcept.com').toString();
+const control = 'block w-full min-h-12 rounded-[2px] border border-muted bg-paper px-4 py-3 text-lg text-ink transition-[background-color,border-color] duration-150 hover:border-ink aria-[invalid=true]:border-ink aria-[invalid=true]:bg-sand';
+const fields = [
+  { id: 'name', label: copy.name, required: true },
+  { id: 'email', label: copy.email, required: true },
+  { id: 'phone', label: copy.phone, required: false },
+] as const;
+const messages = { ...copy.errors, summary: copy.errorSummary, sending: copy.sending, sendError: copy.sendError };
+---
+<form
+  id="contact-form"
+  action="https://formspree.io/f/mjgznoda"
+  method="POST"
+  novalidate
+  aria-labelledby="contact-form-title"
+  data-redirect={localize(lang, paths.thanks)}
+  data-messages={JSON.stringify(messages)}
+  class="grid gap-6 md:grid-cols-2"
+>
+  <input type="hidden" name="_subject" value="Mesaj nou de pe site (Ribalta Studio, RO)" />
+  <input type="hidden" name="_next" value={thanks} />
+  <input type="hidden" name="_language" value={lang} />
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-px w-px opacity-0" />
+
+  <div data-error-summary tabindex="-1" role="alert" hidden class="rounded-[2px] border border-l-[6px] border-ink bg-sand p-5 md:col-span-2">
+    <p class="flex items-center gap-2 text-lg font-semibold text-ink"><CircleAlert aria-hidden="true" class="h-5 w-5 shrink-0" stroke-width={2.25} />{copy.errorSummary}</p>
+    <ul class="mt-2 space-y-1" data-error-list></ul>
+  </div>
+
+  {fields.map((f) => (
+    <div>
+      <label for={`contact-${f.id}`} class="block text-lg font-semibold">
+        {f.label}{f.required && <span aria-hidden="true"> *</span>}{!f.required && <span class="font-normal text-muted"> {copy.optional}</span>}
+      </label>
+      <div class="mt-2">
+        <input
+          id={`contact-${f.id}`}
+          name={f.id}
+          type={f.id === 'email' ? 'email' : f.id === 'phone' ? 'tel' : 'text'}
+          inputmode={f.id === 'email' ? 'email' : f.id === 'phone' ? 'tel' : undefined}
+          autocomplete={f.id === 'name' ? 'name' : f.id === 'email' ? 'email' : 'tel'}
+          aria-required={f.required ? 'true' : undefined}
+          required={f.required}
+          class:list={[control, f.id === 'phone' && 'tabular-nums']}
+        />
+      </div>
+      <p id={`contact-${f.id}-error`} hidden class="mt-2 flex items-start gap-2 text-lg font-semibold text-ink"><CircleAlert aria-hidden="true" class="mt-[0.15em] h-5 w-5 shrink-0" stroke-width={2.25} /><span data-error-text></span></p>
+    </div>
+  ))}
+
+  <div>
+    <label for="contact-service" class="block text-lg font-semibold">{copy.service}</label>
+    <div class="mt-2">
+      <select id="contact-service" name="service" class:list={[control, 'cursor-pointer']}>
+        <option value={copy.serviceUnsure}>{copy.serviceUnsure}</option>
+        {services.map((s) => <option value={m.content.services[s.id].title}>{m.content.services[s.id].title}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="md:col-span-2">
+    <label for="contact-message" class="block text-lg font-semibold">{copy.message}<span aria-hidden="true"> *</span></label>
+    <p id="contact-message-hint" class="mt-1 text-lg text-muted">{copy.messageHint}</p>
+    <div class="mt-2"><textarea id="contact-message" name="message" rows="5" required aria-required="true" aria-describedby="contact-message-hint" class:list={[control, 'resize-y']}></textarea></div>
+    <p id="contact-message-error" hidden class="mt-2 flex items-start gap-2 text-lg font-semibold text-ink"><CircleAlert aria-hidden="true" class="mt-[0.15em] h-5 w-5 shrink-0" stroke-width={2.25} /><span data-error-text></span></p>
+  </div>
+
+  <div class="flex flex-col items-start gap-5 md:col-span-2 md:flex-row md:items-center md:justify-between">
+    <p class="text-lg text-muted">
+      {copy.privacyNote}{' '}
+      <a href={LEGAL_PATHS.privacy[lang]} class="text-ink underline decoration-[0.08em] underline-offset-[0.2em] hover:decoration-terracotta hover:decoration-[0.14em]">{copy.privacyLink}</a>.
+    </p>
+    <Button type="submit" class="shrink-0" data-submit="">{copy.submit}</Button>
+  </div>
+  <p data-form-status role="status" aria-live="polite" hidden class="text-lg font-semibold text-ink md:col-span-2"></p>
+</form>
+
+<script>
+  type Key = 'name' | 'email' | 'phone' | 'message';
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const t = JSON.parse(form.dataset.messages || '{}') as Record<string, string>;
+    const order: Key[] = ['name', 'email', 'phone', 'message'];
+    const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
+    const PHONE = /^\+?[\d\s().-]+$/;
+    const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
+    const list = form.querySelector<HTMLElement>('[data-error-list]')!;
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = submit.querySelector('span')!;
+    const defaultLabel = submitLabel.textContent;
+    let submitted = false;
+    const field = (k: Key) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#contact-${k}`)!;
+
+    function validate(): Partial<Record<Key, string>> {
+      const e: Partial<Record<Key, string>> = {};
+      const name = field('name').value.trim();
+      if (!name) e.name = 'nameRequired';
+      else if (name.length < 2) e.name = 'nameShort';
+      const email = field('email').value.trim();
+      if (!email) e.email = 'emailRequired';
+      else if (!EMAIL.test(email)) e.email = 'emailInvalid';
+      const phone = field('phone').value.trim();
+      if (phone) {
+        const digits = phone.replace(/\D/g, '').length;
+        if (!PHONE.test(phone) || digits < 9 || digits > 15) e.phone = 'phoneInvalid';
+      }
+      const message = field('message').value.trim();
+      if (!message) e.message = 'messageRequired';
+      else if (message.length < 10) e.message = 'messageShort';
+      return e;
+    }
+
+    function show(errors: Partial<Record<Key, string>>, focusSummary: boolean) {
+      list.replaceChildren();
+      for (const k of order) {
+        const input = field(k);
+        const box = form!.querySelector<HTMLElement>(`#contact-${k}-error`)!;
+        const key = errors[k];
+        const described = (input.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== box.id);
+        if (key) {
+          box.querySelector('[data-error-text]')!.textContent = t[key];
+          box.hidden = false;
+          input.setAttribute('aria-invalid', 'true');
+          input.setAttribute('aria-describedby', [...described, box.id].join(' '));
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#contact-${k}`;
+          a.textContent = t[key];
+          a.className = 'inline-flex min-h-11 items-center text-lg text-ink underline decoration-[0.08em] underline-offset-[0.2em] hover:decoration-terracotta hover:decoration-[0.14em]';
+          li.append(a);
+          list.append(li);
+        } else {
+          box.hidden = true;
+          input.removeAttribute('aria-invalid');
+          if (described.length) input.setAttribute('aria-describedby', described.join(' '));
+          else input.removeAttribute('aria-describedby');
+        }
+      }
+      summary.hidden = list.children.length === 0;
+      if (focusSummary && !summary.hidden) summary.focus();
+    }
+
+    form.addEventListener('input', () => {
+      if (submitted) show(validate(), false);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const hp = form.querySelector<HTMLInputElement>('[name="_gotcha"]');
+      if (hp && hp.value) return; // a bot: drop silently
+      submitted = true;
+      const errors = validate();
+      show(errors, true);
+      if (Object.keys(errors).length) return;
+      submit.disabled = true;
+      submitLabel.textContent = t.sending;
+      status.hidden = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then((res) => {
+          if (!res.ok) throw new Error('formspree');
+          const w = window as unknown as { gtag?: Function; fbq?: Function; ttq?: { track: Function } };
+          try { w.gtag?.('event', 'form_submit', { event_category: 'engagement', event_label: 'contact_form' }); } catch {}
+          try { w.fbq?.('track', 'Lead'); } catch {}
+          try { w.ttq?.track('SubmitForm'); } catch {}
+          window.location.href = form.dataset.redirect || '/multumim/';
+        })
+        .catch(() => {
+          submit.disabled = false;
+          submitLabel.textContent = defaultLabel;
+          status.textContent = t.sendError;
+          status.hidden = false;
+        });
+    });
+  }
+</script>

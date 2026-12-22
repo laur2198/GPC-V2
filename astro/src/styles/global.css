@@ -213,3 +213,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Long text written in Markdown (the live site's case studies and articles, rendered by astro:content): the same reading
+   rules as the rich blocks: 18px Inter at 66ch, Bodoni H2/H3, terracotta square markers, ruled tables, underlined links. */
+.md-body > * + * { margin-top: 1.5rem; }
+.md-body p, .md-body li { @apply text-lg leading-[1.65] text-pretty; }
+.md-body p, .md-body ul, .md-body ol, .md-body blockquote { @apply max-w-[66ch]; }
+.md-body h2 { @apply font-display text-[2rem] font-medium leading-[1.1] tracking-[-0.01em] text-balance md:text-[2.5rem]; font-variation-settings: 'opsz' 20; @apply mt-14 border-t border-ink pt-6; }
+.md-body h3 { @apply font-display text-[1.5rem] font-medium leading-[1.15] md:text-[1.75rem]; font-variation-settings: 'opsz' 20; @apply mt-10; }
+.md-body h2 + *, .md-body h3 + * { margin-top: 1rem; }
+.md-body a { @apply font-semibold underline decoration-terracotta decoration-[0.07em] underline-offset-[0.22em] hover:decoration-[0.14em]; }
+.md-body strong { @apply font-semibold; }
+.md-body ul > li { @apply relative pl-7; }
+.md-body ul > li::before { content: ''; @apply absolute left-0 top-[0.62em] h-2.5 w-2.5 bg-terracotta; }
+.md-body ol { @apply list-decimal pl-7; }
+.md-body ol > li::marker { @apply font-semibold text-terracotta; }
+.md-body li + li { margin-top: 0.75rem; }
+.md-body blockquote { @apply border-l-[3px] border-ink bg-sand px-5 py-4; }
+.md-body code { @apply rounded-[2px] bg-sand px-1.5 py-0.5 font-mono text-[0.9em]; }
+.md-body hr { @apply border-line; }
+.md-body table { @apply block w-full max-w-full overflow-x-auto border-collapse border-y border-ink text-left text-base; }
+.md-body thead th { @apply bg-sand px-4 py-3 font-mono text-sm font-medium uppercase tracking-[0.06em]; }
+.md-body td, .md-body tbody th { @apply border-t border-line px-4 py-3 align-top tabular-nums; }
+.md-body img { @apply h-auto max-w-full border border-ink; }

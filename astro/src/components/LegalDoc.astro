@@ -1,17 +1,14 @@
 ---
 /**
- * LegalDoc
- *
- * Renders a structured legal document (privacy / terms / cookies) from a
- * LegalDocData object, with WebPage + BreadcrumbList JSON-LD. Used by the
- * thin per-locale legal page wrappers.
- *
- * Props:
- *   locale — 'ro' | 'en' | 'it'
- *   doc    — LegalDocData
+ * LegalDoc — a structured legal document (privacy / terms / cookies) on the Revista long-text layout: cream hero (kicker,
+ * Bodoni H1, subtitle, last update), then a 66ch reading column with a sticky table of contents on lg (the section being
+ * read is marked with a terracotta line; plain JS) and a collapsible one on phones. Bodoni H2/H3, underlined links.
+ * The legal TEXT is the live site's (src/data/legal/*): it names the operator, Green Pheonix Concept SRL, as the law
+ * requires. Only the <title> brand changes to Ribalta Studio. WebPage + BreadcrumbList JSON-LD.
  */
+import { ChevronDown } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from './Breadcrumbs.astro';
+import PageHero from './PageHero.astro';
 import { type Locale } from '../utils/i18n';
 import { legalClusterFor } from '../utils/legal-routes.mjs';
 import type { LegalDocData } from '../data/legal/legal.ro';
@@ -21,17 +18,20 @@ interface Props {
   doc: LegalDocData;
 }
 const { locale, doc } = Astro.props;
-
 const SITE = 'https://greenpheonixconcept.com';
-// Legal docs have different slugs per locale; the cluster comes from the
-// shared route map, matched on this page's exact path. The page's own URL,
-// for the breadcrumb, comes from the same map.
 const hreflangPaths = legalClusterFor(Astro.url.pathname);
 if (!hreflangPaths) {
   throw new Error(`LegalDoc: ${Astro.url.pathname} is not in LEGAL_PATHS (src/utils/legal-routes.mjs)`);
 }
 const breadcrumbs = [{ name: doc.breadcrumb, href: hreflangPaths[locale] }];
-
+const labels = {
+  ro: { toc: 'Cuprins', updated: 'Ultima actualizare', kicker: 'Legal' },
+  en: { toc: 'Contents', updated: 'Last updated', kicker: 'Legal' },
+  it: { toc: 'Indice', updated: 'Ultimo aggiornamento', kicker: 'Note legali' },
+}[locale];
+const title = doc.metaTitle.replace(/\s*[—|-]\s*Green Pheonix( Concept)?\s*$/i, '') + ' | Ribalta Studio';
+const slug = (s: string, i: number) => `sectiunea-${i + 1}`;
+const toc = doc.sections.map((s, i) => ({ id: slug(s.heading, i), title: s.heading.replace(/^\d+\.\s*/, '') }));
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -43,86 +43,96 @@ const webPageSchema = {
   datePublished: '2026-06-02',
   dateModified: doc.lastUpdated,
 };
+const tocLink = 'group relative flex min-h-11 items-start gap-3 py-2 pl-5 text-lg leading-snug text-muted transition-colors hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-ink';
 ---
 
-<BaseLayout
-  title={doc.metaTitle}
-  description={doc.metaDescription}
-  locale={locale}
-  hideCookieBanner
-  breadcrumbs={breadcrumbs}
-  jsonLd={[webPageSchema]}
-  hreflangPaths={hreflangPaths}
->
-  <Breadcrumbs locale={locale} items={breadcrumbs} />
+<BaseLayout title={title} description={doc.metaDescription} locale={locale} hideCookieBanner breadcrumbs={breadcrumbs} jsonLd={[webPageSchema]} hreflangPaths={hreflangPaths}>
+  <PageHero breadcrumbs={[{ label: doc.breadcrumb }]} eyebrow={labels.kicker} title={doc.title} titleSize="long">
+    <Fragment slot="lead">
+      {doc.subtitle}
+      <span class="source mt-4 block">{labels.updated}: <time datetime={doc.lastUpdated}>{doc.lastUpdated}</time></span>
+    </Fragment>
+  </PageHero>
 
-  <header class="border-b border-gpc-border bg-gpc-white">
-    <div class="mx-auto max-w-3xl px-6 py-12 lg:py-16">
-      <h1 class="hero-heavy font-display text-4xl md:text-5xl">
-        <span class="glow-green">{doc.title}</span>
-      </h1>
-      <p class="mt-5 font-sans text-base leading-relaxed text-gpc-text-secondary">{doc.subtitle}</p>
-      <p class="mt-6 inline-block border border-gpc-border bg-gpc-card/30 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-gpc-ink/60">
-        Last updated: <span class="text-gpc-green">{doc.lastUpdated}</span>
-      </p>
+  <section class="bg-paper">
+    <div class="container-site grid grid-cols-[minmax(0,1fr)] gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-x-6">
+      <div class="lg:col-span-3">
+        <details class="group rounded-[2px] border border-ink bg-sand px-5 lg:hidden">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            {labels.toc}<ChevronDown aria-hidden="true" class="h-5 w-5 transition-transform duration-200 group-open:rotate-180" />
+          </summary>
+          <nav aria-label={labels.toc} class="pb-4">
+            <ol class="space-y-0.5 border-l border-ink">
+              {toc.map((item, i) => <li><a href={`#${item.id}`} class={tocLink}><span class="w-7 shrink-0 tabular-nums">{i + 1}.</span><span>{item.title}</span></a></li>)}
+            </ol>
+          </nav>
+        </details>
+        <nav aria-label={labels.toc} data-legal-toc class="hidden lg:sticky lg:top-28 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+          <p class="kicker mb-4">{labels.toc}</p>
+          <ol class="space-y-0.5 border-l border-ink">
+            {toc.map((item, i) => (
+              <li>
+                <a href={`#${item.id}`} data-toc-link={item.id} class={tocLink}>
+                  <span aria-hidden="true" class="absolute -left-[2px] bottom-1 top-1 w-[3px] bg-transparent transition-colors group-hover:bg-line group-aria-[current=location]:bg-terracotta"></span>
+                  <span class="w-7 shrink-0 tabular-nums">{i + 1}.</span><span>{item.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+
+      <article class="min-w-0 lg:col-span-8 lg:col-start-5">
+        <aside class="type-body mb-12 border-l-[3px] border-ink bg-sand p-5 text-base">{doc.disclaimer}</aside>
+        {doc.sections.map((section, i) => (
+          <section id={toc[i].id} class="mb-12 scroll-mt-28" data-legal-section>
+            <h2 class="type-h3">{section.heading}</h2>
+            <div class="legal-body mt-4 space-y-4">
+              {section.blocks.map((block) => {
+                if (block.type === 'h3') return <h3 class="mt-6 font-display text-[1.375rem] font-medium leading-snug">{block.text}</h3>;
+                if (block.type === 'p') return <p class="type-body" set:html={block.html} />;
+                if (block.type === 'ul') return <ul class="type-body list-disc space-y-2 pl-6 marker:text-terracotta">{block.items?.map((it) => <li set:html={it} />)}</ul>;
+                if (block.type === 'ol') return <ol class="type-body list-decimal space-y-2 pl-6">{block.items?.map((it) => <li set:html={it} />)}</ol>;
+                if (block.type === 'table') return (
+                  <div class="relative overflow-x-auto border-y border-ink">
+                    <table class="w-full min-w-[32rem] text-left">
+                      <thead class="bg-sand"><tr>{block.head?.map((h) => <th scope="col" class="px-4 py-3 font-mono text-sm font-medium uppercase tracking-[0.06em] text-ink">{h}</th>)}</tr></thead>
+                      <tbody class="text-base">{block.rows?.map((row) => <tr class="border-t border-line">{row.map((cell) => <td class="px-4 py-3 align-top" set:html={cell} />)}</tr>)}</tbody>
+                    </table>
+                  </div>
+                );
+                return null;
+              })}
+            </div>
+          </section>
+        ))}
+      </article>
     </div>
-  </header>
-
-  <article class="mx-auto max-w-3xl px-6 py-14">
-    {/* Disclaimer */}
-    <aside class="mb-12 border-l-4 border-gpc-green bg-gpc-card/30 p-5 font-sans text-sm leading-relaxed text-gpc-ink/80">
-      {doc.disclaimer}
-    </aside>
-
-    {doc.sections.map((section) => (
-      <section class="mb-12">
-        <h2 class="font-display text-2xl text-gpc-ink md:text-3xl">{section.heading}</h2>
-        <div class="mt-4 space-y-4">
-          {section.blocks.map((block) => {
-            if (block.type === 'h3') {
-              return <h3 class="mt-6 font-display text-lg text-gpc-green">{block.text}</h3>;
-            }
-            if (block.type === 'p') {
-              return <p class="font-sans text-sm leading-relaxed text-gpc-ink/85" set:html={block.html} />;
-            }
-            if (block.type === 'ul') {
-              return (
-                <ul class="list-inside list-disc space-y-2 font-sans text-sm leading-relaxed text-gpc-ink/80">
-                  {block.items?.map((it) => <li set:html={it} />)}
-                </ul>
-              );
-            }
-            if (block.type === 'ol') {
-              return (
-                <ol class="list-inside list-decimal space-y-2 font-sans text-sm leading-relaxed text-gpc-ink/80">
-                  {block.items?.map((it) => <li set:html={it} />)}
-                </ol>
-              );
-            }
-            if (block.type === 'table') {
-              return (
-                <div class="overflow-x-auto border border-gpc-border">
-                  <table class="w-full text-left">
-                    <thead class="bg-gpc-card/40">
-                      <tr class="font-mono text-xs uppercase tracking-widest text-gpc-green">
-                        {block.head?.map((h) => <th class="px-4 py-3">{h}</th>)}
-                      </tr>
-                    </thead>
-                    <tbody class="font-sans text-sm text-gpc-ink/80">
-                      {block.rows?.map((row) => (
-                        <tr class="border-t border-gpc-border">
-                          {row.map((cell) => <td class="px-4 py-3" set:html={cell} />)}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              );
-            }
-            return null;
-          })}
-        </div>
-      </section>
-    ))}
-  </article>
+  </section>
 </BaseLayout>
+
+<style is:global>
+  .legal-body a { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; font-weight: 600; }
+  .legal-body a:hover { text-decoration-color: #b8401f; text-decoration-thickness: 0.14em; }
+</style>
+
+<script>
+  // "You are here" in the table of contents: the lowest section crossing a band in the upper part of the screen.
+  const links = new Map(Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')).map((a) => [a.dataset.tocLink!, a]));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-legal-section]'));
+  if (links.size && 'IntersectionObserver' in window) {
+    const visible = new Set<string>();
+    const mark = (id: string) => links.forEach((a, key) => (key === id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    mark(sections[0].id);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
+        const current = [...sections].reverse().find((s) => visible.has(s.id));
+        if (current) mark(current.id);
+        else if (sections[0].getBoundingClientRect().top > innerHeight * 0.2) mark(sections[0].id);
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: 0 },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>

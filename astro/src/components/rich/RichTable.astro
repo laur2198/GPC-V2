@@ -1,0 +1,50 @@
+---
+import type { RichTable } from '../../i18n/richBlocks';
+import { i18n } from '../../i18n/astro';
+import RichText from './RichText.astro';
+// A table from a document: a real <table> (caption, column and row headers, totals row) in a 1px ink frame with a sand
+// header row. It scrolls sideways inside its own focusable frame on narrow screens (the page itself never overflows),
+// and says so under it while it scrolls.
+interface Props { table: RichTable }
+const { table } = Astro.props;
+const { t, m } = i18n(Astro.currentLocale);
+const { caption, head, rows, foot } = table;
+const footSpan = foot ? Math.max(1, head.length - (foot.length - 1)) : 1;
+const label = caption ?? t('ui.tableLabel');
+---
+<div class="min-w-0" data-rich-table>
+  {caption && <p aria-hidden="true" class="mb-4 font-display text-xl font-medium leading-snug md:text-2xl">{caption}</p>}
+  <div class="overflow-hidden border border-t-[3px] border-ink bg-paper text-ink">
+    <div role="region" tabindex="0" aria-label={label} class="relative overflow-x-auto" data-scroller>
+      <table class="w-full border-collapse text-left text-lg leading-snug" style={`min-width: ${Math.max(34, head.length * 8)}rem`}>
+        <caption class="sr-only">{label}</caption>
+        <thead><tr class="bg-sand">{head.map((cell) => <th scope="col" class="border-b border-ink px-4 py-3.5 align-bottom text-sm font-semibold uppercase tracking-[0.08em]">{cell}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-t border-line first:border-t-0">
+              {row.map((cell, c) => c === 0 ? <th scope="row" class="px-4 py-3.5 align-top font-semibold"><RichText text={cell} /></th> : <td class="px-4 py-3.5 align-top tabular-nums"><RichText text={cell} /></td>)}
+            </tr>
+          ))}
+        </tbody>
+        {foot && (
+          <tfoot>
+            <tr class="border-t border-ink bg-sand text-ink">
+              {foot.map((cell, c) => c === 0 ? <th scope="row" class="px-4 py-3.5 align-top font-bold">{cell}</th> : <td colspan={c === foot.length - 1 ? footSpan : 1} class="px-4 py-3.5 align-top font-bold tabular-nums">{cell}</td>)}
+            </tr>
+          </tfoot>
+        )}
+      </table>
+    </div>
+  </div>
+  <p hidden data-scroll-hint class="mt-3 text-base text-muted">{m.pages.caseStudy.story.tableHint}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rich-table]').forEach((box) => {
+    const el = box.querySelector<HTMLElement>('[data-scroller]')!;
+    const hint = box.querySelector<HTMLElement>('[data-scroll-hint]')!;
+    const check = () => { hint.hidden = !(el.scrollWidth > el.clientWidth + 1); };
+    check();
+    if ('ResizeObserver' in window) new ResizeObserver(check).observe(el);
+  });
+</script>

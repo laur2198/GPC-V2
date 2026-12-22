@@ -1,0 +1,26 @@
+---
+import type { RichFunnel } from '../../i18n/richBlocks';
+// A funnel as proportional CSS bars on one scale: ash for the steps, terracotta for the last. Every step keeps its figure
+// as text; the bars only help the eye (aria-hidden). A step that rounds to nothing still gets a thin bar.
+interface Props { funnel: RichFunnel }
+const { funnel } = Astro.props;
+const max = Math.max(...funnel.steps.map((s) => s.n), 1);
+const last = funnel.steps.length - 1;
+---
+<figure class="border border-t-[3px] border-ink bg-paper p-6 text-ink md:p-8">
+  <figcaption>
+    <span class="block text-balance font-display text-2xl font-medium leading-tight md:text-[1.75rem]">{funnel.title}</span>
+    <span class="mt-3 block text-lg leading-snug text-muted">{funnel.caption}</span>
+  </figcaption>
+  <ol class="mt-8 space-y-5">
+    {funnel.steps.map((step, i) => (
+      <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[12rem_minmax(0,1fr)_6.5rem]">
+        <span class:list={['text-lg leading-snug sm:col-start-1 sm:row-start-1', i === last && 'font-semibold']}>{step.label}</span>
+        <span class="text-right font-display text-xl font-semibold tabular-nums sm:col-start-3 sm:row-start-1">{step.value}</span>
+        <span aria-hidden="true" class="col-span-2 block sm:col-span-1 sm:col-start-2 sm:row-start-1">
+          <span class:list={['block h-6 md:h-7', i === last ? 'bg-terracotta' : 'bg-ash']} style={`width: ${Math.max((step.n / max) * 100, 0.8)}%; min-width: 0.75rem`}></span>
+        </span>
+      </li>
+    ))}
+  </ol>
+</figure>

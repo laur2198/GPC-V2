@@ -130,8 +130,6 @@ for (const [route, byLocale] of Object.entries(standardPages)) {
 // / IT comma) follows whatever the content file already uses.
 const caseStudies = await getCollection('caseStudies');
 for (const cs of caseStudies) {
-  // Lemet Stone pages answer a 301 (docs/url-map.csv): no card for them.
-  if (cs.slug.startsWith('lemet-stone')) continue;
   const locale = (cs.data.language ?? 'ro') as Locale;
   const cleanSlug = cs.slug.replace(/-(en|it)$/, '');
   const route = `portofoliu/${cleanSlug}`;

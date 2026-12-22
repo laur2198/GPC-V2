@@ -46,3 +46,17 @@
 
 # Sitemap alias (@astrojs/sitemap emits sitemap-index.xml)
 /sitemap.xml                   /sitemap-index.xml                      301
+
+# ============================================================
+# Ribalta migration (docs/url-map.csv). Both slash forms, so neither bounces twice.
+# ============================================================
+# Lemet Stone is never named: its case study → the anonymous calculator article.
+/portofoliu/lemet-stone-plugin-marketing/      /blog/calculator-pret-piatra-naturala/            301
+/portofoliu/lemet-stone-plugin-marketing       /blog/calculator-pret-piatra-naturala/            301
+/en/portofoliu/lemet-stone-plugin-marketing/   /en/blog/natural-stone-price-calculator/          301
+/en/portofoliu/lemet-stone-plugin-marketing    /en/blog/natural-stone-price-calculator/          301
+/it/portofoliu/lemet-stone-plugin-marketing/   /it/blog/calcolatore-prezzo-pietra-naturale/      301
+/it/portofoliu/lemet-stone-plugin-marketing    /it/blog/calcolatore-prezzo-pietra-naturale/      301
+# The Kokoro blog article was built on an unsourced figure: → the Kokoro case study.
+/blog/case-study-academia-kokoro/              /portofoliu/academia-kokoro-rebrand/              301
+/blog/case-study-academia-kokoro               /portofoliu/academia-kokoro-rebrand/              301

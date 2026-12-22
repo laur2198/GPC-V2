@@ -1,6 +1,10 @@
 // Meta Ads (Rubrică, /servicii/meta-ads). First person, short, no guarantees. Clitic hyphens use U+2011. The price is read from
 // content.plans.socialAds, the pilot figures from content.pilot and data/figures.ts: never typed here. The pilot firm is never named.
 export const metaAds = {
+  meta: {
+    title: 'Meta Ads în Brașov: reclame care aduc clienți | Ribalta',
+    description: 'Reclame pe Facebook și Instagram pentru mesaje, programări și vânzări. Pixel configurat, optimizare săptămânală, raport lunar. Lucrezi direct cu mine.',
+  },
   title: 'Meta Ads',
   /** The H1 (the page `title` stays "Meta Ads" for the tab and the breadcrumb). */
   h1: 'Reclame Meta care aduc clienți.',

@@ -1,6 +1,6 @@
 import { paths } from '../paths';
 
-export type IconName = 'clapperboard' | 'compass' | 'megaphone' | 'monitor-smartphone' | 'search' | 'target';
+export type IconName = 'clapperboard' | 'compass' | 'megaphone' | 'monitor-smartphone' | 'search' | 'target' | 'handshake' | 'eye' | 'pen-tool';
 
 export type ServiceId = 'socialMedia' | 'metaAds' | 'googleAds' | 'content' | 'web' | 'strategy';
 export type PlanId = 'social' | 'socialAds' | 'website' | 'shop' | 'audit';

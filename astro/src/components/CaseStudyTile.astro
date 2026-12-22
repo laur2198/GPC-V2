@@ -1,6 +1,7 @@
 ---
 import type { CaseStudy } from '../data/cases';
 import { isDraft } from '../data/publishing';
+import { caseText } from '../data/caseView';
 import { i18n } from '../i18n/astro';
 import { localize } from '../paths';
 import CaseCover from './CaseCover.astro';
@@ -10,7 +11,7 @@ import DraftBadge from './ui/DraftBadge.astro';
 interface Props { study: CaseStudy; headingLevel?: 'h2' | 'h3'; class?: string }
 const { study, headingLevel = 'h3', class: className = '' } = Astro.props;
 const { lang, t, m } = i18n(Astro.currentLocale);
-const text = m.content.cases[study.id];
+const text = caseText(m, study);
 const Heading = headingLevel;
 ---
 <article data-testid="case-study-tile" class:list={['group relative flex h-full flex-col text-ink', className]}>

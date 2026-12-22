@@ -1,6 +1,10 @@
 // Procesul (/procesul). The five step names and short texts come from content.process.steps;
 // this file adds the detail for each step, in the same order. No durations beyond the known facts.
 export const process = {
+  meta: {
+    title: 'Procesul: 5 pași, de la primul apel la rezultate | Ribalta',
+    description: 'Apel de descoperire, audit și strategie, execuție, raport lunar, optimizare. Știi de la început ce urmează, cine face treaba și când primești vești.',
+  },
   title: 'De la primul apel la rezultate.',
   folio: 'Procesul',
   hero: {
@@ -90,7 +94,7 @@ export const process = {
       },
       {
         q: 'Cât costă auditul?',
-        a: 'Auditul costă 290 € și se scade din prima factură de abonament, dacă lucrăm mai departe împreună.',
+        a: 'Auditul costă {audit} și se scade din prima factură de abonament, dacă lucrăm mai departe împreună.',
       },
       {
         q: 'Cine se ocupă efectiv de proiectul meu?',

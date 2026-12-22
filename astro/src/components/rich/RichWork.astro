@@ -1,0 +1,48 @@
+---
+import { getShot, type WorkShotId } from '../../data/work';
+import { i18n } from '../../i18n/astro';
+import BrowserFrame from '../work/BrowserFrame.astro';
+import PhoneFrame from '../work/PhoneFrame.astro';
+import WorkImage from '../work/WorkImage.astro';
+// Real screenshots and creatives of a client's project: the home page on a browser and a phone together, other pages and
+// creatives in pairs, each with its caption, in thin frames. Never a made-up image.
+interface Props { ids: WorkShotId[]; eager?: boolean }
+const { ids, eager = false } = Astro.props;
+const { m } = i18n(Astro.currentLocale);
+const shots = ids.map(getShot);
+const desktop = shots.find((s) => s.kind === 'desktop');
+const mobile = shots.find((s) => s.kind === 'mobile');
+const others = shots.filter((s) => s !== desktop && s !== mobile);
+---
+<div class="grid gap-x-6 gap-y-10">
+  {desktop && (
+    <div class="grid items-end gap-x-6 gap-y-8 sm:grid-cols-12">
+      <figure class={mobile ? 'sm:col-span-9' : 'sm:col-span-12'}>
+        <BrowserFrame domain={desktop.domain}><WorkImage shot={desktop} alt={m.content.work[desktop.id].alt} eager={eager} sizes="(min-width: 1024px) 60vw, 100vw" /></BrowserFrame>
+        <figcaption class="mt-4 text-lg leading-snug text-muted">{m.content.work[desktop.id].caption}</figcaption>
+      </figure>
+      {mobile && (
+        <figure class="mx-auto w-full max-w-[11rem] sm:col-span-3 sm:mx-0 sm:max-w-none">
+          <PhoneFrame><WorkImage shot={mobile} alt={m.content.work[mobile.id].alt} sizes="(min-width: 640px) 20vw, 11rem" /></PhoneFrame>
+          <figcaption class="mt-4 text-lg leading-snug text-muted">{m.content.work[mobile.id].caption}</figcaption>
+        </figure>
+      )}
+    </div>
+  )}
+  {others.length > 0 && (
+    <ul class="grid items-start gap-x-6 gap-y-10 sm:grid-cols-2">
+      {others.map((shot) => (
+        <li>
+          <figure>
+            {shot.kind === 'creative' ? (
+              <div class="overflow-hidden border border-ink bg-ink"><WorkImage shot={shot} alt={m.content.work[shot.id].alt} fit="contain" /></div>
+            ) : (
+              <BrowserFrame domain={shot.domain}><WorkImage shot={shot} alt={m.content.work[shot.id].alt} /></BrowserFrame>
+            )}
+            <figcaption class="mt-4 text-lg leading-snug text-muted">{m.content.work[shot.id].caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

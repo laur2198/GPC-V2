@@ -32,10 +32,6 @@ services:
   - "SEO local: 20 de pagini de zonă"
   - "AEO: FAQ structurat pe întrebările reale ale mirilor"
   - "Accesibilitate și conformitate GDPR / ANPC"
-testimonial:
-  quote: "Am colaborat foarte bine și într-un mod plăcut cu cei de la Green Phoenix Concept. O echipă tânără cu multe idei inovatoare și tot odată foarte atenți la ceea ce am am avut de realizat. Recomand cu încredere această echipă!"
-  author: "Grand Music Events"
-  role: "Formație de nuntă · recenzie Google"
 images:
   hero: "/case-studies/ioana-balan/desktop-home.webp"
   mobile: "/case-studies/ioana-balan/mobile-home.webp"
@@ -72,7 +68,7 @@ Pe piața formațiilor de nuntă, decizia se ia în trei pași: mirii caută dup
 
 ### Analiză înainte de design
 
-Am pornit cu o analiză a concurenței directe. Concluzia principală: doar aproximativ 37% dintre formațiile de nuntă din România își afișează prețurile public. Pentru un artist premium, transparența devine un diferențiator, cu condiția ca prețul să fie însoțit de ce primești pentru el.
+Am pornit cu o analiză a concurenței directe. Concluzia principală: puține formații de nuntă din România își afișează prețurile public. Pentru un artist premium, transparența devine un diferențiator, cu condiția ca prețul să fie însoțit de ce primești pentru el.
 
 ### Prototip validat, apoi build
 

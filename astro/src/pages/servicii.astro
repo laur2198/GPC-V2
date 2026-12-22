@@ -1,108 +1,109 @@
 ---
+// Servicii (Cuprins, /servicii/): cream hero (the four lines as an index beside the title) → the four lines 01–04 with the
+// real work and the services under them (cream, dense) → four principles (sand, airy) → the audit (cream, ruled) → the
+// global closing band. Prices only from content.plans.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import CTA from '../components/CTA.astro';
-import { type Locale, t, localizedPath } from '../utils/i18n';
+import PageHero from '../components/PageHero.astro';
+import ArrowLink from '../components/ui/ArrowLink.astro';
+import Button from '../components/ui/Button.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import DisciplineProof from '../sections/services/DisciplineProof.astro';
+import ServiceRow from '../sections/services/ServiceRow.astro';
+import { disciplines } from '../data/disciplines';
+import { getPost } from '../data/posts';
+import { SHOW_PLACEHOLDERS } from '../data/publishing';
+import { services } from '../data/services';
+import { site } from '../data/site';
+import { i18n } from '../i18n/astro';
+import { localize, paths } from '../paths';
 
-const locale: Locale = 'ro';
-const breadcrumbs = [{ name: 'Servicii', href: localizedPath(locale, '/servicii') }];
-
-interface UmbrellaCard {
-  num: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  cta: string;
-  slug: string;
-}
-interface Umbrella {
-  eyebrow: string;
-  h1: string;
-  subHeadline: string;
-  intro: { p1: string; p2: string };
-  cards: UmbrellaCard[];
-  philosophy: { eyebrow: string; heading: string; body: string };
-  cta: { heading: string; body: string; button: string };
-  meta: { title: string; description: string };
-}
-const u = t<Umbrella>(locale, 'services.umbrella');
+const { lang, t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.services;
+const audit = m.content.plans.audit;
+const lines = disciplines.map((d) => ({ d, hasProof: d.proof.kind !== 'slot' || SHOW_PLACEHOLDERS }));
 ---
 
-<BaseLayout title={u.meta.title} description={u.meta.description} locale={locale} breadcrumbs={breadcrumbs}>
-  <Breadcrumbs locale={locale} items={breadcrumbs} />
-  <!-- Hero -->
-  <header class="relative overflow-hidden border-b border-gpc-border bg-gpc-white pt-8">
-    <div
-      class="pointer-events-none absolute inset-0 opacity-40"
-      style="background-image: linear-gradient(rgba(5,5,5,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(5,5,5,0.04) 1px, transparent 1px); background-size: 48px 48px;"
-      aria-hidden="true"
-    ></div>
-    <div class="relative mx-auto max-w-5xl px-6 py-16 lg:py-20">
-      <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">{u.eyebrow}</p>
-      <h1 class="mt-4 max-w-4xl hero-heavy font-display text-4xl md:text-5xl lg:text-6xl">
-        <span class="glow-green">{u.h1}</span>
-      </h1>
-      <p class="mt-6 max-w-2xl font-sans text-base leading-relaxed text-gpc-text-secondary md:text-lg">
-        {u.subHeadline}
-      </p>
-    </div>
-  </header>
-
-  <!-- Intro -->
-  <section class="reveal border-b border-gpc-border bg-gpc-card/10">
-    <div class="mx-auto max-w-3xl px-6 py-14 space-y-4">
-      <p class="font-sans text-base leading-relaxed text-gpc-ink/85">{u.intro.p1}</p>
-      <p class="font-sans text-base leading-relaxed text-gpc-ink/85">{u.intro.p2}</p>
-    </div>
-  </section>
-
-  <!-- 6-card grid -->
-  <section class="reveal border-b border-gpc-border bg-gpc-white">
-    <div class="mx-auto max-w-7xl px-6 py-16">
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {u.cards.map((card) => (
-          <a
-            href={localizedPath(locale, `/servicii/${card.slug}`)}
-            class="group relative flex h-full flex-col border border-gpc-border bg-gpc-card/30 p-6 transition-all duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] hover:-translate-y-1 hover:border-gpc-green hover:bg-gpc-card/60 hover:shadow-sm md:p-8"
-          >
-            <span
-              aria-hidden="true"
-              class="pointer-events-none absolute right-5 top-4 font-display text-6xl leading-none text-gpc-ink/5 transition-colors group-hover:text-gpc-green/20"
-            >
-              {card.num}
-            </span>
-            <span class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">{card.num}</span>
-            <h2 class="mt-4 font-display text-2xl uppercase text-gpc-ink transition-colors group-hover:text-gpc-green" style="letter-spacing:-0.5px;">
-              {card.title}
-            </h2>
-            <p class="mt-1 font-mono text-xs uppercase tracking-widest text-gpc-ink/50">{card.subtitle}</p>
-            <p class="mt-4 flex-1 font-sans text-sm leading-relaxed text-gpc-text-secondary">{card.description}</p>
-            <span class="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-gpc-ink/70 group-hover:text-gpc-green">
-              {card.cta}
-              <span class="transition-transform group-hover:translate-x-1">→</span>
-            </span>
-          </a>
+<BaseLayout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  locale="ro"
+  breadcrumbs={[{ name: t('nav.services'), href: localize(lang, paths.services) }]}
+>
+  <PageHero breadcrumbs={[{ label: t('nav.services') }]} eyebrow={copy.hero.eyebrow} title={copy.title} folio={{ n: 1, label: copy.folio }}>
+    <Fragment slot="lead">{copy.hero.lead}</Fragment>
+    <Fragment slot="actions">
+      <Button href={localize(lang, site.bookingHref)}>{copy.hero.primary}</Button>
+      <Button href={localize(lang, paths.pricing)} variant="outline" arrow={false}>{copy.hero.secondary}</Button>
+    </Fragment>
+    <nav slot="aside" aria-label={copy.hero.indexLabel} class="border-t-[3px] border-ink pt-4">
+      <p class="kicker mb-1">{copy.hero.indexLabel}</p>
+      <ol>
+        {disciplines.map((d, i) => (
+          <li class="border-b border-line">
+            <a href={`#${d.anchor}`} class="group flex min-h-14 items-baseline gap-4 py-3 font-sans text-xl font-semibold leading-tight underline decoration-transparent decoration-[0.06em] underline-offset-[0.2em] transition-colors hover:decoration-terracotta">
+              <span aria-hidden="true" class="w-8 shrink-0 font-mono text-sm font-medium tabular-nums text-terracotta">{String(i + 1).padStart(2, '0')}</span>
+              {copy.lines.items[d.id].title}
+            </a>
+          </li>
         ))}
+      </ol>
+    </nav>
+  </PageHero>
+
+  <Section tone="paper" space="sm" labelledBy="service-lines-title" folio={{ n: 2, label: copy.folio }}>
+    <h2 id="service-lines-title" class="sr-only">{copy.lines.title}</h2>
+    <ol aria-label={copy.lines.listLabel} class="border-t-[3px] border-ink">
+      {lines.map(({ d, hasProof }, i) => (
+        <li id={d.anchor} aria-labelledby={`line-${d.id}-title`} class="reveal scroll-mt-28 border-b border-ink">
+          <div class="grid items-center gap-x-6 gap-y-5 py-8 md:py-10 lg:grid-cols-12">
+            <p aria-hidden="true" class="font-display text-[3rem] font-medium leading-none tabular-nums text-terracotta md:text-[4rem] lg:col-span-2">{String(i + 1).padStart(2, '0')}</p>
+            <div class={hasProof ? 'lg:col-span-6' : 'lg:col-span-9'}>
+              <h3 id={`line-${d.id}-title`} class="type-h3">{copy.lines.items[d.id].title}</h3>
+              <p class="type-lead mt-3 text-muted">{copy.lines.items[d.id].text}</p>
+            </div>
+            {hasProof && (
+              <div class="lg:col-span-4 lg:col-start-9">
+                <DisciplineProof discipline={d} />
+                {d.proof.kind === 'pilot' && <p class="mt-2"><ArrowLink href={localize(lang, getPost('pilotMeta').to)}>{copy.lines.pilotLink}</ArrowLink></p>}
+              </div>
+            )}
+          </div>
+          {d.services.map((id) => {
+            const service = services.find((s) => s.id === id);
+            return service && <ServiceRow service={service} />;
+          })}
+        </li>
+      ))}
+    </ol>
+    <p class="reveal mt-8 text-lg font-semibold">{m.pages.pricing.plans.note}</p>
+  </Section>
+
+  <Section tone="sand" labelledBy="principles-title" folio={{ n: 3, label: copy.principles.folio }}>
+    <SectionHeader id="principles-title" eyebrow={copy.principles.eyebrow} title={copy.principles.title} intro={copy.principles.intro} />
+    <ol aria-label={copy.principles.listLabel} class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {m.content.principles.map((item, i) => (
+        <li class="reveal border-t-[3px] border-ink pt-5" style={`--reveal-delay: ${i * 80}ms`}>
+          <span aria-hidden="true" class="type-figure block text-[4.5rem] text-terracotta md:text-[5.5rem]">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="type-h3 mt-5">{item.title}</h3>
+          <p class="type-body mt-3">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section tone="paper" labelledBy="audit-offer-title" space="sm" folio={{ n: 4, label: copy.audit.folio }}>
+    <div class="grid gap-10 border-t-[3px] border-ink pt-8 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+      <div class="reveal lg:col-span-7">
+        <Eyebrow class="mb-4">{copy.audit.eyebrow}</Eyebrow>
+        <h2 id="audit-offer-title" class="type-h2 max-w-[16ch]">{copy.audit.title}</h2>
+        <p class="type-body mt-5 text-muted">{copy.audit.text}</p>
+      </div>
+      <div class="reveal flex flex-col items-start gap-6 lg:col-span-4 lg:col-start-9 lg:items-end">
+        <p class="type-figure text-[5.5rem] text-terracotta md:text-[7rem]">{audit.amount}</p>
+        <Button href={`${localize(lang, paths.pricing)}#audit`}>{copy.audit.cta}</Button>
       </div>
     </div>
-  </section>
-
-  <!-- Philosophy -->
-  <section class="reveal border-b border-gpc-border bg-gpc-card/10">
-    <div class="mx-auto max-w-3xl px-6 py-16">
-      <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">{u.philosophy.eyebrow}</p>
-      <h2 class="mt-3 font-display text-3xl text-gpc-ink md:text-4xl">{u.philosophy.heading}</h2>
-      <p
-        class="mt-6 font-sans text-base leading-relaxed text-gpc-ink/85 [&_a:hover]:no-underline [&_a]:text-gpc-green [&_a]:underline"
-        set:html={u.philosophy.body}
-      />
-    </div>
-  </section>
-
-  <CTA
-    heading={u.cta.heading}
-    subtext={u.cta.body}
-    buttonText={u.cta.button}
-    buttonLink={localizedPath(locale, '/contact')}
-  />
+  </Section>
 </BaseLayout>

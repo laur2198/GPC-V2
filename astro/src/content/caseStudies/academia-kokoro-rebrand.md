@@ -1,5 +1,5 @@
 ---
-title: "Academia Kokoro Brașov — Rebrand & creștere organică"
+title: "Academia Kokoro Brașov — Rebrand și prezență online"
 client: "Kokoro Ju Jitsu Academy"
 industry: "Arte marțiale / sport copii"
 location: "Brașov, România"
@@ -9,23 +9,6 @@ status: "În desfășurare"
 draft: false
 featured: true
 order: 2
-heroMetric:
-  value: "+595%"
-  label: "Creștere impressions Instagram"
-  context: "În 90 zile, organic pur — fără Meta Ads"
-secondaryMetrics:
-  - value: "+295%"
-    label: "Creștere reach Instagram"
-    context: "9.400 oameni unici"
-  - value: "+536%"
-    label: "Creștere followers IG"
-    context: "70 followers neti, organic"
-  - value: "+85%"
-    label: "Creștere engagement Facebook"
-    context: "Calitate de conținut, nu volum"
-  - value: "47,8%"
-    label: "Audiență din Brașov"
-    context: "Targeting hyper-local validat"
 services:
   - "Rebrand vizual (Club Sportiv → Academie)"
   - "Identitate vizuală nouă (logo, paletă, fonts)"
@@ -34,10 +17,6 @@ services:
   - "Content strategy & production"
   - "Giveaway campaign"
   - "14-day enrollment planner"
-testimonial:
-  quote: "Seriozitate, Profesionalism, Implicare. Recomand cu drag"
-  author: "Lucian Florin Bogluț"
-  role: "Fondator, Kokoro Ju Jitsu Academy · recenzie Google"
 images:
   hero: "/case-studies/kokoro/adi-portrait.png"
   siteDesktop: "/case-studies/kokoro/site-desktop.webp"
@@ -101,8 +80,7 @@ Identitate vizuală nouă: paletă **dark Japanese aesthetic** (negru, alb, roș
 
 WordPress theme dezvoltat de la zero pentru estetica academiei:
 - **Pagini noi specifice**: `/campioni/` (palmares), `/orar/` (clasificat pe vârstă), `/inscriere/` (formular optimizat conversie), `/galerie/` (proof social vizual)
-- **Mobile-first** — peste 80% din traficul kokoro.ro vine de pe telefon
-- **Performance**: Lighthouse 95+, încărcare sub 2 secunde
+- **Mobile-first** — gândit întâi pentru telefon
 
 ### Content strategy: 14-day enrollment planner
 
@@ -111,47 +89,13 @@ Calendar editorial structurat pe ciclu de 14 zile, alternând:
 - **Community content**: copii la antrenament, momente reale din academie
 - **Conversion content**: oferte înscriere, sesiuni demo, giveaway
 
-## Rezultate organice — 90 zile, ZERO buget Meta Ads
-
-Toate cifrele de mai jos sunt **organice**. Nu am rulat campanii plătite pe Kokoro. Acesta e un studiu de caz despre fundație organică solidă, nu despre amplificare prin reclame.
-
-### Instagram (2 mar — 30 mai 2026)
-
-| Metric | Înainte | După 90 zile | Creștere |
-|---|---|---|---|
-| Impressions | bază | 62.300 | **+595%** |
-| Reach | bază | 9.400 | **+295%** |
-| Profile visits | bază | 969 | **+592%** |
-| Net followers | bază | +70 | **+536%** |
-
-**Top performing reel**: featuring Adi Bogluț — 4.032 reach individual (crosspost organic, fără promovare).
-
-### Facebook (1 apr — 30 mai 2026)
-
-| Metric | Martie (baseline) | Apr-Mai | Creștere |
-|---|---|---|---|
-| Page reach | 29.700 | 28.900 | -2,7% |
-| Page impressions | 92.500 | 123.400 | +33% |
-| **Engagement total** | **1.900** | **4.300** | **+126%** |
-| Net followers | bază | +86 | +25% |
-
-**Insight cheie**: reach-ul Facebook a rămas relativ constant, dar engagement-ul s-a dublat. Asta înseamnă conținutul devine semnificativ mai bun per impresie — exact ce voiam ca strategie.
-
-### Audiență — validare targeting hyper-local
-
-- **Brașov**: 47,8% din audiență
-- **România**: 91,6% din audiență
-- **Restul**: diaspora românească (mai ales Italia, UK)
-
-Pentru o academie locală, asta e ideal. Resursele organice nu se irosesc pe geografii unde nu putem servi.
-
 ## De ce contează
 
 Story-ul Kokoro demonstrează un principiu fundamental: **înainte să rulezi reclame, ai nevoie de o fundație organică solidă**.
 
-O reclamă plătită aruncată peste un cont social inconsistent și un site slab = bani aruncați. O fundație organică care funcționează deja, amplificată prin ads, scalează exponențial.
+O reclamă plătită aruncată peste un cont social inconsistent și un site slab = bani aruncați.
 
-Pentru Kokoro, suntem la finalul fazei de fundație. Următoarea fază — amplificare prin Meta Ads — va construi peste rezultate organice deja validate, nu peste promisiuni.
+Pentru Kokoro, suntem la finalul fazei de fundație. Următoarea fază — amplificare prin Meta Ads — va construi peste această fundație, nu peste promisiuni.
 
 ## Ce urmează
 

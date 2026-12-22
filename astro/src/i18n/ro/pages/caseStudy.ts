@@ -6,6 +6,10 @@ import { stories } from '../cases';
 //  - classic: the short template, `cases[id]` below (only BYG Tractări); caseCopy.ts turns it into the same sections.
 // Only facts from the documents (design_planning.md §7). A gap stays a visible [placeholder].
 export const caseStudy = {
+  /** <meta description> of a case page: "{client}", "{sector}", "{result}". */
+  metaDescription: 'Reportaj Ribalta Studio: {client}, {sector}. {result}. Ce am găsit, ce am făcut și ce s‑a schimbat, cu cifre măsurate.',
+  /** Legacy pages (the live site's text): labels of the extra fact rows and the gallery. */
+  legacy: { website: 'Site', services: 'Ce am livrat', status: 'Stadiu', gallery: 'Galerie', galleryTitle: 'Proiectul în imagini' },
   /** "{client}" is replaced with the client's name. */
   documentTitle: '{client} — reportaj',
   /** Editorial folio in the left margin. */

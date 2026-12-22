@@ -1,5 +1,5 @@
 ---
-import { Clapperboard, Compass, Megaphone, MonitorSmartphone, Search, Target } from '@lucide/astro';
+import { Clapperboard, Compass, Eye, Handshake, Megaphone, MonitorSmartphone, PenTool, Search, Target } from '@lucide/astro';
 import type { IconName } from '../../data/services';
 // Lucide icons by name (data files stay free of component imports). stroke-width 1.75, decorative next to text.
 interface Props { name: IconName; class?: string }
@@ -11,6 +11,9 @@ const icons = {
   'monitor-smartphone': MonitorSmartphone,
   search: Search,
   target: Target,
+  handshake: Handshake,
+  eye: Eye,
+  'pen-tool': PenTool,
 };
 const Cmp = icons[name];
 ---

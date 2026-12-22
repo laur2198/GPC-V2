@@ -1,6 +1,10 @@
 // Servicii (Cuprins, /servicii). Voice: first person, short titles. Clitic hyphens use U+2011. Prices are NEVER typed here:
 // they are read from content.plans; the pilot figures from content.pilot. Lemet Stone and BYG are not named on this page.
 export const services = {
+  meta: {
+    title: 'Servicii: reclame, site-uri, video, social media | Ribalta',
+    description: 'Meta Ads și Google Ads, site‑uri rapide, video și foto, strategie și social media. Patru servicii, un singur om, din Brașov. Prețuri la vedere.',
+  },
   title: 'Ce fac pentru afacerea ta.',
   folio: 'Cuprins',
   hero: {

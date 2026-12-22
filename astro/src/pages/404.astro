@@ -1,95 +1,40 @@
 ---
+// 404, "o pagină lipsă din revistă": cream hero with a way back to the cover and to the reports; beside it a big 404 in
+// Bodoni and the main pages as a ruled list. noindex, no canonical, no alternates (served at whatever URL was missing),
+// absent from the sitemap; the language switch still offers the three home pages.
+import { ArrowRight } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { localizedPath } from '../utils/i18n';
-import { LEGAL_PATHS } from '../utils/legal-routes.mjs';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+import { navItems } from '../components/navItems';
+import { i18n } from '../i18n/astro';
+import { localize, paths } from '../paths';
 
-const meta = {
-  title: '404 — Pagină inexistentă | Green Pheonix',
-  description: 'Resursa pe care o cauți nu există în sistem. Întoarce-te la pagina principală sau contactează-ne.',
-};
-
-// Shown as a directory listing, so every entry must be a page that exists,
-// in its canonical form. The privacy policy comes from the shared route map.
-const knownRoutes = [
-  '/',
-  '/servicii/',
-  '/portofoliu/',
-  '/blog/',
-  '/despre/',
-  '/contact/',
-  LEGAL_PATHS.privacy.ro,
-  '/en/',
-  '/it/',
-];
+const { lang, t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.notFound;
 ---
 
-{/* 404 is noindex, nofollow and absent from the sitemap: it belongs to no
-    hreflang set and is served at whatever URL was missing, so it declares
-    neither alternates nor a canonical. hreflangPaths stays so the language
-    switcher still offers the three homepages as a way out. */}
-<BaseLayout
-  title={meta.title}
-  description={meta.description}
-  locale="ro"
-  noindex
-  noAlternates
-  noCanonical
-  hreflangPaths={{ ro: '/', en: '/en/', it: '/it/' }}
->
-  <section class="relative min-h-[70vh] overflow-hidden border-b border-gpc-border bg-gpc-white">
-    <div
-      class="pointer-events-none absolute inset-0 opacity-30"
-      style="background-image: linear-gradient(rgba(5,5,5,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(5,5,5,0.04) 1px, transparent 1px); background-size: 48px 48px;"
-      aria-hidden="true"
-    ></div>
-    <div class="scanline pointer-events-none absolute inset-0" aria-hidden="true"></div>
-
-    <div class="relative mx-auto grid max-w-6xl gap-10 px-6 py-24 lg:grid-cols-12 lg:py-32">
-      <div class="lg:col-span-7">
-        <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">// SYSTEM_ERROR</p>
-        <h1 class="mt-4 font-display text-7xl leading-none md:text-8xl lg:text-9xl">
-          <span class="glow-green">404</span>
-        </h1>
-        <p class="mt-6 font-display text-xl text-gpc-ink md:text-2xl">
-          PAGE NOT FOUND
-        </p>
-        <p class="mt-3 max-w-xl font-sans text-sm leading-relaxed text-gpc-ink/70">
-          Această resursă nu există în sistem. Probabil a fost mutată, redenumită sau nu a existat niciodată.
-        </p>
-
-        <div class="mt-10 flex flex-wrap gap-4">
-          <a
-            href={localizedPath('ro', '/')}
-            class="group inline-flex items-center gap-2 border border-gpc-green bg-gpc-green/10 px-6 py-3 font-mono text-sm uppercase tracking-widest text-gpc-green shadow-sm transition-all hover:bg-gpc-green hover:text-gpc-ink hover:shadow-sm"
-          >
-            Înapoi acasă
-            <span class="transition-transform group-hover:translate-x-1">→</span>
-          </a>
-          <a
-            href={localizedPath('ro', '/contact')}
-            class="inline-flex items-center gap-2 border border-gpc-border/40 px-6 py-3 font-mono text-sm uppercase tracking-widest text-gpc-ink transition-colors hover:border-gpc-green hover:text-gpc-green"
-          >
-            Contactează-ne →
-          </a>
-        </div>
-      </div>
-
-      <aside class="lg:col-span-5">
-        <div class="border border-gpc-border bg-gpc-card/30 p-5 font-sans text-xs leading-relaxed">
-          <div class="flex items-center gap-2 border-b border-gpc-border pb-2 text-gpc-ink/60">
-            <span class="h-1.5 w-1.5 rounded-full bg-gpc-green "></span>
-            <span>greenpheonix@terminal:~$</span>
-          </div>
-          <pre class="mt-3 whitespace-pre-wrap text-gpc-ink/80"><span class="text-gpc-green">$</span> ls /pages
-{knownRoutes.map((r) => `\n${r}`).join('')}
-
-<span class="text-gpc-green">$</span> cat /var/log/error.log
-[ERR] route resolution failed
-[INFO] suggested action: pick one of the
-       directories listed above
-<span class="text-gpc-green animate-pulse">_</span></pre>
-        </div>
-      </aside>
-    </div>
-  </section>
+<BaseLayout title={`${copy.title} | Ribalta Studio`} description={copy.lead} locale="ro" noindex noAlternates noCanonical hreflangPaths={{ ro: '/', en: '/en/', it: '/it/' }}>
+  <PageHero eyebrow={copy.eyebrow} title={copy.headline} folio={{ n: 404, label: copy.folio }}>
+    <Fragment slot="lead">{copy.lead}</Fragment>
+    <Fragment slot="actions">
+      <Button href={localize(lang, paths.home)} data-testid="not-found-home-link">{copy.backHome}</Button>
+      <Button href={localize(lang, paths.portfolio)} variant="outline" arrow={false}>{copy.reports}</Button>
+    </Fragment>
+    <nav slot="aside" aria-label={copy.linksLabel}>
+      <p aria-hidden="true" class="type-cover-number">404</p>
+      <p class="kicker mb-3 mt-6">{copy.linksLabel}</p>
+      <ul class="border-t-[3px] border-ink">
+        {navItems.map((item, i) => (
+          <li class="border-b border-line">
+            <a href={localize(lang, item.to)} class="group flex min-h-12 items-center gap-4 py-3 font-display text-[1.625rem] font-medium leading-tight">
+              <span aria-hidden="true" class="w-8 shrink-0 font-mono text-sm font-medium tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
+              <span class="decoration-terracotta decoration-[0.06em] underline-offset-[0.2em] group-hover:underline">{t(item.label)}</span>
+              <ArrowRight aria-hidden="true" class="ml-auto h-5 w-5 -translate-x-1 text-terracotta opacity-0 transition-[opacity,transform] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" stroke-width={2} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </PageHero>
 </BaseLayout>

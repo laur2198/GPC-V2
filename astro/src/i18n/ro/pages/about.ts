@@ -1,6 +1,10 @@
 // Despre (/despre), the "Editorial" page: the letter, the story of the name, the roles, the values, the languages, Brașov.
 // letter.quote is the founder's exact sentence: do not reword it. No facts beyond those in the brief (no years, no past jobs).
 export const about = {
+  meta: {
+    title: 'Despre Laurențiu Bogdan, fondator Ribalta Studio',
+    description: 'Un singur om, de la strategie la cod și video. Cine sunt, de unde vine numele Ribalta și cum lucrez, din Brașov, în română, italiană sau engleză.',
+  },
   title: 'Cine lucrează la proiectul tău? Eu.',
   folio: 'Editorial',
   hero: {

@@ -1,6 +1,10 @@
 // Contact (/contact), the "Corespondență" page. The booking frame is a placeholder for the Cal.com embed (link: [de completat]);
 // the form has no backend yet (its success state says so). The email stays a placeholder until the domain is bought.
 export const contact = {
+  meta: {
+    title: 'Contact: programează un apel de 30 de minute | Ribalta',
+    description: 'Apel gratuit de 30 de minute, fără obligații. Sau scrie‑mi un mesaj, pe WhatsApp la +40 793 650 902 sau pe email. Răspuns în 24 de ore lucrătoare.',
+  },
   title: 'Programează un apel de 30 de minute.',
   folio: 'Corespondență',
   hero: {
@@ -48,6 +52,8 @@ export const contact = {
     privacyNote: 'Folosesc datele tale doar ca să‑ți răspund.',
     privacyLink: 'Politica de confidențialitate',
     errorSummary: 'Mai trebuie completat:',
+    sending: 'Se trimite…',
+    sendError: 'Mesajul nu a putut fi trimis. Încearcă din nou sau scrie‑mi pe WhatsApp.',
     errors: {
       nameRequired: 'Scrie‑mi numele tău.',
       nameShort: 'Numele trebuie să aibă cel puțin 2 litere.',
@@ -59,7 +65,8 @@ export const contact = {
     },
     success: {
       title: 'Mulțumesc pentru mesaj!',
-      text: 'În versiunea publicată, îți răspund în cel mult 24 de ore lucrătoare, la adresa pe care ai lăsat‑o.',
+      text: 'Îți răspund în cel mult 24 de ore lucrătoare, la adresa pe care ai lăsat‑o.',
+      metaDescription: 'Mesajul tău a ajuns. Îți răspund în cel mult 24 de ore lucrătoare.',
       demo: 'Notă: aceasta este o versiune demo. Formularul nu este încă conectat, deci mesajul nu a fost trimis. Pentru un răspuns real, scrie pe WhatsApp.',
       again: 'Trimite alt mesaj',
     },

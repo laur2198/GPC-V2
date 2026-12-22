@@ -1,5 +1,9 @@
 // Strings of the Blog index (/blog). Also read by the article page for its related posts.
 export const blog = {
+  meta: {
+    title: 'Blog: note despre site-uri, reclame, social media | Ribalta',
+    description: 'Ce am învățat lucrând la site‑uri, conținut și reclame pentru afaceri mici: ROAS, buget Facebook Ads, SEO local, landing page‑uri. Fără jargon.',
+  },
   title: 'Blog',
   hero: {
     eyebrow: 'Rubrici · Blog',

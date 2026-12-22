@@ -1,0 +1,10 @@
+---
+import { fill } from '../../data/figures';
+// A string of copy with its {placeholders} filled and its [DE COMPLETAT …] / [DE VERIFICAT …] gaps highlighted (amber
+// marker, ink text): a draft never hides a gap. Published pages must contain none (checked in the final report).
+interface Props { text: string; values?: Record<string, string> }
+const { text, values } = Astro.props;
+const GAP = /(\[[^\]]*(?:de completat|de verificat)[^\]]*\])/i;
+const parts = (values ? fill(text, values) : text).split(GAP);
+---
+{parts.map((part, i) => (i % 2 === 1 ? <mark class="rounded-[2px] border-b border-ink bg-amber-300 px-1 text-ink [box-decoration-break:clone]">{part}</mark> : part))}

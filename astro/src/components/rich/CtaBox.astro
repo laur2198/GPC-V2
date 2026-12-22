@@ -1,0 +1,17 @@
+---
+import Button from '../ui/Button.astro';
+import RichText from './RichText.astro';
+import { site } from '../../data/site';
+import { i18n } from '../../i18n/astro';
+import { localize } from '../../paths';
+// The "Îndemn" of a document: a cream island (1px ink, 3px ink rule on top) with the document's own sentence in Bodoni and
+// the terracotta button that books the free call.
+interface Props { text: string }
+const { text } = Astro.props;
+const { lang, t } = i18n(Astro.currentLocale);
+---
+<aside class="border border-t-[3px] border-ink bg-paper px-6 py-8 text-ink sm:px-10 sm:py-10">
+  <p class="kicker">{t('ui.ctaEyebrow')}</p>
+  <p class="mt-4 max-w-[30ch] text-balance font-display text-[1.625rem] font-medium leading-[1.12] md:text-[2rem]"><RichText text={text} /></p>
+  <div class="mt-7"><Button href={localize(lang, site.bookingHref)}>{t('ui.ctaButton')}</Button></div>
+</aside>

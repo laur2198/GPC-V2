@@ -1,0 +1,43 @@
+---
+import { ChevronDown } from '@lucide/astro';
+// Table of contents of an article: a collapsible block on phones and tablets, a sticky column from lg, where the section
+// being read is marked with a terracotta line on the ink rule (plain JS, scroll-driven, no loop).
+interface Props { items: { id: string; title: string }[]; title: string; label: string }
+const { items, title, label } = Astro.props;
+const link = 'group relative flex min-h-11 items-start gap-3 py-2 pl-5 text-lg leading-snug text-muted transition-colors hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-ink';
+---
+{items.length > 0 && (
+  <Fragment>
+    <details class="group mb-10 rounded-[2px] border border-ink bg-sand px-5 lg:hidden">
+      <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">{title}<ChevronDown aria-hidden="true" class="h-5 w-5 transition-transform duration-200 group-open:rotate-180" /></summary>
+      <nav aria-label={label} class="pb-4"><ol class="space-y-0.5 border-l border-ink">{items.map((item, i) => <li><a href={`#${item.id}`} class={link}><span class="w-7 shrink-0 tabular-nums">{i + 1}.</span><span>{item.title}</span></a></li>)}</ol></nav>
+    </details>
+    <nav aria-label={label} data-article-toc class="hidden lg:sticky lg:top-28 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+      <p class="kicker mb-4">{title}</p>
+      <ol class="space-y-0.5 border-l border-ink">
+        {items.map((item, i) => (
+          <li><a href={`#${item.id}`} data-toc-link={item.id} class={link}><span aria-hidden="true" class="absolute -left-[2px] bottom-1 top-1 w-[3px] bg-transparent transition-colors group-hover:bg-line group-aria-[current=location]:bg-terracotta"></span><span class="w-7 shrink-0 tabular-nums">{i + 1}.</span><span>{item.title}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+  </Fragment>
+)}
+
+<script>
+  const links = new Map(Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-article-toc] [data-toc-link]')).map((a) => [a.dataset.tocLink!, a]));
+  const heads = Array.from(links.keys()).map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+  if (heads.length && 'IntersectionObserver' in window) {
+    const mark = (id: string) => links.forEach((a, key) => (key === id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    const io = new IntersectionObserver(
+      () => {
+        // The last heading above a line at 30% of the screen is the section being read.
+        const line = innerHeight * 0.3;
+        const current = [...heads].reverse().find((h) => h.getBoundingClientRect().top <= line) ?? heads[0];
+        mark(current.id);
+      },
+      { rootMargin: '0px 0px -60% 0px', threshold: [0, 1] },
+    );
+    heads.forEach((h) => io.observe(h));
+    mark(heads[0].id);
+  }
+</script>

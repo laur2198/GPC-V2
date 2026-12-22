@@ -1,52 +1,31 @@
 ---
+// /servicii/social-media/ — one of the five service pages kept from the live site, on the Revista system (sections/services/ServiceDetail.astro).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ServiceDetail from '../../components/ServiceDetail.astro';
-import { type Locale, t, localizedPath } from '../../utils/i18n';
+import ServiceDetail from '../../sections/services/ServiceDetail.astro';
+import { i18n } from '../../i18n/astro';
+import { serviceDetails } from '../../i18n/ro/serviceDetails';
+import { localize, paths } from '../../paths';
 
-const locale: Locale = 'ro';
-const meta = t<{ title: string; description: string }>(locale, 'services.socialMedia.meta');
-
-const breadcrumbs = [
-  { name: 'Servicii', href: localizedPath(locale, '/servicii') },
-  { name: "Social Media", href: localizedPath(locale, '/servicii/social-media') },
-];
-
+const { lang, t, m } = i18n(Astro.currentLocale);
+const s = serviceDetails.socialMedia;
+const name = m.content.services.socialMedia.title;
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  '@id': 'https://greenpheonixconcept.com/servicii/social-media#service',
-  name: "Social Media — Strategie, content și community",
+  name,
+  serviceType: name,
+  description: s.meta.description,
   provider: { '@id': 'https://greenpheonixconcept.com/#organization' },
-  serviceType: "Social Media Marketing",
-  category: "Content Marketing",
-  description: meta.description,
-  areaServed: [
-    { '@type': 'Country', name: 'Romania' },
-    { '@type': 'Country', name: 'Italy' },
-  ],
-  audience: {
-    '@type': 'BusinessAudience',
-    audienceType: 'Small and medium businesses',
-  },
-  offers: {
-    '@type': 'Offer',
-    availability: 'https://schema.org/InStock',
-    priceCurrency: 'EUR',
-    priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR' },
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: "Social Media Services",
-    itemListElement: ["Content strategy și pillars","Content calendar 30 zile","Community management","Reels și carousels production"].map((n) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: n },
-    })),
-  },
+  areaServed: { '@type': 'Country', name: 'Romania' },
 };
 ---
 
-<BaseLayout title={meta.title} description={meta.description} locale={locale} breadcrumbs={breadcrumbs} jsonLd={[serviceSchema]}>
-  <Breadcrumbs locale={locale} items={breadcrumbs} />
-  <ServiceDetail locale={locale} service="socialMedia" />
+<BaseLayout
+  title={s.meta.title}
+  description={s.meta.description}
+  locale="ro"
+  breadcrumbs={[{ name: t('nav.services'), href: localize(lang, paths.services) }, { name, href: Astro.url.pathname }]}
+  jsonLd={[serviceSchema]}
+>
+  <ServiceDetail detail="socialMedia" serviceId="socialMedia" folio="Rubrică" />
 </BaseLayout>

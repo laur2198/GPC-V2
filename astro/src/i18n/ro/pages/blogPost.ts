@@ -4,6 +4,27 @@
 // Placeholders filled from the single sources: {plan} / {price} = content.plans.socialAds, {pilotCost} = the cost per
 // visit of the anonymous Meta Ads pilot (content.pilot). No other figures in the article.
 export const blogPost = {
+  /** <title> of each article page (under 60 characters; the long headline stays the H1). */
+  /** <title> of the live site's articles kept at their URLs (Markdown), keyed by slug. */
+  mdMetaTitles: {
+    'cum-alegi-agentie-marketing': 'Cum alegi o agenție de marketing | Ribalta',
+    'cum-calculezi-roas': 'Cum calculezi ROAS-ul corect | Ribalta',
+    'de-ce-reclamele-nu-aduc-clienti': 'De ce reclamele nu aduc clienți | Ribalta',
+    'facebook-ads-sau-google-ads': 'Facebook Ads sau Google Ads: cum alegi | Ribalta',
+    'landing-page-care-converteste': 'Anatomia unui landing page care convertește | Ribalta',
+    'pagini-de-zona-seo-local': 'Pagini de zonă: SEO local pe mai multe județe | Ribalta',
+    'promovare-online-cluburi-sportive': 'Promovare online pentru cluburi sportive | Ribalta',
+    'raport-ads-ce-sa-ceri-agentiei': 'Ce să ceri în raportul lunar de reclame | Ribalta',
+    'site-de-prezentare-vs-landing-page': 'Site de prezentare sau landing page? | Ribalta',
+  },
+  metaTitles: {
+    metaAdsBudget: 'Buget Facebook Ads în 2026: cât să pui deoparte | Ribalta',
+    ioanaSpeed: 'De la 7,9 la 3,2 secunde: site mai rapid pe mobil | Ribalta',
+    pilotMeta: '855 de vizite din 750 de lei: pilot Meta Ads | Ribalta',
+    stoneCalculator: 'Calculator de preț pentru piatră naturală | Ribalta',
+    duplicateProfiles: 'Două profiluri Google pentru aceeași afacere | Ribalta',
+    pageSpeed100: 'Scor 100 în PageSpeed: ce înseamnă și ce nu | Ribalta',
+  },
   title: 'Buget Facebook Ads în 2026',
   hero: {
     kicker: 'Articol',

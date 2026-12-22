@@ -99,7 +99,7 @@ const OG_ROUTES = new Set([
   'index', 'servicii', 'preturi', 'despre', 'procesul', 'contact', 'portofoliu',
   'servicii/meta-ads', 'servicii/google-ads', 'servicii/social-media',
   'servicii/web-development', 'servicii/strategie-audit', 'servicii/content-production',
-  'portofoliu/academia-kokoro-rebrand', 'portofoliu/lemet-stone-plugin-marketing',
+  'portofoliu/academia-kokoro-rebrand', 'portofoliu/ioana-balan-seo-local', 'portofoliu/byg-tractari-sibiu',
 ]);
 // Split the locale prefix off the path but keep it, so en/it pages point at
 // their own localized OG card instead of the RO master. Key matches the OG
@@ -137,9 +137,9 @@ const xDefault = xDefaultPath ? new URL(xDefaultPath, site).toString() : undefin
 const switchTargets: Partial<Record<Locale, string>> = noAlternates
   ? Object.fromEntries(locales.map((l) => [l, localizedPath(l, '/')]))
   : Object.fromEntries(clusterLocales.map((l) => [l, hreflangPaths?.[l] ?? switchLocalePath(Astro.url, l)]));
-// No closing booking band on the cover and on Contact: both end on their own call to action.
+// No closing booking band on the cover and on Contact (both end on their own call to action), nor on the thank-you pages.
 const basePath = stripLocaleFromPath(Astro.url.pathname);
-const showBookingBand = basePath !== '/' && basePath !== '/contact/';
+const showBookingBand = !['/', '/contact/', '/multumim/', '/thank-you/', '/grazie/'].includes(basePath);
 
 const orgId = `${site.origin}/#organization`;
 const personId = `${site.origin}/despre#person`;

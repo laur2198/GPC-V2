@@ -1,128 +1,119 @@
 ---
+// Procesul (/procesul/): cream hero (the five steps as an index beside the H1) → sand process line (StepList) → the five
+// steps as big ruled rows alternating cream / sand → sand backstage (labelled frames: preview only) → cream FAQ → the
+// global closing band. Step names come from content.process.steps (the same source as the cover).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import CTA from '../components/CTA.astro';
-import { type Locale, t, localizedPath } from '../utils/i18n';
+import PageHero from '../components/PageHero.astro';
+import ArrowLink from '../components/ui/ArrowLink.astro';
+import Button from '../components/ui/Button.astro';
+import CheckList from '../components/ui/CheckList.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Faq from '../components/ui/Faq.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import StepList from '../components/ui/StepList.astro';
+import EmptyWorkSlot from '../components/work/EmptyWorkSlot.astro';
+import { fill } from '../data/figures';
+import { SHOW_PLACEHOLDERS } from '../data/publishing';
+import { i18n } from '../i18n/astro';
+import { localize, paths } from '../paths';
 
-const locale: Locale = 'ro';
-const breadcrumbs = [{ name: 'Procesul', href: localizedPath(locale, '/procesul') }];
-
-interface Step {
-  num: string;
-  heading: string;
-  duration: string;
-  cost: string;
-  body: string;
-  deliverTitle: string;
-  deliver: string[];
-}
-interface ProcessCopy {
-  meta: { title: string; description: string };
-  h1: string;
-  subHeadline: string;
-  intro: { eyebrow: string; heading: string; p1: string; p2: string; risks: string[]; p3: string };
-  steps: Step[];
-  cta: { heading: string; body: string; button: string };
-}
-const p = t<ProcessCopy>(locale, 'process');
-
-// HowTo schema (low-priority SEO aid).
-const howToSchema = {
+const { lang, t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.process;
+const steps = m.content.process.steps;
+const details = copy.detail.steps;
+const faq = copy.faq.items.map((f) => ({ q: f.q, a: fill(f.a, { audit: m.content.plans.audit.amount }) }));
+const howTo = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: p.h1,
-  description: p.subHeadline,
-  step: p.steps.map((s, i) => ({
-    '@type': 'HowToStep',
-    position: i + 1,
-    name: s.heading,
-    text: s.body,
-  })),
+  name: copy.title,
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: details[i]?.text ?? s.text })),
 };
 ---
 
-<BaseLayout title={p.meta.title} description={p.meta.description} locale={locale} breadcrumbs={breadcrumbs}>
-  <Breadcrumbs locale={locale} items={breadcrumbs} />
-  <!-- Hero -->
-  <header class="relative overflow-hidden border-b border-gpc-border bg-gpc-white pt-8">
-    <div
-      class="pointer-events-none absolute inset-0 opacity-40"
-      style="background-image: linear-gradient(rgba(5,5,5,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(5,5,5,0.04) 1px, transparent 1px); background-size: 48px 48px;"
-      aria-hidden="true"
-    ></div>
-    <div class="relative mx-auto max-w-5xl px-6 py-16 lg:py-20">
-      <h1 class="max-w-4xl hero-heavy font-display text-4xl md:text-5xl lg:text-6xl">
-        <span class="glow-green">{p.h1}</span>
-      </h1>
-      <p class="mt-6 max-w-2xl font-sans text-base leading-relaxed text-gpc-text-secondary md:text-lg">
-        {p.subHeadline}
-      </p>
-    </div>
-  </header>
-
-  <!-- Intro / philosophy -->
-  <section class="reveal border-b border-gpc-border bg-gpc-card/10">
-    <div class="mx-auto max-w-3xl px-6 py-16">
-      <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">{p.intro.eyebrow}</p>
-      <h2 class="mt-3 font-display text-3xl text-gpc-ink md:text-4xl">{p.intro.heading}</h2>
-      <p class="mt-6 font-sans text-base leading-relaxed text-gpc-ink/85" set:html={p.intro.p1} />
-      <p class="mt-4 font-sans text-base leading-relaxed text-gpc-ink/85">{p.intro.p2}</p>
-      <ol class="mt-4 space-y-3">
-        {p.intro.risks.map((r, i) => (
-          <li class="flex gap-3 font-sans text-sm leading-relaxed text-gpc-ink/80">
-            <span class="font-mono text-gpc-red">{i + 1}.</span>
-            <span>{r}</span>
+<BaseLayout title={copy.meta.title} description={copy.meta.description} locale="ro" breadcrumbs={[{ name: t('nav.process'), href: localize(lang, paths.process) }]} faqSchema={faq.map((f) => ({ question: f.q, answer: f.a }))} jsonLd={[howTo]}>
+  <PageHero breadcrumbs={[{ label: t('nav.process') }]} eyebrow={copy.hero.eyebrow} title={copy.title} folio={{ n: 1, label: copy.folio }}>
+    <Fragment slot="lead">{copy.hero.lead}</Fragment>
+    <Fragment slot="actions"><Button href={`#${details[0].anchor}`}>{copy.hero.primary}</Button></Fragment>
+    <nav slot="aside" aria-label={copy.hero.indexLabel}>
+      <p class="kicker mb-3">{copy.hero.indexLabel}</p>
+      <ol class="border-t-[3px] border-ink">
+        {steps.map((step, i) => (
+          <li class="border-b border-line">
+            <a href={`#${details[i]?.anchor ?? ''}`} class="group flex min-h-14 items-center gap-4 py-2.5 font-display text-[1.625rem] font-medium leading-tight transition-transform duration-150 hover:translate-x-1">
+              <span aria-hidden="true" class="w-8 shrink-0 font-mono text-sm font-medium tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
+              <span class="decoration-terracotta decoration-[0.06em] underline-offset-[0.2em] group-hover:underline">{step.title}</span>
+              <span aria-hidden="true" class="ml-auto h-2.5 w-2.5 shrink-0 bg-terracotta opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"></span>
+            </a>
           </li>
         ))}
       </ol>
-      <p class="mt-6 font-sans text-base font-medium leading-relaxed text-gpc-ink">{p.intro.p3}</p>
+    </nav>
+  </PageHero>
+
+  <Section tone="sand" labelledBy="process-overview-title" folio={{ n: 2, label: copy.overview.folio }}>
+    <SectionHeader id="process-overview-title" eyebrow={copy.overview.eyebrow} title={copy.overview.title} intro={copy.overview.intro} />
+    <StepList steps={steps} stepLabel={t('ui.stepLabel')} />
+  </Section>
+
+  <Section tone="paper" labelledBy="process-detail-title" folio={{ n: 3, label: copy.detail.folio }} class="!pb-8 md:!pb-10">
+    <SectionHeader id="process-detail-title" eyebrow={copy.detail.eyebrow} title={copy.detail.title} class="!mb-0 md:!mb-0" />
+  </Section>
+  {steps.map((step, i) => {
+    const detail = details[i];
+    return detail && (
+      <Section tone={i % 2 === 1 ? 'sand' : 'paper'} id={detail.anchor} labelledBy={`process-step-${detail.anchor}`} space="sm" rule class="scroll-mt-20">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-6">
+          <div class="reveal lg:col-span-3">
+            <p aria-hidden="true" class="type-figure text-[5.5rem] leading-none text-terracotta md:text-[8rem]">{String(i + 1).padStart(2, '0')}</p>
+            <p class="kicker mt-5">{copy.detail.durationLabel}</p>
+            <p class="mt-1.5 max-w-[24ch] text-lg font-semibold leading-snug">{detail.duration}</p>
+          </div>
+          <div class="reveal lg:col-span-5" style="--reveal-delay: 80ms">
+            <h3 id={`process-step-${detail.anchor}`} class="type-h2 max-w-[14ch] !text-[clamp(2rem,1.5rem+2vw,3rem)]"><span class="sr-only">{t('ui.stepLabel')} {i + 1}: </span>{step.title}</h3>
+            <p class="type-body mt-5">{detail.text}</p>
+          </div>
+          <div class="reveal border-t-[3px] border-ink pt-5 lg:col-span-4" style="--reveal-delay: 160ms">
+            <p class="kicker mb-4">{copy.detail.youGetLabel}</p>
+            <CheckList items={detail.gets} />
+          </div>
+        </div>
+      </Section>
+    );
+  })}
+
+  {SHOW_PLACEHOLDERS && (
+    <Section tone="sand" labelledBy="process-backstage-title" folio={{ n: 4, label: copy.backstage.folio }}>
+      <SectionHeader id="process-backstage-title" eyebrow={copy.backstage.eyebrow} title={copy.backstage.title} />
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-x-6">
+        {copy.backstage.items.map((item, i) => {
+          const index = details.findIndex((s) => s.anchor === item.anchor);
+          const step = steps[index];
+          return step && (
+            <figure class:list={['reveal', i === 0 ? 'lg:col-span-7' : 'lg:col-span-4 lg:col-start-9 lg:mt-20']} style={`--reveal-delay: ${i * 90}ms`}>
+              <EmptyWorkSlot label={item.slot} note={item.note} class={i === 0 ? 'aspect-[4/3]' : 'aspect-[16/10] sm:aspect-[4/3] lg:aspect-[4/5]'} />
+              <figcaption class="mt-6">
+                <p class="kicker tabular-nums">{copy.backstage.stepLabel} {String(index + 1).padStart(2, '0')}</p>
+                <h3 class="type-h3 mt-2 !text-[1.625rem]">{step.title}</h3>
+                <p class="type-body mt-3">{item.text}</p>
+                <div class="mt-3"><ArrowLink href={`#${item.anchor}`} tone="ink">{copy.backstage.linkLabel}</ArrowLink></div>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </Section>
+  )}
+
+  <Section tone="paper" labelledBy="process-faq-title" folio={{ n: SHOW_PLACEHOLDERS ? 5 : 4, label: copy.faq.folio }}>
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-6">
+      <div class="reveal lg:col-span-4">
+        <div class="lg:sticky lg:top-32">
+          <Eyebrow class="mb-3">{copy.faq.eyebrow}</Eyebrow>
+          <h2 id="process-faq-title" class="type-h2">{copy.faq.title}</h2>
+        </div>
+      </div>
+      <Faq items={faq} class="reveal lg:col-span-7 lg:col-start-6" />
     </div>
-  </section>
-
-  <!-- 5 steps -->
-  <section class="border-b border-gpc-border bg-gpc-white">
-    <div class="mx-auto max-w-5xl px-6 py-16">
-      <ol class="space-y-8">
-        {p.steps.map((step) => (
-          <li class="reveal border border-gpc-border bg-gpc-card/20 p-6 transition-colors duration-300 hover:border-gpc-green md:p-10">
-            <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <span class="font-display text-5xl leading-none text-gpc-green">{step.num}</span>
-              <h3 class="font-display text-2xl uppercase text-gpc-ink md:text-3xl" style="letter-spacing:-0.5px;">
-                {step.heading}
-              </h3>
-            </div>
-            <div class="mt-4 flex flex-wrap gap-3">
-              <span class="inline-block border border-gpc-border bg-gpc-white px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gpc-ink/70">
-                ⏱ {step.duration}
-              </span>
-              <span class="inline-block border border-gpc-green/40 bg-gpc-green/5 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gpc-green">
-                {step.cost}
-              </span>
-            </div>
-            <p class="mt-6 max-w-3xl font-sans text-base leading-relaxed text-gpc-ink/85">{step.body}</p>
-            <div class="mt-6 border-t border-gpc-border pt-5">
-              <p class="font-mono text-xs uppercase tracking-[0.2em] text-gpc-green">{step.deliverTitle}</p>
-              <ul class="mt-3 space-y-2">
-                {step.deliver.map((di) => (
-                  <li class="flex gap-2 font-sans text-sm leading-relaxed text-gpc-ink/80">
-                    <span class="text-gpc-green">→</span>
-                    <span>{di}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <CTA
-    heading={p.cta.heading}
-    subtext={p.cta.body}
-    buttonText={p.cta.button}
-    buttonLink={localizedPath(locale, '/contact')}
-  />
-
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+  </Section>
 </BaseLayout>

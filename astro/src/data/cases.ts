@@ -15,6 +15,13 @@ export interface CaseStudy {
   /** 'ciorna' = waits for the client's written agreement: visible only while SHOW_DRAFTS is on (data/publishing.ts). */
   status: PublishStatus;
   /**
+   * Live case kept at its indexed URL with the live site's text (content collection `caseStudies`, entry `entry`), cleaned
+   * of every figure without a source (docs/url-map.csv decision). While set, the page, the tile and "next report" read
+   * the legacy text (i18n/ro/legacyCases.ts) and the Ribalta story stays unpublished. Remove it when the Ribalta story
+   * is complete and approved.
+   */
+  legacy?: { entry: string; categories: CaseCategory[] };
+  /**
    * 'story' = the long page written from the client's document (sections, tables, funnel); text in
    * pages.caseStudy.stories[id]. 'classic' = the short template (challenge, work, results, gallery, quote).
    */
@@ -54,7 +61,8 @@ const allCases: CaseStudy[] = [
     id: 'kokoro',
     slug: caseSlugs.kokoro,
     to: casePath(caseSlugs.kokoro),
-    status: 'ciorna',
+    status: 'publicat',
+    legacy: { entry: 'academia-kokoro-rebrand', categories: ['site', 'social'] },
     layout: 'story',
     categories: ['site', 'social', 'ads'],
     logo: '/clients/kokoro.png',
@@ -63,7 +71,8 @@ const allCases: CaseStudy[] = [
     id: 'ioanaBalan',
     slug: caseSlugs.ioanaBalan,
     to: casePath(caseSlugs.ioanaBalan),
-    status: 'ciorna',
+    status: 'publicat',
+    legacy: { entry: 'ioana-balan-seo-local', categories: ['site'] },
     layout: 'story',
     categories: ['site'],
     articlePath: blogPostPath(postSlugs.ioanaSpeed),

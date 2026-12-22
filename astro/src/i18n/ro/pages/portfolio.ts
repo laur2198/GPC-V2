@@ -1,6 +1,10 @@
 // Rezultate / Reportaje (/portofoliu). Client names, sectors and results live in content.cases; the filter labels are
 // here (they follow data/disciplines.ts). Only the figures listed in design_planning.md §7 may appear here.
 export const portfolio = {
+  meta: {
+    title: 'Rezultate: reportaje cu cifre reale | Ribalta Studio',
+    description: 'Proiecte scrise ca reportaje: ce am găsit, ce am făcut, ce s‑a schimbat. Site‑uri, reclame, video și social media, cu cifre măsurate și sursă.',
+  },
   /** Page title (browser tab, breadcrumb): the menu calls the page "Rezultate". */
   title: 'Rezultate',
   /** Editorial folio in the left margin. */

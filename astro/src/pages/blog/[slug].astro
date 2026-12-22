@@ -1,237 +1,223 @@
 ---
+// Articol (/blog/<slug>/): one route, two sources (data/blogEntries.ts):
+//   - the Ribalta articles (rich blocks: i18n pages.articles / pages.blogPost), drafts only while SHOW_DRAFTS is on;
+//   - the live site's articles (Markdown, `blog` collection), kept at their URLs with their text.
+// Layout: cream hero (long Bodoni title, fact line) → cream article (sticky table of contents, 66-character column, the
+// call to action in the middle) → sand author box → cream related articles → the global closing band.
+// Drafts carry noindex and stay out of the sitemap. JSON-LD: Article + BreadcrumbList.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import BlogCard from '../../components/BlogCard.astro';
-import CTA from '../../components/CTA.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { localizedPath } from '../../utils/i18n';
+import EntryRow from '../../components/EntryRow.astro';
+import PageHero from '../../components/PageHero.astro';
+import RichBlocks from '../../components/rich/RichBlocks.astro';
+import RichText from '../../components/rich/RichText.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import DraftBadge from '../../components/ui/DraftBadge.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import BrowserFrame from '../../components/work/BrowserFrame.astro';
+import EmptyWorkSlot from '../../components/work/EmptyWorkSlot.astro';
+import WorkImage from '../../components/work/WorkImage.astro';
+import ArticleCta from '../../sections/article/ArticleCta.astro';
+import ArticleToc from '../../sections/article/ArticleToc.astro';
+import { blogEntries, formatPostDate, type BlogEntry } from '../../data/blogEntries';
+import { fill } from '../../data/figures';
+import { metaDescription } from '../../data/metaText';
+import type { PostId } from '../../data/posts';
+import { isDraft, SHOW_PLACEHOLDERS } from '../../data/publishing';
+import { getShot } from '../../data/work';
+import { i18n } from '../../i18n/astro';
+import type { ArticleContent, ArticleSection, RichBlock } from '../../i18n/richBlocks';
+import { localize, paths } from '../../paths';
 import { buildClusters, hreflangPathsFor } from '../../utils/blog-clusters.mjs';
+import { messagesFor } from '../../i18n/translate';
 
 export async function getStaticPaths() {
-  const showDrafts = import.meta.env.DEV;
-  const posts = await getCollection('blog', ({ data }) =>
-    data.language === 'ro' && (showDrafts || !data.draft)
-  );
-  return posts.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry },
-  }));
+  const md = await getCollection('blog');
+  const entries = blogEntries(messagesFor('ro'), md, 'ro');
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry, md: md.find((e) => e.slug === entry.slug && e.data.language === 'ro') } }));
 }
 
-interface Props {
-  entry: CollectionEntry<'blog'>;
+const { entry, md } = Astro.props as { entry: BlogEntry; md?: CollectionEntry<'blog'> };
+const { lang, t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.blogPost;
+const all = blogEntries(m, await getCollection('blog'), lang);
+const draft = isDraft(entry.status);
+const categoryLabel = m.pages.blog.categoryLabel[entry.category];
+
+// ---- Body ------------------------------------------------------------------------------------------------------------
+const slugify = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+let intro: RichBlock[] = [];
+let sections: ArticleSection[] = [];
+let values: Record<string, string> | undefined;
+let ctaAfter: string | undefined;
+let draftNote: string | undefined;
+let wordCount = 0;
+let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
+let headings: { id: string; title: string }[] = [];
+const id = entry.post?.id as PostId | undefined;
+if (entry.source === 'ribalta' && id) {
+  if (id === 'metaAdsBudget') {
+    const plan = m.content.plans.socialAds;
+    intro = copy.intro.map((p) => ({ p }));
+    sections = copy.sections as unknown as ArticleSection[];
+    values = { plan: plan.name, price: `${plan.amount}${plan.period}`, pilotCost: m.content.pilot.costPerVisit };
+    ctaAfter = 'suma-de-pornire';
+  } else {
+    const body = (m.pages.articles as unknown as Record<string, ArticleContent>)[id];
+    intro = body.intro;
+    sections = body.sections;
+    draftNote = body.draftNote;
+  }
+  const blockText = (b: RichBlock): string =>
+    'p' in b ? b.p : 'h3' in b ? b.h3 : 'list' in b ? b.list.join(' ') : 'steps' in b ? b.steps.join(' ') : 'points' in b ? b.points.map((p) => `${p.title} ${p.text}`).join(' ') : 'note' in b ? b.note : 'cta' in b ? b.cta : 'table' in b ? b.table.rows.flat().join(' ') : '';
+  wordCount = [...intro, ...sections.flatMap((s) => s.blocks)].reduce((n, b) => n + words(blockText(b)), 0) + sections.reduce((n, s) => n + words(s.title), 0);
+  headings = sections.map((s) => ({ id: s.id ?? slugify(s.title), title: s.title }));
+} else if (md) {
+  const rendered = await render(md);
+  Content = rendered.Content;
+  headings = rendered.headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, title: h.text }));
+  wordCount = words(md.body ?? '');
 }
-const { entry } = Astro.props;
-const { Content, remarkPluginFrontmatter } = await entry.render();
+const minutes = Math.max(1, Math.round(wordCount / 200));
+const lead = intro[0];
+const restIntro = lead && 'p' in lead ? intro.slice(1) : intro;
+const quickAfter = !ctaAfter && sections.length >= 3 ? Math.floor((sections.length - 1) / 2) : -1;
 
-const clusters = buildClusters((await getCollection('blog')).map((p) => ({ slug: p.slug, ...p.data })));
-const hreflangPaths = hreflangPathsFor({ slug: entry.slug, ...entry.data }, clusters);
-
-const showDraftsRelated = import.meta.env.DEV;
-const all = await getCollection('blog', ({ data }) =>
-  data.language === 'ro' && (showDraftsRelated || !data.draft)
-);
-const related = all
-  .filter((p) => p.slug !== entry.slug && p.data.category === entry.data.category)
-  .slice(0, 3);
-
-const formatted = entry.data.publishDate.toISOString().slice(0, 10);
-const site = Astro.site ?? new URL('https://greenpheonixconcept.com');
-const fullUrl = new URL(Astro.url.pathname, site).toString();
-const ogImage = entry.data.heroImage
-  ? new URL(entry.data.heroImage, site).toString()
-  : new URL('/og-image.jpg', site).toString();
-
+// ---- Head ------------------------------------------------------------------------------------------------------------
+const title = (entry.source === 'ribalta' && id ? (copy.metaTitles as Record<string, string>)[id] : (copy.mdMetaTitles as Record<string, string>)[entry.slug]) ?? `${entry.title} | Ribalta Studio`;
+const description = metaDescription(md?.data.description && entry.source === 'md' ? md.data.description : entry.excerpt);
+const mdAll = await getCollection('blog');
+const clusters = buildClusters(mdAll.map((p) => ({ slug: p.slug, ...p.data })));
+const twin = mdAll.find((p) => p.slug === entry.slug && p.data.language === 'ro');
+// The hreflang set: the article's translations when the live site has them (phase 4 adds the Ribalta ones); a draft has none.
+const hreflangPaths = draft ? { ro: localize('ro', entry.href) } : twin ? hreflangPathsFor({ slug: twin.slug, ...twin.data }, clusters) : { ro: localize('ro', entry.href) };
+const shot = entry.post?.shot ? getShot(entry.post.shot) : undefined;
+const site = 'https://greenpheonixconcept.com';
+const url = new URL(localize(lang, entry.href), site).toString();
+const ogKey = `/og/blog/${entry.slug}.png`;
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: entry.data.title,
-  description: entry.data.description,
-  image: ogImage,
-  datePublished: entry.data.publishDate.toISOString(),
-  dateModified: (remarkPluginFrontmatter?.lastModified ?? entry.data.publishDate.toISOString()),
-  author: {
-    '@type': 'Person',
-    name: entry.data.author,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Green Pheonix',
-    logo: {
-      '@type': 'ImageObject',
-      url: new URL('/logo_gpc.svg', site).toString(),
-    },
-  },
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': fullUrl,
-  },
-  articleSection: entry.data.category,
-  keywords: entry.data.tags.join(', '),
+  headline: entry.title,
+  description,
+  inLanguage: lang,
+  datePublished: entry.date,
+  dateModified: entry.date,
+  author: { '@type': 'Person', name: 'Laurențiu Bogdan', url: `${site}/despre/` },
+  publisher: { '@id': `${site}/#organization` },
+  mainEntityOfPage: url,
+  articleSection: categoryLabel,
 };
-
-const shareTargets = [
-  {
-    name: 'Facebook',
-    href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`,
-  },
-  {
-    name: 'LinkedIn',
-    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(fullUrl)}`,
-  },
-  {
-    name: 'X / Twitter',
-    href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(entry.data.title)}&url=${encodeURIComponent(fullUrl)}`,
-  },
-  {
-    name: 'WhatsApp',
-    href: `https://wa.me/?text=${encodeURIComponent(`${entry.data.title} ${fullUrl}`)}`,
-  },
+const related = all
+  .filter((e) => e.slug !== entry.slug)
+  .sort((a, b) => Number(b.category === entry.category) - Number(a.category === entry.category))
+  .slice(0, 3);
+const facts = [
+  { label: copy.hero.publishedLabel, value: formatPostDate(entry.date, lang), dateTime: entry.date },
+  { label: copy.hero.rubricLabel, value: categoryLabel },
+  { label: copy.hero.readingLabel, value: fill(copy.hero.readingTime, { minutes: String(minutes) }) },
+  { label: copy.hero.authorLabel, value: copy.author.name },
 ];
 ---
 
 <BaseLayout
-  title={`${entry.data.title} | Blog Green Pheonix`}
-  description={entry.data.description}
+  title={title}
+  description={description}
   locale="ro"
-  image={entry.data.heroImage}
+  noindex={draft}
   ogType="article"
+  image={md && !draft ? ogKey : undefined}
   hreflangPaths={hreflangPaths}
+  breadcrumbs={[{ name: t('nav.blog'), href: localize(lang, paths.blog) }, { name: entry.title, href: localize(lang, entry.href) }]}
+  jsonLd={draft ? [] : [articleSchema]}
 >
-  <article>
-    <!-- Hero -->
-    <header class="relative overflow-hidden border-b border-gpc-border bg-gpc-white">
-      <div class="scanline pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <div class="relative mx-auto max-w-3xl px-6 py-16 lg:py-20">
-        <a href={localizedPath('ro', '/blog')} class="font-mono text-xs uppercase tracking-widest text-gpc-ink/60 hover:text-gpc-green">
-          ← Înapoi la blog
-        </a>
-        <p class="mt-8 inline-block border border-gpc-green/40 bg-gpc-green/5 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gpc-green">
-          {entry.data.category}
-        </p>
-        <h1 class="mt-5 font-display text-3xl leading-tight md:text-5xl">
-          <span class="glow-green">{entry.data.title}</span>
-        </h1>
-        <div class="mt-6 flex flex-wrap items-center gap-4 font-mono text-sm text-gpc-ink/70">
-          <span>{entry.data.author}</span>
-          <span aria-hidden="true">·</span>
-          <time datetime={entry.data.publishDate.toISOString()}>{formatted}</time>
-          {entry.data.tags.length > 0 && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span class="flex flex-wrap gap-2">
-                {entry.data.tags.map((t) => (
-                  <span class="border border-gpc-border px-2 py-0.5 text-[11px] uppercase tracking-widest text-gpc-ink/60">
-                    #{t}
-                  </span>
-                ))}
-              </span>
-            </>
-          )}
+  <PageHero breadcrumbs={[{ label: t('nav.blog'), href: localize(lang, paths.blog) }, { label: copy.hero.kicker }]} eyebrow={`${copy.hero.kicker} · ${categoryLabel}`} title={entry.title} titleSize={entry.title.length > 40 ? 'long' : 'default'} folio={{ n: 1, label: copy.hero.kicker }}>
+    <Fragment slot="lead">
+      {draft && (
+        <div class="mb-5">
+          <DraftBadge kind="article" />
+          {draftNote && <p class="mt-3 max-w-[48ch] text-lg text-muted">{draftNote}</p>}
         </div>
-      </div>
-    </header>
-
-    {entry.data.heroImage && (
-      <div class="border-b border-gpc-border bg-gpc-white">
-        <div class="mx-auto max-w-4xl px-6 py-10">
-          <img
-            src={entry.data.heroImage}
-            alt={entry.data.title}
-            class="aspect-[16/8] w-full border border-gpc-border object-cover"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-      </div>
-    )}
-
-    <!-- Content + share rail -->
-    <section class="border-b border-gpc-border bg-gpc-white">
-      <div class="mx-auto grid max-w-5xl gap-12 px-6 py-16 lg:grid-cols-12">
-        <aside class="lg:col-span-3">
-          <div class="sticky top-28 space-y-3">
-            <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">// SHARE</p>
-            <ul class="space-y-2 font-mono text-sm">
-              {shareTargets.map((s) => (
-                <li>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener"
-                    class="block border border-gpc-border bg-gpc-card/30 px-3 py-2 text-gpc-ink/80 transition-colors hover:border-gpc-green hover:text-gpc-green"
-                  >
-                    {s.name}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <button
-                  type="button"
-                  data-copy-url
-                  data-url={fullUrl}
-                  class="block w-full border border-gpc-border bg-gpc-card/30 px-3 py-2 text-left text-gpc-ink/80 transition-colors hover:border-gpc-green hover:text-gpc-green"
-                >
-                  <span data-copy-label>Copiază link</span>
-                </button>
-              </li>
-            </ul>
+      )}
+      <p>{entry.excerpt}</p>
+    </Fragment>
+    <div slot="aside">
+      {shot && (
+        <figure class="mb-8">
+          <BrowserFrame domain={shot.domain}><WorkImage shot={shot} alt={m.content.work[shot.id].alt} eager sizes="(min-width: 1024px) 30vw, 100vw" /></BrowserFrame>
+          <figcaption class="source mt-3">{m.content.work[shot.id].caption}</figcaption>
+        </figure>
+      )}
+      <dl class="border-t border-ink">
+        {facts.map((fact) => (
+          <div class="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 border-b border-line py-3 last:border-ink">
+            <dt class="kicker">{fact.label}</dt>
+            <dd class="font-mono text-sm leading-snug tabular-nums">{fact.dateTime ? <time datetime={fact.dateTime}>{fact.value}</time> : fact.value}</dd>
           </div>
-        </aside>
+        ))}
+      </dl>
+    </div>
+  </PageHero>
 
-        <div class="prose prose-invert prose-code:text-gpc-ink prose-code:before:content-none prose-code:after:content-none prose-blockquote:text-gpc-ink/80 prose-blockquote:border-gpc-green max-w-none font-sans text-base leading-relaxed text-gpc-ink/85 lg:col-span-9 prose-headings:font-display prose-headings:text-gpc-ink prose-h2:mt-10 prose-h2:text-2xl prose-h2:text-gpc-green prose-h3:text-xl prose-strong:text-gpc-ink prose-a:text-gpc-green prose-li:my-1 prose-code:rounded prose-code:bg-gpc-card/40 prose-code:px-1 prose-code:py-0.5 prose-pre:border prose-pre:border-gpc-border prose-pre:bg-gpc-card/30">
-          <Content />
-        </div>
+  <Section tone="paper" folio={{ n: 2, label: copy.hero.kicker }} class="border-b border-ink">
+    <div class="lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
+      <div class="lg:col-span-3"><ArticleToc items={headings} title={copy.toc.title} label={copy.toc.label} /></div>
+      <article aria-label={entry.title} class="min-w-0 lg:col-span-7 lg:col-start-4">
+        {entry.source === 'ribalta' ? (
+          <Fragment>
+            {lead && 'p' in lead && <p class="type-body text-xl leading-[1.55] md:text-[1.375rem]"><RichText text={lead.p} values={values} /></p>}
+            <RichBlocks blocks={restIntro} values={values} class={lead && 'p' in lead ? 'mt-6' : ''} />
+            {sections.map((section, index) => {
+              const sid = headings[index].id;
+              return (
+                <Fragment>
+                  <h2 id={sid} class="mt-14 scroll-mt-28 border-t border-ink pt-5 md:mt-20">
+                    <span aria-hidden="true" class="kicker mb-3 block tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="block max-w-[24ch] text-balance font-display text-[2rem] font-medium leading-[1.06] md:text-[2.5rem]">{section.title}</span>
+                  </h2>
+                  <RichBlocks blocks={section.blocks} values={values} class="mt-6" />
+                  {sid === ctaAfter && <ArticleCta />}
+                  {index === quickAfter && <ArticleCta compact />}
+                </Fragment>
+              );
+            })}
+          </Fragment>
+        ) : (
+          Content && (
+            <Fragment>
+              <div class="md-body [&>h2]:scroll-mt-28 [&>h2:first-child]:mt-0"><Content /></div>
+              <ArticleCta compact />
+            </Fragment>
+          )
+        )}
+      </article>
+    </div>
+  </Section>
+
+  <Section tone="sand" space="sm" labelledBy="article-author-title" folio={{ n: 3, label: copy.author.eyebrow }}>
+    <div class:list={['reveal grid items-start gap-8 lg:grid-cols-12 lg:gap-x-6', SHOW_PLACEHOLDERS && 'sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-10']}>
+      {SHOW_PLACEHOLDERS && <div class="lg:col-span-2 lg:col-start-1"><EmptyWorkSlot label={copy.author.portrait} class="aspect-[4/5] w-40 sm:w-full" /></div>}
+      <div class:list={[SHOW_PLACEHOLDERS ? 'lg:col-span-7 lg:col-start-4' : 'lg:col-span-8']}>
+        <Eyebrow>{copy.author.eyebrow}</Eyebrow>
+        <h2 id="article-author-title" class="type-h3 mt-3">{copy.author.name}</h2>
+        <p class="source mt-2">{copy.author.role}</p>
+        <p class="type-body mt-5">{copy.author.bio}</p>
+        <ArrowLink href={localize(lang, paths.about)} tone="ink" class="mt-4">{copy.author.link}</ArrowLink>
       </div>
-    </section>
+    </div>
+  </Section>
 
-    <!-- Related posts -->
-    {related.length > 0 && (
-      <section class="border-b border-gpc-border bg-gpc-card/10">
-        <div class="mx-auto max-w-7xl px-6 py-16">
-          <p class="font-mono text-xs uppercase tracking-[0.3em] text-gpc-green">// CITEȘTE ÎN CONTINUARE</p>
-          <h2 class="mt-3 font-display text-2xl text-gpc-ink md:text-3xl">Articole din aceeași categorie</h2>
-          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <BlogCard
-                title={p.data.title}
-                description={p.data.description}
-                publishDate={p.data.publishDate}
-                category={p.data.category}
-                heroImage={p.data.heroImage}
-                href={localizedPath('ro', `/blog/${p.slug}`)}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
-    <CTA
-      heading="Pune în practică ce ai citit."
-      subtext="Programează un discovery call gratuit de 30 de minute și aplicăm împreună principiile din articol pe businessul tău."
-      buttonText="Programează discovery call"
-      buttonLink={localizedPath('ro', '/contact')}
-    />
-  </article>
-
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  {related.length > 0 && (
+    <Section tone="paper" space="sm" labelledBy="related-posts-title" folio={{ n: 4, label: copy.related.eyebrow }}>
+      <SectionHeader id="related-posts-title" eyebrow={copy.related.eyebrow} title={copy.related.title}>
+        <ArrowLink slot="action" href={localize(lang, paths.blog)}>{t('ui.seeBlog')}</ArrowLink>
+      </SectionHeader>
+      <ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((e, i) => <li class:list={['reveal', i === 2 && 'sm:max-lg:hidden']} style={`--reveal-delay: ${i * 90}ms`}><EntryRow entry={e} brief /></li>)}
+      </ul>
+    </Section>
+  )}
 </BaseLayout>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-url]').forEach((btn) => {
-    const label = btn.querySelector<HTMLElement>('[data-copy-label]');
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.url ?? window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
-        if (label) {
-          const prev = label.textContent;
-          label.textContent = '✓ Copiat';
-          setTimeout(() => (label.textContent = prev), 1800);
-        }
-      } catch {
-        /* noop */
-      }
-    });
-  });
-</script>

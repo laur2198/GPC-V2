@@ -1,0 +1,16 @@
+{
+  "title": "/blog/landing-page-care-converteste/ · ro · 375 (/blog/landing-page-care-converteste)",
+  "path": "/blog/landing-page-care-converteste",
+  "name": "/blog/landing-page-care-converteste/",
+  "lang": "ro",
+  "width": 375,
+  "signedIn": false,
+  "problems": [],
+  "stress": [
+    {
+      "check": "header-overflow",
+      "message": "button “Deschide meniul” sticks out of the header by 45 px",
+      "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+    }
+  ]
+}

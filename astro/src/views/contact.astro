@@ -69,7 +69,7 @@ const contactSchema = { '@context': 'https://schema.org', '@type': 'ContactPage'
         ) : (
           /* Production, until the Cal.com link exists (TODO: Cal.com in paths.ts): the working path, no placeholder. */
           <div class="flex flex-col items-start gap-5 px-6 py-8 md:px-8 md:py-10">
-            <a href={site.phoneHref} class="type-figure text-[clamp(2.25rem,1.5rem+3vw,3.25rem)] leading-none tabular-nums text-ink underline decoration-terracotta decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.08em]">{site.phoneDisplay}</a>
+            <a href={site.phoneHref} class="type-figure inline-flex min-h-11 items-center text-[clamp(2.25rem,1.5rem+3vw,3.25rem)] leading-none tabular-nums text-ink underline decoration-terracotta decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.08em]">{site.phoneDisplay}</a>
             <Button href={site.whatsappHref} arrow={false}>{copy.booking.placeholderCta}</Button>
           </div>
         )}
@@ -97,7 +97,7 @@ const contactSchema = { '@context': 'https://schema.org', '@type': 'ContactPage'
         <p class="kicker">{copy.direct.eyebrow}</p>
         <h2 id="contact-direct-title" class="type-h2 mt-3 max-w-[12ch]">{copy.direct.title}</h2>
         <p class="type-lead mt-5">{copy.direct.lead}</p>
-        <a href={site.phoneHref} class="type-figure mt-8 block w-fit text-[clamp(2.25rem,1.5rem+3.6vw,3.75rem)] leading-none tabular-nums text-ink underline decoration-terracotta decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.08em]">{site.phoneDisplay}</a>
+        <a href={site.phoneHref} class="type-figure mt-8 flex min-h-11 w-fit items-center text-[clamp(2.25rem,1.5rem+3.6vw,3.75rem)] leading-none tabular-nums text-ink underline decoration-terracotta decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.08em]">{site.phoneDisplay}</a>
         <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
           <Button href={site.whatsappHref} arrow={false}>{copy.direct.whatsappButton}</Button>
           <ArrowLink href="#programare" tone="ink">{copy.direct.bookAgain}</ArrowLink>

@@ -1,0 +1,16 @@
+{
+  "title": "/blog/de-ce-reclamele-nu-aduc-clienti/ · ro · 375 (/blog/de-ce-reclamele-nu-aduc-clienti)",
+  "path": "/blog/de-ce-reclamele-nu-aduc-clienti",
+  "name": "/blog/de-ce-reclamele-nu-aduc-clienti/",
+  "lang": "ro",
+  "width": 375,
+  "signedIn": false,
+  "problems": [],
+  "stress": [
+    {
+      "check": "header-overflow",
+      "message": "button “Deschide meniul” sticks out of the header by 45 px",
+      "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+    }
+  ]
+}

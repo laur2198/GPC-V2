@@ -1,0 +1,17 @@
+{
+  "title": "/en/blog/from-7-9-to-3-2-seconds-singer-website/ · en · 375 (/en/blog/from-7-9-to-3-2-seconds-singer-website)",
+  "path": "/en/blog/from-7-9-to-3-2-seconds-singer-website",
+  "name": "/en/blog/from-7-9-to-3-2-seconds-singer-website/",
+  "lang": "en",
+  "width": 375,
+  "signedIn": false,
+  "problems": [
+    {
+      "check": "clipped",
+      "message": "the text “After optimisation (14.09.2026)” is cut off (it runs past the edge of the box around it)",
+      "selector": "div > table > thead > tr > th:nth-of-type(3)"
+    }
+  ],
+  "stress": [],
+  "screenshot": ".results/screenshots/_en_blog_from-7-9-to-3-2-seconds-singer-website-en-375.png"
+}

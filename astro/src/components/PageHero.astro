@@ -19,7 +19,7 @@ interface Props {
 const { eyebrow, title, titleSize = 'default', breadcrumbs, folio } = Astro.props;
 const { lang, t } = i18n(Astro.currentLocale);
 const hasAside = Astro.slots.has('aside');
-const crumbLink = 'underline decoration-transparent decoration-[0.08em] underline-offset-[0.2em] transition-colors hover:decoration-current';
+const crumbLink = 'inline-block -my-3 py-3 underline decoration-transparent decoration-[0.08em] underline-offset-[0.2em] transition-colors hover:decoration-current';
 ---
 <section class="relative border-b border-ink bg-paper text-ink">
   {folio && <Folio n={folio.n} label={folio.label} class="top-12 md:top-16" />}

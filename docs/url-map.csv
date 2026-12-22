@@ -147,3 +147,9 @@ url_vechi,limba,tip_pagina,url_nou,actiune,motiv
 ,ro,articol vechi (ciornă),/blog/pixel-meta-conversions-api-ghid/,ciorna,draft:true deja; nu e live
 ,en,articol nou (faza 4),/en/blog/natural-stone-price-calculator/,nou,traducerea calculatorului; ținta 301 Lemet EN (slug propus)
 ,it,articol nou (faza 4),/it/blog/calcolatore-prezzo-pietra-naturale/,nou,traducerea calculatorului; ținta 301 Lemet IT (slug propus)
+,en,articol nou (faza 4),/en/blog/from-7-9-to-3-2-seconds-singer-website/,nou,traducerea ioanaSpeed
+,en,articol nou (faza 4),/en/blog/855-visits-from-750-lei-meta-ads-pilot/,nou,traducerea pilotMeta
+,en,articol nou (faza 4),/en/blog/two-google-profiles-same-business/,nou,traducerea duplicateProfiles
+,it,articol nou (faza 4),/it/blog/da-7-9-a-3-2-secondi-sito-cantante/,nou,traducerea ioanaSpeed
+,it,articol nou (faza 4),/it/blog/855-visite-con-750-lei-pilota-meta-ads/,nou,traducerea pilotMeta
+,it,articol nou (faza 4),/it/blog/due-profili-google-stessa-attivita/,nou,traducerea duplicateProfiles

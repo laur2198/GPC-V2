@@ -94,7 +94,7 @@ const tocLink = 'group relative flex min-h-11 items-start gap-3 py-2 pl-5 text-l
                 if (block.type === 'ul') return <ul class="type-body list-disc space-y-2 pl-6 marker:text-terracotta">{block.items?.map((it) => <li set:html={it} />)}</ul>;
                 if (block.type === 'ol') return <ol class="type-body list-decimal space-y-2 pl-6">{block.items?.map((it) => <li set:html={it} />)}</ol>;
                 if (block.type === 'table') return (
-                  <div class="relative overflow-x-auto border-y border-ink">
+                  <div role="region" tabindex="0" aria-label={section.heading} class="relative overflow-x-auto border-y border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta">
                     <table class="w-full min-w-[32rem] text-left">
                       <thead class="bg-sand"><tr>{block.head?.map((h) => <th scope="col" class="px-4 py-3 font-mono text-sm font-medium uppercase tracking-[0.06em] text-ink">{h}</th>)}</tr></thead>
                       <tbody class="text-base">{block.rows?.map((row) => <tr class="border-t border-line">{row.map((cell) => <td class="px-4 py-3 align-top" set:html={cell} />)}</tr>)}</tbody>

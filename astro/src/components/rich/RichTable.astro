@@ -16,7 +16,7 @@ const label = caption ?? t('ui.tableLabel');
   {caption && <p aria-hidden="true" class="mb-4 font-display text-xl font-medium leading-snug md:text-2xl">{caption}</p>}
   <div class="overflow-hidden border border-t-[3px] border-ink bg-paper text-ink">
     <div role="region" tabindex="0" aria-label={label} class="relative overflow-x-auto" data-scroller>
-      <table class="w-full border-collapse text-left text-lg leading-snug" style={`min-width: ${Math.max(34, head.length * 8)}rem`}>
+      <table class="w-full border-collapse text-left text-lg leading-snug" style={`min-width: ${head.length <= 2 ? 18 : head.length * 8}rem`}>
         <caption class="sr-only">{label}</caption>
         <thead><tr class="bg-sand">{head.map((cell) => <th scope="col" class="border-b border-ink px-4 py-3.5 align-bottom text-sm font-semibold uppercase tracking-[0.08em]">{cell}</th>)}</tr></thead>
         <tbody>

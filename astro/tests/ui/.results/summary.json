@@ -1,0 +1,2280 @@
+{
+  "version": 1,
+  "finishedAt": "2026-12-22T18:36:40.471Z",
+  "baseURL": "http://127.0.0.1:8788",
+  "quick": false,
+  "checked": 204,
+  "withProblems": 3,
+  "problems": 3,
+  "stressProblems": 34,
+  "visualChanges": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "title": "/ · ro · 375 (/)",
+      "path": "/",
+      "name": "/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/ · ro · 1440 (/)",
+      "path": "/",
+      "name": "/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/ · ro · 375 (/blog)",
+      "path": "/blog",
+      "name": "/blog/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/ · ro · 1440 (/blog)",
+      "path": "/blog",
+      "name": "/blog/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/855-vizite-din-750-lei-pilot-meta-ads/ · ro · 375 (/blog/855-vizite-din-750-lei-pilot-meta-ads)",
+      "path": "/blog/855-vizite-din-750-lei-pilot-meta-ads",
+      "name": "/blog/855-vizite-din-750-lei-pilot-meta-ads/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/855-vizite-din-750-lei-pilot-meta-ads/ · ro · 1440 (/blog/855-vizite-din-750-lei-pilot-meta-ads)",
+      "path": "/blog/855-vizite-din-750-lei-pilot-meta-ads",
+      "name": "/blog/855-vizite-din-750-lei-pilot-meta-ads/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/buget-facebook-ads-2026/ · ro · 375 (/blog/buget-facebook-ads-2026)",
+      "path": "/blog/buget-facebook-ads-2026",
+      "name": "/blog/buget-facebook-ads-2026/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/buget-facebook-ads-2026/ · ro · 1440 (/blog/buget-facebook-ads-2026)",
+      "path": "/blog/buget-facebook-ads-2026",
+      "name": "/blog/buget-facebook-ads-2026/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/calculator-pret-piatra-naturala/ · ro · 375 (/blog/calculator-pret-piatra-naturala)",
+      "path": "/blog/calculator-pret-piatra-naturala",
+      "name": "/blog/calculator-pret-piatra-naturala/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/calculator-pret-piatra-naturala/ · ro · 1440 (/blog/calculator-pret-piatra-naturala)",
+      "path": "/blog/calculator-pret-piatra-naturala",
+      "name": "/blog/calculator-pret-piatra-naturala/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/cum-alegi-agentie-marketing/ · ro · 375 (/blog/cum-alegi-agentie-marketing)",
+      "path": "/blog/cum-alegi-agentie-marketing",
+      "name": "/blog/cum-alegi-agentie-marketing/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/cum-alegi-agentie-marketing/ · ro · 1440 (/blog/cum-alegi-agentie-marketing)",
+      "path": "/blog/cum-alegi-agentie-marketing",
+      "name": "/blog/cum-alegi-agentie-marketing/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/cum-calculezi-roas/ · ro · 375 (/blog/cum-calculezi-roas)",
+      "path": "/blog/cum-calculezi-roas",
+      "name": "/blog/cum-calculezi-roas/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/cum-calculezi-roas/ · ro · 1440 (/blog/cum-calculezi-roas)",
+      "path": "/blog/cum-calculezi-roas",
+      "name": "/blog/cum-calculezi-roas/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/de-ce-reclamele-nu-aduc-clienti/ · ro · 375 (/blog/de-ce-reclamele-nu-aduc-clienti)",
+      "path": "/blog/de-ce-reclamele-nu-aduc-clienti",
+      "name": "/blog/de-ce-reclamele-nu-aduc-clienti/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/de-ce-reclamele-nu-aduc-clienti/ · ro · 1440 (/blog/de-ce-reclamele-nu-aduc-clienti)",
+      "path": "/blog/de-ce-reclamele-nu-aduc-clienti",
+      "name": "/blog/de-ce-reclamele-nu-aduc-clienti/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/de-la-7-9-la-3-2-secunde-site-solista/ · ro · 375 (/blog/de-la-7-9-la-3-2-secunde-site-solista)",
+      "path": "/blog/de-la-7-9-la-3-2-secunde-site-solista",
+      "name": "/blog/de-la-7-9-la-3-2-secunde-site-solista/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [
+        {
+          "check": "clipped",
+          "message": "the text “După optimizare (14.09.2026)” is cut off (it runs past the edge of the box around it)",
+          "selector": "div > table > thead > tr > th:nth-of-type(3)"
+        }
+      ],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ],
+      "screenshot": ".results/screenshots/_blog_de-la-7-9-la-3-2-secunde-site-solista-ro-375.png"
+    },
+    {
+      "title": "/blog/de-la-7-9-la-3-2-secunde-site-solista/ · ro · 1440 (/blog/de-la-7-9-la-3-2-secunde-site-solista)",
+      "path": "/blog/de-la-7-9-la-3-2-secunde-site-solista",
+      "name": "/blog/de-la-7-9-la-3-2-secunde-site-solista/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/doua-profiluri-google-aceeasi-afacere/ · ro · 375 (/blog/doua-profiluri-google-aceeasi-afacere)",
+      "path": "/blog/doua-profiluri-google-aceeasi-afacere",
+      "name": "/blog/doua-profiluri-google-aceeasi-afacere/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/doua-profiluri-google-aceeasi-afacere/ · ro · 1440 (/blog/doua-profiluri-google-aceeasi-afacere)",
+      "path": "/blog/doua-profiluri-google-aceeasi-afacere",
+      "name": "/blog/doua-profiluri-google-aceeasi-afacere/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/facebook-ads-sau-google-ads/ · ro · 375 (/blog/facebook-ads-sau-google-ads)",
+      "path": "/blog/facebook-ads-sau-google-ads",
+      "name": "/blog/facebook-ads-sau-google-ads/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/facebook-ads-sau-google-ads/ · ro · 1440 (/blog/facebook-ads-sau-google-ads)",
+      "path": "/blog/facebook-ads-sau-google-ads",
+      "name": "/blog/facebook-ads-sau-google-ads/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/landing-page-care-converteste/ · ro · 375 (/blog/landing-page-care-converteste)",
+      "path": "/blog/landing-page-care-converteste",
+      "name": "/blog/landing-page-care-converteste/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/landing-page-care-converteste/ · ro · 1440 (/blog/landing-page-care-converteste)",
+      "path": "/blog/landing-page-care-converteste",
+      "name": "/blog/landing-page-care-converteste/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/pagini-de-zona-seo-local/ · ro · 375 (/blog/pagini-de-zona-seo-local)",
+      "path": "/blog/pagini-de-zona-seo-local",
+      "name": "/blog/pagini-de-zona-seo-local/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/pagini-de-zona-seo-local/ · ro · 1440 (/blog/pagini-de-zona-seo-local)",
+      "path": "/blog/pagini-de-zona-seo-local",
+      "name": "/blog/pagini-de-zona-seo-local/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/promovare-online-cluburi-sportive/ · ro · 375 (/blog/promovare-online-cluburi-sportive)",
+      "path": "/blog/promovare-online-cluburi-sportive",
+      "name": "/blog/promovare-online-cluburi-sportive/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/promovare-online-cluburi-sportive/ · ro · 1440 (/blog/promovare-online-cluburi-sportive)",
+      "path": "/blog/promovare-online-cluburi-sportive",
+      "name": "/blog/promovare-online-cluburi-sportive/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/raport-ads-ce-sa-ceri-agentiei/ · ro · 375 (/blog/raport-ads-ce-sa-ceri-agentiei)",
+      "path": "/blog/raport-ads-ce-sa-ceri-agentiei",
+      "name": "/blog/raport-ads-ce-sa-ceri-agentiei/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/raport-ads-ce-sa-ceri-agentiei/ · ro · 1440 (/blog/raport-ads-ce-sa-ceri-agentiei)",
+      "path": "/blog/raport-ads-ce-sa-ceri-agentiei",
+      "name": "/blog/raport-ads-ce-sa-ceri-agentiei/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/blog/site-de-prezentare-vs-landing-page/ · ro · 375 (/blog/site-de-prezentare-vs-landing-page)",
+      "path": "/blog/site-de-prezentare-vs-landing-page",
+      "name": "/blog/site-de-prezentare-vs-landing-page/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/blog/site-de-prezentare-vs-landing-page/ · ro · 1440 (/blog/site-de-prezentare-vs-landing-page)",
+      "path": "/blog/site-de-prezentare-vs-landing-page",
+      "name": "/blog/site-de-prezentare-vs-landing-page/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/contact/ · ro · 375 (/contact)",
+      "path": "/contact",
+      "name": "/contact/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/contact/ · ro · 1440 (/contact)",
+      "path": "/contact",
+      "name": "/contact/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/despre/ · ro · 375 (/despre)",
+      "path": "/despre",
+      "name": "/despre/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/despre/ · ro · 1440 (/despre)",
+      "path": "/despre",
+      "name": "/despre/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/ · en · 375 (/en)",
+      "path": "/en",
+      "name": "/en/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/ · en · 1440 (/en)",
+      "path": "/en",
+      "name": "/en/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/ · en · 375 (/en/blog)",
+      "path": "/en/blog",
+      "name": "/en/blog/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/ · en · 1440 (/en/blog)",
+      "path": "/en/blog",
+      "name": "/en/blog/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/855-visits-from-750-lei-meta-ads-pilot/ · en · 375 (/en/blog/855-visits-from-750-lei-meta-ads-pilot)",
+      "path": "/en/blog/855-visits-from-750-lei-meta-ads-pilot",
+      "name": "/en/blog/855-visits-from-750-lei-meta-ads-pilot/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/855-visits-from-750-lei-meta-ads-pilot/ · en · 1440 (/en/blog/855-visits-from-750-lei-meta-ads-pilot)",
+      "path": "/en/blog/855-visits-from-750-lei-meta-ads-pilot",
+      "name": "/en/blog/855-visits-from-750-lei-meta-ads-pilot/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/calculate-roas-correctly/ · en · 375 (/en/blog/calculate-roas-correctly)",
+      "path": "/en/blog/calculate-roas-correctly",
+      "name": "/en/blog/calculate-roas-correctly/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/calculate-roas-correctly/ · en · 1440 (/en/blog/calculate-roas-correctly)",
+      "path": "/en/blog/calculate-roas-correctly",
+      "name": "/en/blog/calculate-roas-correctly/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/facebook-ads-budget-2026/ · en · 375 (/en/blog/facebook-ads-budget-2026)",
+      "path": "/en/blog/facebook-ads-budget-2026",
+      "name": "/en/blog/facebook-ads-budget-2026/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/facebook-ads-budget-2026/ · en · 1440 (/en/blog/facebook-ads-budget-2026)",
+      "path": "/en/blog/facebook-ads-budget-2026",
+      "name": "/en/blog/facebook-ads-budget-2026/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/facebook-ads-vs-google-ads/ · en · 375 (/en/blog/facebook-ads-vs-google-ads)",
+      "path": "/en/blog/facebook-ads-vs-google-ads",
+      "name": "/en/blog/facebook-ads-vs-google-ads/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/facebook-ads-vs-google-ads/ · en · 1440 (/en/blog/facebook-ads-vs-google-ads)",
+      "path": "/en/blog/facebook-ads-vs-google-ads",
+      "name": "/en/blog/facebook-ads-vs-google-ads/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/from-7-9-to-3-2-seconds-singer-website/ · en · 375 (/en/blog/from-7-9-to-3-2-seconds-singer-website)",
+      "path": "/en/blog/from-7-9-to-3-2-seconds-singer-website",
+      "name": "/en/blog/from-7-9-to-3-2-seconds-singer-website/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [
+        {
+          "check": "clipped",
+          "message": "the text “After optimisation (14.09.2026)” is cut off (it runs past the edge of the box around it)",
+          "selector": "div > table > thead > tr > th:nth-of-type(3)"
+        }
+      ],
+      "stress": [],
+      "screenshot": ".results/screenshots/_en_blog_from-7-9-to-3-2-seconds-singer-website-en-375.png"
+    },
+    {
+      "title": "/en/blog/from-7-9-to-3-2-seconds-singer-website/ · en · 1440 (/en/blog/from-7-9-to-3-2-seconds-singer-website)",
+      "path": "/en/blog/from-7-9-to-3-2-seconds-singer-website",
+      "name": "/en/blog/from-7-9-to-3-2-seconds-singer-website/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/how-to-choose-marketing-agency/ · en · 375 (/en/blog/how-to-choose-marketing-agency)",
+      "path": "/en/blog/how-to-choose-marketing-agency",
+      "name": "/en/blog/how-to-choose-marketing-agency/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/how-to-choose-marketing-agency/ · en · 1440 (/en/blog/how-to-choose-marketing-agency)",
+      "path": "/en/blog/how-to-choose-marketing-agency",
+      "name": "/en/blog/how-to-choose-marketing-agency/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/landing-page-anatomy/ · en · 375 (/en/blog/landing-page-anatomy)",
+      "path": "/en/blog/landing-page-anatomy",
+      "name": "/en/blog/landing-page-anatomy/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/landing-page-anatomy/ · en · 1440 (/en/blog/landing-page-anatomy)",
+      "path": "/en/blog/landing-page-anatomy",
+      "name": "/en/blog/landing-page-anatomy/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/natural-stone-price-calculator/ · en · 375 (/en/blog/natural-stone-price-calculator)",
+      "path": "/en/blog/natural-stone-price-calculator",
+      "name": "/en/blog/natural-stone-price-calculator/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/natural-stone-price-calculator/ · en · 1440 (/en/blog/natural-stone-price-calculator)",
+      "path": "/en/blog/natural-stone-price-calculator",
+      "name": "/en/blog/natural-stone-price-calculator/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/online-marketing-sports-clubs/ · en · 375 (/en/blog/online-marketing-sports-clubs)",
+      "path": "/en/blog/online-marketing-sports-clubs",
+      "name": "/en/blog/online-marketing-sports-clubs/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/online-marketing-sports-clubs/ · en · 1440 (/en/blog/online-marketing-sports-clubs)",
+      "path": "/en/blog/online-marketing-sports-clubs",
+      "name": "/en/blog/online-marketing-sports-clubs/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/service-area-pages-local-seo/ · en · 375 (/en/blog/service-area-pages-local-seo)",
+      "path": "/en/blog/service-area-pages-local-seo",
+      "name": "/en/blog/service-area-pages-local-seo/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/service-area-pages-local-seo/ · en · 1440 (/en/blog/service-area-pages-local-seo)",
+      "path": "/en/blog/service-area-pages-local-seo",
+      "name": "/en/blog/service-area-pages-local-seo/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/two-google-profiles-same-business/ · en · 375 (/en/blog/two-google-profiles-same-business)",
+      "path": "/en/blog/two-google-profiles-same-business",
+      "name": "/en/blog/two-google-profiles-same-business/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/two-google-profiles-same-business/ · en · 1440 (/en/blog/two-google-profiles-same-business)",
+      "path": "/en/blog/two-google-profiles-same-business",
+      "name": "/en/blog/two-google-profiles-same-business/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/website-vs-landing-page/ · en · 375 (/en/blog/website-vs-landing-page)",
+      "path": "/en/blog/website-vs-landing-page",
+      "name": "/en/blog/website-vs-landing-page/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/website-vs-landing-page/ · en · 1440 (/en/blog/website-vs-landing-page)",
+      "path": "/en/blog/website-vs-landing-page",
+      "name": "/en/blog/website-vs-landing-page/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/what-to-ask-for-in-your-ads-report/ · en · 375 (/en/blog/what-to-ask-for-in-your-ads-report)",
+      "path": "/en/blog/what-to-ask-for-in-your-ads-report",
+      "name": "/en/blog/what-to-ask-for-in-your-ads-report/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/what-to-ask-for-in-your-ads-report/ · en · 1440 (/en/blog/what-to-ask-for-in-your-ads-report)",
+      "path": "/en/blog/what-to-ask-for-in-your-ads-report",
+      "name": "/en/blog/what-to-ask-for-in-your-ads-report/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/why-your-ads-dont-bring-clients/ · en · 375 (/en/blog/why-your-ads-dont-bring-clients)",
+      "path": "/en/blog/why-your-ads-dont-bring-clients",
+      "name": "/en/blog/why-your-ads-dont-bring-clients/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/blog/why-your-ads-dont-bring-clients/ · en · 1440 (/en/blog/why-your-ads-dont-bring-clients)",
+      "path": "/en/blog/why-your-ads-dont-bring-clients",
+      "name": "/en/blog/why-your-ads-dont-bring-clients/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/contact/ · en · 375 (/en/contact)",
+      "path": "/en/contact",
+      "name": "/en/contact/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/contact/ · en · 1440 (/en/contact)",
+      "path": "/en/contact",
+      "name": "/en/contact/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/cookie-policy/ · en · 375 (/en/cookie-policy)",
+      "path": "/en/cookie-policy",
+      "name": "/en/cookie-policy/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/cookie-policy/ · en · 1440 (/en/cookie-policy)",
+      "path": "/en/cookie-policy",
+      "name": "/en/cookie-policy/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/despre/ · en · 375 (/en/despre)",
+      "path": "/en/despre",
+      "name": "/en/despre/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/despre/ · en · 1440 (/en/despre)",
+      "path": "/en/despre",
+      "name": "/en/despre/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/portofoliu/ · en · 375 (/en/portofoliu)",
+      "path": "/en/portofoliu",
+      "name": "/en/portofoliu/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/portofoliu/ · en · 1440 (/en/portofoliu)",
+      "path": "/en/portofoliu",
+      "name": "/en/portofoliu/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/portofoliu/academia-kokoro-rebrand/ · en · 375 (/en/portofoliu/academia-kokoro-rebrand)",
+      "path": "/en/portofoliu/academia-kokoro-rebrand",
+      "name": "/en/portofoliu/academia-kokoro-rebrand/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/portofoliu/academia-kokoro-rebrand/ · en · 1440 (/en/portofoliu/academia-kokoro-rebrand)",
+      "path": "/en/portofoliu/academia-kokoro-rebrand",
+      "name": "/en/portofoliu/academia-kokoro-rebrand/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/portofoliu/byg-tractari-sibiu/ · en · 375 (/en/portofoliu/byg-tractari-sibiu)",
+      "path": "/en/portofoliu/byg-tractari-sibiu",
+      "name": "/en/portofoliu/byg-tractari-sibiu/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/portofoliu/byg-tractari-sibiu/ · en · 1440 (/en/portofoliu/byg-tractari-sibiu)",
+      "path": "/en/portofoliu/byg-tractari-sibiu",
+      "name": "/en/portofoliu/byg-tractari-sibiu/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/portofoliu/ioana-balan-seo-local/ · en · 375 (/en/portofoliu/ioana-balan-seo-local)",
+      "path": "/en/portofoliu/ioana-balan-seo-local",
+      "name": "/en/portofoliu/ioana-balan-seo-local/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/portofoliu/ioana-balan-seo-local/ · en · 1440 (/en/portofoliu/ioana-balan-seo-local)",
+      "path": "/en/portofoliu/ioana-balan-seo-local",
+      "name": "/en/portofoliu/ioana-balan-seo-local/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/preturi/ · en · 375 (/en/preturi)",
+      "path": "/en/preturi",
+      "name": "/en/preturi/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/preturi/ · en · 1440 (/en/preturi)",
+      "path": "/en/preturi",
+      "name": "/en/preturi/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/privacy-policy/ · en · 375 (/en/privacy-policy)",
+      "path": "/en/privacy-policy",
+      "name": "/en/privacy-policy/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/privacy-policy/ · en · 1440 (/en/privacy-policy)",
+      "path": "/en/privacy-policy",
+      "name": "/en/privacy-policy/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/procesul/ · en · 375 (/en/procesul)",
+      "path": "/en/procesul",
+      "name": "/en/procesul/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/procesul/ · en · 1440 (/en/procesul)",
+      "path": "/en/procesul",
+      "name": "/en/procesul/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/ · en · 375 (/en/servicii)",
+      "path": "/en/servicii",
+      "name": "/en/servicii/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/ · en · 1440 (/en/servicii)",
+      "path": "/en/servicii",
+      "name": "/en/servicii/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/content-production/ · en · 375 (/en/servicii/content-production)",
+      "path": "/en/servicii/content-production",
+      "name": "/en/servicii/content-production/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/content-production/ · en · 1440 (/en/servicii/content-production)",
+      "path": "/en/servicii/content-production",
+      "name": "/en/servicii/content-production/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/google-ads/ · en · 375 (/en/servicii/google-ads)",
+      "path": "/en/servicii/google-ads",
+      "name": "/en/servicii/google-ads/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/google-ads/ · en · 1440 (/en/servicii/google-ads)",
+      "path": "/en/servicii/google-ads",
+      "name": "/en/servicii/google-ads/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/meta-ads/ · en · 375 (/en/servicii/meta-ads)",
+      "path": "/en/servicii/meta-ads",
+      "name": "/en/servicii/meta-ads/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/meta-ads/ · en · 1440 (/en/servicii/meta-ads)",
+      "path": "/en/servicii/meta-ads",
+      "name": "/en/servicii/meta-ads/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/social-media/ · en · 375 (/en/servicii/social-media)",
+      "path": "/en/servicii/social-media",
+      "name": "/en/servicii/social-media/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/social-media/ · en · 1440 (/en/servicii/social-media)",
+      "path": "/en/servicii/social-media",
+      "name": "/en/servicii/social-media/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/strategie-audit/ · en · 375 (/en/servicii/strategie-audit)",
+      "path": "/en/servicii/strategie-audit",
+      "name": "/en/servicii/strategie-audit/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/strategie-audit/ · en · 1440 (/en/servicii/strategie-audit)",
+      "path": "/en/servicii/strategie-audit",
+      "name": "/en/servicii/strategie-audit/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/web-development/ · en · 375 (/en/servicii/web-development)",
+      "path": "/en/servicii/web-development",
+      "name": "/en/servicii/web-development/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/servicii/web-development/ · en · 1440 (/en/servicii/web-development)",
+      "path": "/en/servicii/web-development",
+      "name": "/en/servicii/web-development/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/terms-of-service/ · en · 375 (/en/terms-of-service)",
+      "path": "/en/terms-of-service",
+      "name": "/en/terms-of-service/",
+      "lang": "en",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/en/terms-of-service/ · en · 1440 (/en/terms-of-service)",
+      "path": "/en/terms-of-service",
+      "name": "/en/terms-of-service/",
+      "lang": "en",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/ · it · 375 (/it)",
+      "path": "/it",
+      "name": "/it/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/ · it · 1440 (/it)",
+      "path": "/it",
+      "name": "/it/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/ · it · 375 (/it/blog)",
+      "path": "/it/blog",
+      "name": "/it/blog/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/ · it · 1440 (/it/blog)",
+      "path": "/it/blog",
+      "name": "/it/blog/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/855-visite-con-750-lei-pilota-meta-ads/ · it · 375 (/it/blog/855-visite-con-750-lei-pilota-meta-ads)",
+      "path": "/it/blog/855-visite-con-750-lei-pilota-meta-ads",
+      "name": "/it/blog/855-visite-con-750-lei-pilota-meta-ads/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/855-visite-con-750-lei-pilota-meta-ads/ · it · 1440 (/it/blog/855-visite-con-750-lei-pilota-meta-ads)",
+      "path": "/it/blog/855-visite-con-750-lei-pilota-meta-ads",
+      "name": "/it/blog/855-visite-con-750-lei-pilota-meta-ads/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/anatomia-landing-page/ · it · 375 (/it/blog/anatomia-landing-page)",
+      "path": "/it/blog/anatomia-landing-page",
+      "name": "/it/blog/anatomia-landing-page/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/anatomia-landing-page/ · it · 1440 (/it/blog/anatomia-landing-page)",
+      "path": "/it/blog/anatomia-landing-page",
+      "name": "/it/blog/anatomia-landing-page/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/budget-facebook-ads-2026/ · it · 375 (/it/blog/budget-facebook-ads-2026)",
+      "path": "/it/blog/budget-facebook-ads-2026",
+      "name": "/it/blog/budget-facebook-ads-2026/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/budget-facebook-ads-2026/ · it · 1440 (/it/blog/budget-facebook-ads-2026)",
+      "path": "/it/blog/budget-facebook-ads-2026",
+      "name": "/it/blog/budget-facebook-ads-2026/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/calcolatore-prezzo-pietra-naturale/ · it · 375 (/it/blog/calcolatore-prezzo-pietra-naturale)",
+      "path": "/it/blog/calcolatore-prezzo-pietra-naturale",
+      "name": "/it/blog/calcolatore-prezzo-pietra-naturale/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/calcolatore-prezzo-pietra-naturale/ · it · 1440 (/it/blog/calcolatore-prezzo-pietra-naturale)",
+      "path": "/it/blog/calcolatore-prezzo-pietra-naturale",
+      "name": "/it/blog/calcolatore-prezzo-pietra-naturale/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/come-calcolare-roas/ · it · 375 (/it/blog/come-calcolare-roas)",
+      "path": "/it/blog/come-calcolare-roas",
+      "name": "/it/blog/come-calcolare-roas/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/come-calcolare-roas/ · it · 1440 (/it/blog/come-calcolare-roas)",
+      "path": "/it/blog/come-calcolare-roas",
+      "name": "/it/blog/come-calcolare-roas/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/come-scegliere-agenzia-marketing/ · it · 375 (/it/blog/come-scegliere-agenzia-marketing)",
+      "path": "/it/blog/come-scegliere-agenzia-marketing",
+      "name": "/it/blog/come-scegliere-agenzia-marketing/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/come-scegliere-agenzia-marketing/ · it · 1440 (/it/blog/come-scegliere-agenzia-marketing)",
+      "path": "/it/blog/come-scegliere-agenzia-marketing",
+      "name": "/it/blog/come-scegliere-agenzia-marketing/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/cosa-chiedere-nel-report-ads/ · it · 375 (/it/blog/cosa-chiedere-nel-report-ads)",
+      "path": "/it/blog/cosa-chiedere-nel-report-ads",
+      "name": "/it/blog/cosa-chiedere-nel-report-ads/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/cosa-chiedere-nel-report-ads/ · it · 1440 (/it/blog/cosa-chiedere-nel-report-ads)",
+      "path": "/it/blog/cosa-chiedere-nel-report-ads",
+      "name": "/it/blog/cosa-chiedere-nel-report-ads/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante/ · it · 375 (/it/blog/da-7-9-a-3-2-secondi-sito-cantante)",
+      "path": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante",
+      "name": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [
+        {
+          "check": "clipped",
+          "message": "the text “Dopo l’ottimizzazione (14/09/2026)” is cut off (it runs past the edge of the box around it)",
+          "selector": "div > table > thead > tr > th:nth-of-type(3)"
+        }
+      ],
+      "stress": [],
+      "screenshot": ".results/screenshots/_it_blog_da-7-9-a-3-2-secondi-sito-cantante-it-375.png"
+    },
+    {
+      "title": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante/ · it · 1440 (/it/blog/da-7-9-a-3-2-secondi-sito-cantante)",
+      "path": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante",
+      "name": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/due-profili-google-stessa-attivita/ · it · 375 (/it/blog/due-profili-google-stessa-attivita)",
+      "path": "/it/blog/due-profili-google-stessa-attivita",
+      "name": "/it/blog/due-profili-google-stessa-attivita/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/due-profili-google-stessa-attivita/ · it · 1440 (/it/blog/due-profili-google-stessa-attivita)",
+      "path": "/it/blog/due-profili-google-stessa-attivita",
+      "name": "/it/blog/due-profili-google-stessa-attivita/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/facebook-ads-o-google-ads/ · it · 375 (/it/blog/facebook-ads-o-google-ads)",
+      "path": "/it/blog/facebook-ads-o-google-ads",
+      "name": "/it/blog/facebook-ads-o-google-ads/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/facebook-ads-o-google-ads/ · it · 1440 (/it/blog/facebook-ads-o-google-ads)",
+      "path": "/it/blog/facebook-ads-o-google-ads",
+      "name": "/it/blog/facebook-ads-o-google-ads/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/marketing-online-club-sportivi/ · it · 375 (/it/blog/marketing-online-club-sportivi)",
+      "path": "/it/blog/marketing-online-club-sportivi",
+      "name": "/it/blog/marketing-online-club-sportivi/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/marketing-online-club-sportivi/ · it · 1440 (/it/blog/marketing-online-club-sportivi)",
+      "path": "/it/blog/marketing-online-club-sportivi",
+      "name": "/it/blog/marketing-online-club-sportivi/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/pagine-locali-seo-locale/ · it · 375 (/it/blog/pagine-locali-seo-locale)",
+      "path": "/it/blog/pagine-locali-seo-locale",
+      "name": "/it/blog/pagine-locali-seo-locale/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/pagine-locali-seo-locale/ · it · 1440 (/it/blog/pagine-locali-seo-locale)",
+      "path": "/it/blog/pagine-locali-seo-locale",
+      "name": "/it/blog/pagine-locali-seo-locale/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/perche-i-tuoi-annunci-non-portano-clienti/ · it · 375 (/it/blog/perche-i-tuoi-annunci-non-portano-clienti)",
+      "path": "/it/blog/perche-i-tuoi-annunci-non-portano-clienti",
+      "name": "/it/blog/perche-i-tuoi-annunci-non-portano-clienti/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/perche-i-tuoi-annunci-non-portano-clienti/ · it · 1440 (/it/blog/perche-i-tuoi-annunci-non-portano-clienti)",
+      "path": "/it/blog/perche-i-tuoi-annunci-non-portano-clienti",
+      "name": "/it/blog/perche-i-tuoi-annunci-non-portano-clienti/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/sito-vetrina-vs-landing-page/ · it · 375 (/it/blog/sito-vetrina-vs-landing-page)",
+      "path": "/it/blog/sito-vetrina-vs-landing-page",
+      "name": "/it/blog/sito-vetrina-vs-landing-page/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/blog/sito-vetrina-vs-landing-page/ · it · 1440 (/it/blog/sito-vetrina-vs-landing-page)",
+      "path": "/it/blog/sito-vetrina-vs-landing-page",
+      "name": "/it/blog/sito-vetrina-vs-landing-page/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/contact/ · it · 375 (/it/contact)",
+      "path": "/it/contact",
+      "name": "/it/contact/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/contact/ · it · 1440 (/it/contact)",
+      "path": "/it/contact",
+      "name": "/it/contact/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/despre/ · it · 375 (/it/despre)",
+      "path": "/it/despre",
+      "name": "/it/despre/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/despre/ · it · 1440 (/it/despre)",
+      "path": "/it/despre",
+      "name": "/it/despre/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/informativa-privacy/ · it · 375 (/it/informativa-privacy)",
+      "path": "/it/informativa-privacy",
+      "name": "/it/informativa-privacy/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/informativa-privacy/ · it · 1440 (/it/informativa-privacy)",
+      "path": "/it/informativa-privacy",
+      "name": "/it/informativa-privacy/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/politica-cookies/ · it · 375 (/it/politica-cookies)",
+      "path": "/it/politica-cookies",
+      "name": "/it/politica-cookies/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/politica-cookies/ · it · 1440 (/it/politica-cookies)",
+      "path": "/it/politica-cookies",
+      "name": "/it/politica-cookies/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/portofoliu/ · it · 375 (/it/portofoliu)",
+      "path": "/it/portofoliu",
+      "name": "/it/portofoliu/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/portofoliu/ · it · 1440 (/it/portofoliu)",
+      "path": "/it/portofoliu",
+      "name": "/it/portofoliu/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/portofoliu/academia-kokoro-rebrand/ · it · 375 (/it/portofoliu/academia-kokoro-rebrand)",
+      "path": "/it/portofoliu/academia-kokoro-rebrand",
+      "name": "/it/portofoliu/academia-kokoro-rebrand/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/portofoliu/academia-kokoro-rebrand/ · it · 1440 (/it/portofoliu/academia-kokoro-rebrand)",
+      "path": "/it/portofoliu/academia-kokoro-rebrand",
+      "name": "/it/portofoliu/academia-kokoro-rebrand/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/portofoliu/byg-tractari-sibiu/ · it · 375 (/it/portofoliu/byg-tractari-sibiu)",
+      "path": "/it/portofoliu/byg-tractari-sibiu",
+      "name": "/it/portofoliu/byg-tractari-sibiu/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/portofoliu/byg-tractari-sibiu/ · it · 1440 (/it/portofoliu/byg-tractari-sibiu)",
+      "path": "/it/portofoliu/byg-tractari-sibiu",
+      "name": "/it/portofoliu/byg-tractari-sibiu/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/portofoliu/ioana-balan-seo-local/ · it · 375 (/it/portofoliu/ioana-balan-seo-local)",
+      "path": "/it/portofoliu/ioana-balan-seo-local",
+      "name": "/it/portofoliu/ioana-balan-seo-local/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/portofoliu/ioana-balan-seo-local/ · it · 1440 (/it/portofoliu/ioana-balan-seo-local)",
+      "path": "/it/portofoliu/ioana-balan-seo-local",
+      "name": "/it/portofoliu/ioana-balan-seo-local/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/preturi/ · it · 375 (/it/preturi)",
+      "path": "/it/preturi",
+      "name": "/it/preturi/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/preturi/ · it · 1440 (/it/preturi)",
+      "path": "/it/preturi",
+      "name": "/it/preturi/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/procesul/ · it · 375 (/it/procesul)",
+      "path": "/it/procesul",
+      "name": "/it/procesul/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/procesul/ · it · 1440 (/it/procesul)",
+      "path": "/it/procesul",
+      "name": "/it/procesul/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/ · it · 375 (/it/servicii)",
+      "path": "/it/servicii",
+      "name": "/it/servicii/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/ · it · 1440 (/it/servicii)",
+      "path": "/it/servicii",
+      "name": "/it/servicii/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/content-production/ · it · 375 (/it/servicii/content-production)",
+      "path": "/it/servicii/content-production",
+      "name": "/it/servicii/content-production/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/content-production/ · it · 1440 (/it/servicii/content-production)",
+      "path": "/it/servicii/content-production",
+      "name": "/it/servicii/content-production/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/google-ads/ · it · 375 (/it/servicii/google-ads)",
+      "path": "/it/servicii/google-ads",
+      "name": "/it/servicii/google-ads/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/google-ads/ · it · 1440 (/it/servicii/google-ads)",
+      "path": "/it/servicii/google-ads",
+      "name": "/it/servicii/google-ads/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/meta-ads/ · it · 375 (/it/servicii/meta-ads)",
+      "path": "/it/servicii/meta-ads",
+      "name": "/it/servicii/meta-ads/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/meta-ads/ · it · 1440 (/it/servicii/meta-ads)",
+      "path": "/it/servicii/meta-ads",
+      "name": "/it/servicii/meta-ads/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/social-media/ · it · 375 (/it/servicii/social-media)",
+      "path": "/it/servicii/social-media",
+      "name": "/it/servicii/social-media/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/social-media/ · it · 1440 (/it/servicii/social-media)",
+      "path": "/it/servicii/social-media",
+      "name": "/it/servicii/social-media/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/strategie-audit/ · it · 375 (/it/servicii/strategie-audit)",
+      "path": "/it/servicii/strategie-audit",
+      "name": "/it/servicii/strategie-audit/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/strategie-audit/ · it · 1440 (/it/servicii/strategie-audit)",
+      "path": "/it/servicii/strategie-audit",
+      "name": "/it/servicii/strategie-audit/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/web-development/ · it · 375 (/it/servicii/web-development)",
+      "path": "/it/servicii/web-development",
+      "name": "/it/servicii/web-development/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/servicii/web-development/ · it · 1440 (/it/servicii/web-development)",
+      "path": "/it/servicii/web-development",
+      "name": "/it/servicii/web-development/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/termini-condizioni/ · it · 375 (/it/termini-condizioni)",
+      "path": "/it/termini-condizioni",
+      "name": "/it/termini-condizioni/",
+      "lang": "it",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/it/termini-condizioni/ · it · 1440 (/it/termini-condizioni)",
+      "path": "/it/termini-condizioni",
+      "name": "/it/termini-condizioni/",
+      "lang": "it",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/politica-confidentialitate/ · ro · 375 (/politica-confidentialitate)",
+      "path": "/politica-confidentialitate",
+      "name": "/politica-confidentialitate/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/politica-confidentialitate/ · ro · 1440 (/politica-confidentialitate)",
+      "path": "/politica-confidentialitate",
+      "name": "/politica-confidentialitate/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/politica-cookies/ · ro · 375 (/politica-cookies)",
+      "path": "/politica-cookies",
+      "name": "/politica-cookies/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/politica-cookies/ · ro · 1440 (/politica-cookies)",
+      "path": "/politica-cookies",
+      "name": "/politica-cookies/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/portofoliu/ · ro · 375 (/portofoliu)",
+      "path": "/portofoliu",
+      "name": "/portofoliu/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/portofoliu/ · ro · 1440 (/portofoliu)",
+      "path": "/portofoliu",
+      "name": "/portofoliu/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/portofoliu/academia-kokoro-rebrand/ · ro · 375 (/portofoliu/academia-kokoro-rebrand)",
+      "path": "/portofoliu/academia-kokoro-rebrand",
+      "name": "/portofoliu/academia-kokoro-rebrand/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/portofoliu/academia-kokoro-rebrand/ · ro · 1440 (/portofoliu/academia-kokoro-rebrand)",
+      "path": "/portofoliu/academia-kokoro-rebrand",
+      "name": "/portofoliu/academia-kokoro-rebrand/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/portofoliu/byg-tractari-sibiu/ · ro · 375 (/portofoliu/byg-tractari-sibiu)",
+      "path": "/portofoliu/byg-tractari-sibiu",
+      "name": "/portofoliu/byg-tractari-sibiu/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/portofoliu/byg-tractari-sibiu/ · ro · 1440 (/portofoliu/byg-tractari-sibiu)",
+      "path": "/portofoliu/byg-tractari-sibiu",
+      "name": "/portofoliu/byg-tractari-sibiu/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/portofoliu/ioana-balan-seo-local/ · ro · 375 (/portofoliu/ioana-balan-seo-local)",
+      "path": "/portofoliu/ioana-balan-seo-local",
+      "name": "/portofoliu/ioana-balan-seo-local/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/portofoliu/ioana-balan-seo-local/ · ro · 1440 (/portofoliu/ioana-balan-seo-local)",
+      "path": "/portofoliu/ioana-balan-seo-local",
+      "name": "/portofoliu/ioana-balan-seo-local/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/preturi/ · ro · 375 (/preturi)",
+      "path": "/preturi",
+      "name": "/preturi/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/preturi/ · ro · 1440 (/preturi)",
+      "path": "/preturi",
+      "name": "/preturi/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/procesul/ · ro · 375 (/procesul)",
+      "path": "/procesul",
+      "name": "/procesul/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/procesul/ · ro · 1440 (/procesul)",
+      "path": "/procesul",
+      "name": "/procesul/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/servicii/ · ro · 375 (/servicii)",
+      "path": "/servicii",
+      "name": "/servicii/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/servicii/ · ro · 1440 (/servicii)",
+      "path": "/servicii",
+      "name": "/servicii/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/servicii/content-production/ · ro · 375 (/servicii/content-production)",
+      "path": "/servicii/content-production",
+      "name": "/servicii/content-production/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/servicii/content-production/ · ro · 1440 (/servicii/content-production)",
+      "path": "/servicii/content-production",
+      "name": "/servicii/content-production/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/servicii/google-ads/ · ro · 375 (/servicii/google-ads)",
+      "path": "/servicii/google-ads",
+      "name": "/servicii/google-ads/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/servicii/google-ads/ · ro · 1440 (/servicii/google-ads)",
+      "path": "/servicii/google-ads",
+      "name": "/servicii/google-ads/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/servicii/meta-ads/ · ro · 375 (/servicii/meta-ads)",
+      "path": "/servicii/meta-ads",
+      "name": "/servicii/meta-ads/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/servicii/meta-ads/ · ro · 1440 (/servicii/meta-ads)",
+      "path": "/servicii/meta-ads",
+      "name": "/servicii/meta-ads/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/servicii/social-media/ · ro · 375 (/servicii/social-media)",
+      "path": "/servicii/social-media",
+      "name": "/servicii/social-media/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/servicii/social-media/ · ro · 1440 (/servicii/social-media)",
+      "path": "/servicii/social-media",
+      "name": "/servicii/social-media/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/servicii/strategie-audit/ · ro · 375 (/servicii/strategie-audit)",
+      "path": "/servicii/strategie-audit",
+      "name": "/servicii/strategie-audit/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/servicii/strategie-audit/ · ro · 1440 (/servicii/strategie-audit)",
+      "path": "/servicii/strategie-audit",
+      "name": "/servicii/strategie-audit/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/servicii/web-development/ · ro · 375 (/servicii/web-development)",
+      "path": "/servicii/web-development",
+      "name": "/servicii/web-development/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/servicii/web-development/ · ro · 1440 (/servicii/web-development)",
+      "path": "/servicii/web-development",
+      "name": "/servicii/web-development/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    },
+    {
+      "title": "/termeni-conditii/ · ro · 375 (/termeni-conditii)",
+      "path": "/termeni-conditii",
+      "name": "/termeni-conditii/",
+      "lang": "ro",
+      "width": 375,
+      "signedIn": false,
+      "problems": [],
+      "stress": [
+        {
+          "check": "header-overflow",
+          "message": "button “Deschide meniul” sticks out of the header by 45 px",
+          "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+        }
+      ]
+    },
+    {
+      "title": "/termeni-conditii/ · ro · 1440 (/termeni-conditii)",
+      "path": "/termeni-conditii",
+      "name": "/termeni-conditii/",
+      "lang": "ro",
+      "width": 1440,
+      "signedIn": false,
+      "problems": [],
+      "stress": []
+    }
+  ],
+  "fixPrompt": "Fix these UI problems found by the UI check (tests/ui). Change only what is needed for them:\n\n/blog/de-la-7-9-la-3-2-secunde-site-solista/ (/blog/de-la-7-9-la-3-2-secunde-site-solista) in ro:\n- at 375 px: the text “După optimizare (14.09.2026)” is cut off (it runs past the edge of the box around it)\n\n/en/blog/from-7-9-to-3-2-seconds-singer-website/ (/en/blog/from-7-9-to-3-2-seconds-singer-website) in en:\n- at 375 px: the text “After optimisation (14.09.2026)” is cut off (it runs past the edge of the box around it)\n\n/it/blog/da-7-9-a-3-2-secondi-sito-cantante/ (/it/blog/da-7-9-a-3-2-secondi-sito-cantante) in it:\n- at 375 px: the text “Dopo l’ottimizzazione (14/09/2026)” is cut off (it runs past the edge of the box around it)\n\nThen run `npm run test:ui:quick` and confirm these pages are clean. Tell me anything you chose not to fix."
+}

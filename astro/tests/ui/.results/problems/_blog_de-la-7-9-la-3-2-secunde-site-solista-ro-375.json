@@ -1,0 +1,23 @@
+{
+  "title": "/blog/de-la-7-9-la-3-2-secunde-site-solista/ · ro · 375 (/blog/de-la-7-9-la-3-2-secunde-site-solista)",
+  "path": "/blog/de-la-7-9-la-3-2-secunde-site-solista",
+  "name": "/blog/de-la-7-9-la-3-2-secunde-site-solista/",
+  "lang": "ro",
+  "width": 375,
+  "signedIn": false,
+  "problems": [
+    {
+      "check": "clipped",
+      "message": "the text “După optimizare (14.09.2026)” is cut off (it runs past the edge of the box around it)",
+      "selector": "div > table > thead > tr > th:nth-of-type(3)"
+    }
+  ],
+  "stress": [
+    {
+      "check": "header-overflow",
+      "message": "button “Deschide meniul” sticks out of the header by 45 px",
+      "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+    }
+  ],
+  "screenshot": ".results/screenshots/_blog_de-la-7-9-la-3-2-secunde-site-solista-ro-375.png"
+}

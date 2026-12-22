@@ -231,6 +231,10 @@
 .md-body li + li { margin-top: 0.75rem; }
 .md-body blockquote { @apply border-l-[3px] border-ink bg-sand px-5 py-4; }
 .md-body code { @apply rounded-[2px] bg-sand px-1.5 py-0.5 font-mono text-[0.9em]; }
+/* Code blocks: the Revista look (ink on sand, no syntax colours), which also keeps the contrast (Shiki's dark theme did not). */
+.md-body pre { @apply overflow-x-auto border border-ink p-4 font-mono text-[0.9375rem] leading-relaxed; background-color: theme('colors.sand') !important; }
+.md-body pre code { @apply bg-transparent p-0; }
+.md-body pre span { color: theme('colors.ink') !important; }
 .md-body hr { @apply border-line; }
 .md-body table { @apply block w-full max-w-full overflow-x-auto border-collapse border-y border-ink text-left text-base; }
 .md-body thead th { @apply bg-sand px-4 py-3 font-mono text-sm font-medium uppercase tracking-[0.06em]; }

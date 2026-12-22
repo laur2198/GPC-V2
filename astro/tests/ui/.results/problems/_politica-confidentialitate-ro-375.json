@@ -1,0 +1,16 @@
+{
+  "title": "/politica-confidentialitate/ · ro · 375 (/politica-confidentialitate)",
+  "path": "/politica-confidentialitate",
+  "name": "/politica-confidentialitate/",
+  "lang": "ro",
+  "width": 375,
+  "signedIn": false,
+  "problems": [],
+  "stress": [
+    {
+      "check": "header-overflow",
+      "message": "button “Deschide meniul” sticks out of the header by 45 px",
+      "selector": "[data-testid=\"site-header\"] > div:nth-of-type(1) > div > button"
+    }
+  ]
+}

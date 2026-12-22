@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "baseURL": "http://127.0.0.1:8788",
+  "widths": [
+    375,
+    1440
+  ],
+  "quickWidths": [
+    375,
+    1440
+  ],
+  "a11yWidths": [
+    375,
+    1440
+  ],
+  "visual": false,
+  "textStress": 0.35,
+  "pages": [
+    {
+      "path": "/",
+      "name": "/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/",
+      "name": "/blog/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/855-vizite-din-750-lei-pilot-meta-ads/",
+      "name": "/blog/855-vizite-din-750-lei-pilot-meta-ads/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/buget-facebook-ads-2026/",
+      "name": "/blog/buget-facebook-ads-2026/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/calculator-pret-piatra-naturala/",
+      "name": "/blog/calculator-pret-piatra-naturala/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/cum-alegi-agentie-marketing/",
+      "name": "/blog/cum-alegi-agentie-marketing/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/cum-calculezi-roas/",
+      "name": "/blog/cum-calculezi-roas/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/de-ce-reclamele-nu-aduc-clienti/",
+      "name": "/blog/de-ce-reclamele-nu-aduc-clienti/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/de-la-7-9-la-3-2-secunde-site-solista/",
+      "name": "/blog/de-la-7-9-la-3-2-secunde-site-solista/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/doua-profiluri-google-aceeasi-afacere/",
+      "name": "/blog/doua-profiluri-google-aceeasi-afacere/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/facebook-ads-sau-google-ads/",
+      "name": "/blog/facebook-ads-sau-google-ads/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/landing-page-care-converteste/",
+      "name": "/blog/landing-page-care-converteste/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/pagini-de-zona-seo-local/",
+      "name": "/blog/pagini-de-zona-seo-local/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/promovare-online-cluburi-sportive/",
+      "name": "/blog/promovare-online-cluburi-sportive/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/raport-ads-ce-sa-ceri-agentiei/",
+      "name": "/blog/raport-ads-ce-sa-ceri-agentiei/",
+      "lang": "ro"
+    },
+    {
+      "path": "/blog/site-de-prezentare-vs-landing-page/",
+      "name": "/blog/site-de-prezentare-vs-landing-page/",
+      "lang": "ro"
+    },
+    {
+      "path": "/contact/",
+      "name": "/contact/",
+      "lang": "ro"
+    },
+    {
+      "path": "/despre/",
+      "name": "/despre/",
+      "lang": "ro"
+    },
+    {
+      "path": "/en/",
+      "name": "/en/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/",
+      "name": "/en/blog/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/855-visits-from-750-lei-meta-ads-pilot/",
+      "name": "/en/blog/855-visits-from-750-lei-meta-ads-pilot/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/calculate-roas-correctly/",
+      "name": "/en/blog/calculate-roas-correctly/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/facebook-ads-budget-2026/",
+      "name": "/en/blog/facebook-ads-budget-2026/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/facebook-ads-vs-google-ads/",
+      "name": "/en/blog/facebook-ads-vs-google-ads/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/from-7-9-to-3-2-seconds-singer-website/",
+      "name": "/en/blog/from-7-9-to-3-2-seconds-singer-website/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/how-to-choose-marketing-agency/",
+      "name": "/en/blog/how-to-choose-marketing-agency/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/landing-page-anatomy/",
+      "name": "/en/blog/landing-page-anatomy/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/natural-stone-price-calculator/",
+      "name": "/en/blog/natural-stone-price-calculator/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/online-marketing-sports-clubs/",
+      "name": "/en/blog/online-marketing-sports-clubs/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/service-area-pages-local-seo/",
+      "name": "/en/blog/service-area-pages-local-seo/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/two-google-profiles-same-business/",
+      "name": "/en/blog/two-google-profiles-same-business/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/website-vs-landing-page/",
+      "name": "/en/blog/website-vs-landing-page/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/what-to-ask-for-in-your-ads-report/",
+      "name": "/en/blog/what-to-ask-for-in-your-ads-report/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/blog/why-your-ads-dont-bring-clients/",
+      "name": "/en/blog/why-your-ads-dont-bring-clients/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/contact/",
+      "name": "/en/contact/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/cookie-policy/",
+      "name": "/en/cookie-policy/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/despre/",
+      "name": "/en/despre/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/portofoliu/",
+      "name": "/en/portofoliu/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/portofoliu/academia-kokoro-rebrand/",
+      "name": "/en/portofoliu/academia-kokoro-rebrand/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/portofoliu/byg-tractari-sibiu/",
+      "name": "/en/portofoliu/byg-tractari-sibiu/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/portofoliu/ioana-balan-seo-local/",
+      "name": "/en/portofoliu/ioana-balan-seo-local/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/preturi/",
+      "name": "/en/preturi/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/privacy-policy/",
+      "name": "/en/privacy-policy/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/procesul/",
+      "name": "/en/procesul/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/servicii/",
+      "name": "/en/servicii/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/servicii/content-production/",
+      "name": "/en/servicii/content-production/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/servicii/google-ads/",
+      "name": "/en/servicii/google-ads/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/servicii/meta-ads/",
+      "name": "/en/servicii/meta-ads/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/servicii/social-media/",
+      "name": "/en/servicii/social-media/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/servicii/strategie-audit/",
+      "name": "/en/servicii/strategie-audit/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/servicii/web-development/",
+      "name": "/en/servicii/web-development/",
+      "lang": "en"
+    },
+    {
+      "path": "/en/terms-of-service/",
+      "name": "/en/terms-of-service/",
+      "lang": "en"
+    },
+    {
+      "path": "/it/",
+      "name": "/it/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/",
+      "name": "/it/blog/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/855-visite-con-750-lei-pilota-meta-ads/",
+      "name": "/it/blog/855-visite-con-750-lei-pilota-meta-ads/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/anatomia-landing-page/",
+      "name": "/it/blog/anatomia-landing-page/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/budget-facebook-ads-2026/",
+      "name": "/it/blog/budget-facebook-ads-2026/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/calcolatore-prezzo-pietra-naturale/",
+      "name": "/it/blog/calcolatore-prezzo-pietra-naturale/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/come-calcolare-roas/",
+      "name": "/it/blog/come-calcolare-roas/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/come-scegliere-agenzia-marketing/",
+      "name": "/it/blog/come-scegliere-agenzia-marketing/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/cosa-chiedere-nel-report-ads/",
+      "name": "/it/blog/cosa-chiedere-nel-report-ads/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante/",
+      "name": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/due-profili-google-stessa-attivita/",
+      "name": "/it/blog/due-profili-google-stessa-attivita/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/facebook-ads-o-google-ads/",
+      "name": "/it/blog/facebook-ads-o-google-ads/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/marketing-online-club-sportivi/",
+      "name": "/it/blog/marketing-online-club-sportivi/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/pagine-locali-seo-locale/",
+      "name": "/it/blog/pagine-locali-seo-locale/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/perche-i-tuoi-annunci-non-portano-clienti/",
+      "name": "/it/blog/perche-i-tuoi-annunci-non-portano-clienti/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/blog/sito-vetrina-vs-landing-page/",
+      "name": "/it/blog/sito-vetrina-vs-landing-page/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/contact/",
+      "name": "/it/contact/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/despre/",
+      "name": "/it/despre/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/informativa-privacy/",
+      "name": "/it/informativa-privacy/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/politica-cookies/",
+      "name": "/it/politica-cookies/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/portofoliu/",
+      "name": "/it/portofoliu/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/portofoliu/academia-kokoro-rebrand/",
+      "name": "/it/portofoliu/academia-kokoro-rebrand/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/portofoliu/byg-tractari-sibiu/",
+      "name": "/it/portofoliu/byg-tractari-sibiu/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/portofoliu/ioana-balan-seo-local/",
+      "name": "/it/portofoliu/ioana-balan-seo-local/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/preturi/",
+      "name": "/it/preturi/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/procesul/",
+      "name": "/it/procesul/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/servicii/",
+      "name": "/it/servicii/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/servicii/content-production/",
+      "name": "/it/servicii/content-production/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/servicii/google-ads/",
+      "name": "/it/servicii/google-ads/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/servicii/meta-ads/",
+      "name": "/it/servicii/meta-ads/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/servicii/social-media/",
+      "name": "/it/servicii/social-media/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/servicii/strategie-audit/",
+      "name": "/it/servicii/strategie-audit/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/servicii/web-development/",
+      "name": "/it/servicii/web-development/",
+      "lang": "it"
+    },
+    {
+      "path": "/it/termini-condizioni/",
+      "name": "/it/termini-condizioni/",
+      "lang": "it"
+    },
+    {
+      "path": "/politica-confidentialitate/",
+      "name": "/politica-confidentialitate/",
+      "lang": "ro"
+    },
+    {
+      "path": "/politica-cookies/",
+      "name": "/politica-cookies/",
+      "lang": "ro"
+    },
+    {
+      "path": "/portofoliu/",
+      "name": "/portofoliu/",
+      "lang": "ro"
+    },
+    {
+      "path": "/portofoliu/academia-kokoro-rebrand/",
+      "name": "/portofoliu/academia-kokoro-rebrand/",
+      "lang": "ro"
+    },
+    {
+      "path": "/portofoliu/byg-tractari-sibiu/",
+      "name": "/portofoliu/byg-tractari-sibiu/",
+      "lang": "ro"
+    },
+    {
+      "path": "/portofoliu/ioana-balan-seo-local/",
+      "name": "/portofoliu/ioana-balan-seo-local/",
+      "lang": "ro"
+    },
+    {
+      "path": "/preturi/",
+      "name": "/preturi/",
+      "lang": "ro"
+    },
+    {
+      "path": "/procesul/",
+      "name": "/procesul/",
+      "lang": "ro"
+    },
+    {
+      "path": "/servicii/",
+      "name": "/servicii/",
+      "lang": "ro"
+    },
+    {
+      "path": "/servicii/content-production/",
+      "name": "/servicii/content-production/",
+      "lang": "ro"
+    },
+    {
+      "path": "/servicii/google-ads/",
+      "name": "/servicii/google-ads/",
+      "lang": "ro"
+    },
+    {
+      "path": "/servicii/meta-ads/",
+      "name": "/servicii/meta-ads/",
+      "lang": "ro"
+    },
+    {
+      "path": "/servicii/social-media/",
+      "name": "/servicii/social-media/",
+      "lang": "ro"
+    },
+    {
+      "path": "/servicii/strategie-audit/",
+      "name": "/servicii/strategie-audit/",
+      "lang": "ro"
+    },
+    {
+      "path": "/servicii/web-development/",
+      "name": "/servicii/web-development/",
+      "lang": "ro"
+    },
+    {
+      "path": "/termeni-conditii/",
+      "name": "/termeni-conditii/",
+      "lang": "ro"
+    }
+  ]
+}

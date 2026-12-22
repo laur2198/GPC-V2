@@ -4,3 +4,6 @@ _ribalta-src/
 # Local-only verification artefacts (screenshots, Lighthouse reports)
 docs/screenshots/
 docs/lighthouse/
+
+# UI check results (tests/ui)
+tests/ui/.results/

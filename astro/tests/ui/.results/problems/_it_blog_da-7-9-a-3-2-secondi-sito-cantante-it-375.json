@@ -1,0 +1,17 @@
+{
+  "title": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante/ · it · 375 (/it/blog/da-7-9-a-3-2-secondi-sito-cantante)",
+  "path": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante",
+  "name": "/it/blog/da-7-9-a-3-2-secondi-sito-cantante/",
+  "lang": "it",
+  "width": 375,
+  "signedIn": false,
+  "problems": [
+    {
+      "check": "clipped",
+      "message": "the text “Dopo l’ottimizzazione (14/09/2026)” is cut off (it runs past the edge of the box around it)",
+      "selector": "div > table > thead > tr > th:nth-of-type(3)"
+    }
+  ],
+  "stress": [],
+  "screenshot": ".results/screenshots/_it_blog_da-7-9-a-3-2-secondi-sito-cantante-it-375.png"
+}

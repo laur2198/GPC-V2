@@ -17,7 +17,9 @@ const dark = tone === 'dark';
     </span>
   </span>
 ) : (
-  <a href={localize(lang, paths.home)} aria-label={t('logo.homeLabel')} data-testid="logo-link" class:list={['inline-block text-[1.875rem]', className]}>
+  <a href={localize(lang, paths.home)} data-testid="logo-link" class:list={['inline-flex min-h-11 items-center text-[1.875rem]', className]}>
+    {/* The name in text (not aria-label): the drawn wordmark spells "Rıbalta", which would not match a label. */}
+    <span class="sr-only">{t('logo.homeLabel')}</span>
     <span aria-hidden="true" class:list={['inline-flex flex-col leading-none', dark ? 'text-paper' : 'text-ink']}>
       <span class="font-logo font-medium leading-none tracking-[-0.01em]">R<span class="relative inline-block">ı<span class:list={['absolute left-[41%] top-[0.18em] h-[0.16em] w-[0.16em] -translate-x-1/2 rounded-full', dark ? 'bg-ember' : 'bg-terracotta']}></span></span>balta</span>
       <span class="mt-[0.42em] pl-[0.08em] font-sans text-[0.27em] font-semibold uppercase leading-none tracking-[0.52em]">Studio</span>

@@ -6,4 +6,4 @@ docs/screenshots/
 docs/lighthouse/
 
 # UI check results (tests/ui)
-tests/ui/.results/
+astro/tests/ui/.results/

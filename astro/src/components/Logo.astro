@@ -1,0 +1,26 @@
+---
+import { i18n } from '../i18n/astro';
+import { localize, paths } from '../paths';
+// The Ribalta wordmark, drawn in code: Bodoni Moda 500, a dotless "ı" whose dot is a terracotta circle (#E86A3A on ink),
+// "STUDIO" below in Inter caps with 0.52em tracking. Size it with the caller's text size (!text-[1.875rem] = header).
+// tone: 'light' = on cream/sand, 'dark' = on ink. plain = no home link. Never on terracotta.
+interface Props { tone?: 'light' | 'dark'; plain?: boolean; class?: string }
+const { tone = 'light', plain = false, class: className = '' } = Astro.props;
+const { lang, t } = i18n(Astro.currentLocale);
+const dark = tone === 'dark';
+---
+{plain ? (
+  <span role="img" aria-label={t('meta.siteName')} class:list={['inline-block text-[1.875rem]', className]}>
+    <span aria-hidden="true" class:list={['inline-flex flex-col leading-none', dark ? 'text-paper' : 'text-ink']}>
+      <span class="font-logo font-medium leading-none tracking-[-0.01em]">R<span class="relative inline-block">ı<span class:list={['absolute left-[41%] top-[0.18em] h-[0.16em] w-[0.16em] -translate-x-1/2 rounded-full', dark ? 'bg-ember' : 'bg-terracotta']}></span></span>balta</span>
+      <span class="mt-[0.42em] pl-[0.08em] font-sans text-[0.27em] font-semibold uppercase leading-none tracking-[0.52em]">Studio</span>
+    </span>
+  </span>
+) : (
+  <a href={localize(lang, paths.home)} aria-label={t('logo.homeLabel')} data-testid="logo-link" class:list={['inline-block text-[1.875rem]', className]}>
+    <span aria-hidden="true" class:list={['inline-flex flex-col leading-none', dark ? 'text-paper' : 'text-ink']}>
+      <span class="font-logo font-medium leading-none tracking-[-0.01em]">R<span class="relative inline-block">ı<span class:list={['absolute left-[41%] top-[0.18em] h-[0.16em] w-[0.16em] -translate-x-1/2 rounded-full', dark ? 'bg-ember' : 'bg-terracotta']}></span></span>balta</span>
+      <span class="mt-[0.42em] pl-[0.08em] font-sans text-[0.27em] font-semibold uppercase leading-none tracking-[0.52em]">Studio</span>
+    </span>
+  </a>
+)}

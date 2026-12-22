@@ -1,0 +1,41 @@
+---
+import { ArrowRight } from '@lucide/astro';
+// One button style for the whole site: a link (`href`) or a <button>. Flat and square (2px corners), no shadows.
+// primary = terracotta, white text (5.5:1). outline = ink border, transparent. ink = ink fill, cream text.
+// Inside .on-dark: primary turns #E86A3A with ink text (5.8:1), outline turns cream. Hover darkens, arrow steps 4px,
+// press moves 1px down.
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  variant?: 'primary' | 'outline' | 'ink';
+  size?: 'md' | 'sm';
+  /** Arrow that slides forward on hover. On by default for primary. */
+  arrow?: boolean;
+  class?: string;
+  [attr: `data-${string}`]: string | undefined;
+}
+const { href, type = 'button', variant = 'primary', size = 'md', arrow = variant === 'primary', class: className = '', ...rest } = Astro.props;
+const base =
+  'group inline-flex items-center justify-center gap-2.5 rounded-[2px] border-[1.5px] font-sans font-semibold leading-[1.2] transition-[transform,background-color,color,border-color] duration-150 ease-out active:translate-y-px';
+const sizes = { md: 'min-h-[3.25rem] px-6 py-3.5 text-lg', sm: 'min-h-11 px-4 py-2.5 text-base' };
+const variants = {
+  primary:
+    'border-terracotta bg-terracotta text-white hover:border-terracotta-dark hover:bg-terracotta-dark [.on-dark_&]:border-ember [.on-dark_&]:bg-ember [.on-dark_&]:text-ink [.on-dark_&]:hover:border-paper [.on-dark_&]:hover:bg-paper',
+  outline:
+    'border-ink bg-transparent text-ink hover:bg-ink hover:text-paper [.on-dark_&]:border-paper [.on-dark_&]:text-paper [.on-dark_&]:hover:bg-paper [.on-dark_&]:hover:text-ink',
+  ink: 'border-ink bg-ink text-paper hover:border-terracotta hover:bg-terracotta',
+};
+const classes = [base, sizes[size], variants[variant], className];
+const external = href?.startsWith('http');
+---
+{href ? (
+  <a href={href} class:list={classes} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...rest}>
+    <span><slot /></span>
+    {arrow && <ArrowRight aria-hidden="true" class="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" stroke-width={2} />}
+  </a>
+) : (
+  <button type={type} class:list={classes} {...rest}>
+    <span><slot /></span>
+    {arrow && <ArrowRight aria-hidden="true" class="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" stroke-width={2} />}
+  </button>
+)}

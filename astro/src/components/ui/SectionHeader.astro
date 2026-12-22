@@ -1,0 +1,21 @@
+---
+import Eyebrow from './Eyebrow.astro';
+// Overline + Bodoni H2 on the left (7 columns), the lead (and an optional action slot) on the right from column 9,
+// bottom-aligned. Pass the action as <Fragment slot="action">.
+interface Props { id?: string; eyebrow?: string; title: string; intro?: string; class?: string }
+const { id, eyebrow, title, intro, class: className = '' } = Astro.props;
+const hasAction = Astro.slots.has('action');
+const hasSide = Boolean(intro || hasAction);
+---
+<div class:list={['reveal mb-8 grid gap-5 md:mb-12 lg:grid-cols-12 lg:items-end lg:gap-x-6', className]}>
+  <div class={hasSide ? 'lg:col-span-7' : 'lg:col-span-9'}>
+    {eyebrow && <Eyebrow class="mb-3">{eyebrow}</Eyebrow>}
+    <h2 id={id} class="type-h2 max-w-[20ch]">{title}</h2>
+  </div>
+  {hasSide && (
+    <div class="lg:col-span-4 lg:col-start-9">
+      {intro && <p class="text-pretty text-lg leading-[1.6] text-muted">{intro}</p>}
+      {hasAction && <div class={intro ? 'mt-4' : ''}><slot name="action" /></div>}
+    </div>
+  )}
+</div>

@@ -1,0 +1,69 @@
+---
+import CheckList from './ui/CheckList.astro';
+// A price. Equal importance = equal size: nothing is highlighted, nothing is ranked. Prices come ONLY from
+// i18n content.plans (single source): callers pass them through, never type them.
+// variant 'row' = a numbered line of the price list (number · name + text · cadence · price); 'card' = a framed card.
+// The call to action goes in <Fragment slot="action">.
+interface Props {
+  name: string;
+  /** "de la" — empty for fixed prices. */
+  prefix?: string;
+  amount: string;
+  /** "/lună" — empty for one-off prices. */
+  period?: string;
+  summary?: string;
+  features?: readonly string[];
+  fineprint?: string;
+  number?: string;
+  cadence?: string;
+  featuresLabel?: string;
+  variant?: 'row' | 'card';
+  id?: string;
+  class?: string;
+}
+const { name, prefix, amount, period, summary, features, fineprint, number, cadence, featuresLabel, variant = 'row', id, class: className = '' } = Astro.props;
+const hasAction = Astro.slots.has('action');
+---
+{variant === 'card' ? (
+  <article id={id} data-testid="price-card" class:list={['flex h-full flex-col border border-ink bg-paper p-6 text-ink md:p-7', className]}>
+    <h3 class="font-display text-[1.75rem] font-medium leading-[1.12] md:text-[2rem]">{name}</h3>
+    <p class="mt-5 flex items-baseline gap-x-2 whitespace-nowrap">
+      {prefix && <span class="font-mono text-sm uppercase tracking-[0.08em] text-muted">{prefix}</span>}
+      <span class="font-display text-[2.75rem] font-medium leading-none tracking-[-0.02em] tabular-nums text-terracotta md:text-[3.5rem]">{amount}</span>
+      {period && <span class="font-sans text-lg font-semibold text-ink">{period}</span>}
+    </p>
+    {summary && <p class="mt-4 text-lg leading-[1.5] text-muted">{summary}</p>}
+    {features && features.length > 0 && <CheckList items={features} class="mt-5 border-t border-ink pt-5" />}
+    <div class="mt-auto pt-5">
+      {fineprint && <p class="text-lg font-semibold leading-[1.4]">{fineprint}</p>}
+      {hasAction && <div class={fineprint ? 'mt-5' : ''}><slot name="action" /></div>}
+    </div>
+  </article>
+) : (
+  <article id={id} data-testid="price-card" class:list={['grid gap-x-6 gap-y-3 border-b border-line py-6 text-ink md:grid-cols-12 md:items-center md:py-7', className]}>
+    <p aria-hidden="true" class="font-display text-[2.5rem] font-medium leading-none tabular-nums text-terracotta md:col-span-1 md:text-[3.25rem]">{number}</p>
+    <div class="md:col-span-5 md:col-start-3">
+      <h3 class="font-display text-[1.75rem] font-medium leading-[1.12] md:text-[2.125rem]">{name}</h3>
+      {summary && <p class="mt-2 text-lg leading-[1.5] text-muted">{summary}</p>}
+      {fineprint && <p class="mt-2 text-lg font-medium leading-[1.4]">{fineprint}</p>}
+      {features && features.length > 0 && (
+        <details class="group mt-3">
+          <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-semibold underline decoration-terracotta decoration-[0.07em] underline-offset-[0.22em] [&::-webkit-details-marker]:hidden">
+            {featuresLabel}
+            <span aria-hidden="true" class="inline-block transition-transform duration-200 group-open:rotate-45">+</span>
+          </summary>
+          <CheckList items={features} class="mt-2 pb-2" />
+        </details>
+      )}
+    </div>
+    <p class="font-mono text-sm font-medium uppercase tracking-[0.08em] text-muted md:col-span-2 md:col-start-8">{cadence}</p>
+    <div class="md:col-span-3 md:col-start-10">
+      <p class="flex items-baseline justify-end gap-x-2 whitespace-nowrap text-right">
+        {prefix && <span class="font-mono text-sm uppercase tracking-[0.08em] text-muted">{prefix}</span>}
+        <span class="font-display text-[2.75rem] font-medium leading-none tracking-[-0.02em] tabular-nums text-terracotta md:text-[3.5rem]">{amount}</span>
+        {period && <span class="font-sans text-lg font-semibold text-ink">{period}</span>}
+      </p>
+      {hasAction && <div class="mt-4 md:flex md:justify-end"><slot name="action" /></div>}
+    </div>
+  </article>
+)}

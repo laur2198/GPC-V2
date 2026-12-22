@@ -1,0 +1,18 @@
+---
+import { Minus } from '@lucide/astro';
+// Bullet list with a small terracotta square marker ('dot' = included) or a minus ('minus' = excluded).
+interface Props { items: readonly string[]; marker?: 'dot' | 'minus'; class?: string }
+const { items, marker = 'dot', class: className = '' } = Astro.props;
+---
+<ul class:list={['space-y-2.5', className]}>
+  {items.map((item) => (
+    <li class="flex gap-3 text-lg leading-[1.4]">
+      {marker === 'dot' ? (
+        <span aria-hidden="true" class="mt-[0.55em] h-2 w-2 shrink-0 bg-terracotta [.on-dark_&]:bg-ember" />
+      ) : (
+        <Minus aria-hidden="true" class="mt-[0.25em] h-5 w-5 shrink-0 text-muted [.on-dark_&]:text-muted-dark" />
+      )}
+      <span>{item}</span>
+    </li>
+  ))}
+</ul>

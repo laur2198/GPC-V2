@@ -1,6 +1,6 @@
-import ro from '../i18n/ro.json';
-import en from '../i18n/en.json';
-import it from '../i18n/it.json';
+import ro from '../i18n/legacy/ro.json';
+import en from '../i18n/legacy/en.json';
+import it from '../i18n/legacy/it.json';
 
 export type Locale = 'ro' | 'en' | 'it';
 

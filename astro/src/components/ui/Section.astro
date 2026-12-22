@@ -1,0 +1,24 @@
+---
+import Folio from './Folio.astro';
+// A page section on one of the brand grounds, with the site gutter already applied.
+// paper = the main ground (cream), sand = the alternate surface, ink = the dark band (one per page at most).
+interface Props {
+  tone?: 'paper' | 'sand' | 'ink';
+  id?: string;
+  labelledBy?: string;
+  /** Vertical rhythm: 'md' for airy sections (editorial, portrait), 'sm' for dense ones (figures, contents). */
+  space?: 'sm' | 'md';
+  /** Editorial folio in the left margin: { n: 3, label: 'Cuprins' }. */
+  folio?: { n?: number; label: string };
+  /** Ink hairline on top (a magazine rule). */
+  rule?: boolean;
+  class?: string;
+}
+const { tone = 'paper', id, labelledBy, space = 'md', folio, rule = false, class: className = '' } = Astro.props;
+const toneClass = { paper: 'bg-paper text-ink', sand: 'bg-sand text-ink', ink: 'on-dark bg-ink text-paper' }[tone];
+const pad = space === 'sm' ? 'py-12 md:py-16' : 'py-14 md:py-20';
+---
+<section id={id} aria-labelledby={labelledBy} class:list={['relative', toneClass, pad, rule && 'border-t border-ink', className]}>
+  {folio && <Folio n={folio.n} label={folio.label} class={space === 'sm' ? 'top-12 md:top-16' : 'top-14 md:top-20'} />}
+  <div class="container-site"><slot /></div>
+</section>

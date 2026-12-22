@@ -1,0 +1,25 @@
+---
+import type { CaseStudy } from '../data/cases';
+import { shotsFor } from '../data/work';
+import { i18n } from '../i18n/astro';
+import BrowserFrame from './work/BrowserFrame.astro';
+import WorkImage from './work/WorkImage.astro';
+// The picture of a case in tiles and in "next report": its first REAL desktop screenshot in a thin browser frame, or,
+// when it has none, its first key figure big on sand. No invented picture, no stock, no AI image.
+interface Props { study: CaseStudy; class?: string; imgClass?: string }
+const { study, class: className = '', imgClass = '' } = Astro.props;
+const { m } = i18n(Astro.currentLocale);
+const text = m.content.cases[study.id];
+const shot = shotsFor(study.id).find((s) => s.kind === 'desktop');
+const figure = text.metrics[0];
+---
+{shot ? (
+  <BrowserFrame domain={shot.domain} class={className}>
+    <WorkImage shot={shot} alt={m.content.work[shot.id].alt} class={imgClass} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
+  </BrowserFrame>
+) : (
+  <div class:list={['flex flex-col justify-end gap-2 border border-ink bg-sand p-6 md:p-8', className]}>
+    <p class="type-figure text-[clamp(3rem,2rem+3.4vw,5rem)] text-terracotta">{figure.value}</p>
+    <p class="max-w-[28ch] text-lg leading-snug text-ink">{figure.label}</p>
+  </div>
+)}

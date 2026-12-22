@@ -1,0 +1,22 @@
+---
+import { ArrowRight } from '@lucide/astro';
+// Text link with an arrow that steps forward on hover. Terracotta, underlined. On sand use tone="ink":
+// terracotta text on sand is only 4.47:1.
+interface Props { href: string; tone?: 'accent' | 'ink'; class?: string }
+const { href, tone = 'accent', class: className = '' } = Astro.props;
+const colour =
+  tone === 'ink'
+    ? 'text-ink decoration-terracotta'
+    : 'text-terracotta decoration-terracotta [.on-dark_&]:text-ember [.on-dark_&]:decoration-ember';
+---
+<a
+  href={href}
+  class:list={[
+    'group inline-flex min-h-11 items-center gap-2 text-lg font-semibold underline decoration-[0.07em] underline-offset-[0.25em] transition-[text-decoration-thickness] hover:decoration-[0.14em]',
+    colour,
+    className,
+  ]}
+>
+  <slot />
+  <ArrowRight aria-hidden="true" class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" stroke-width={2} />
+</a>

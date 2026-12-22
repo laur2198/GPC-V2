@@ -1,0 +1,7 @@
+---
+// Phone: a thin rounded body (1.5px ink) with the screenshot at 390:844 (the capture size). For real screenshots only.
+const { class: className = '' } = Astro.props as { class?: string };
+---
+<div class:list={['overflow-hidden rounded-[1.5rem] border-[1.5px] border-ink bg-paper', className]}>
+  <div class="aspect-[390/844] overflow-hidden bg-paper"><slot /></div>
+</div>

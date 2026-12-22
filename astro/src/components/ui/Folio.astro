@@ -1,0 +1,11 @@
+---
+import { folioDate } from '../../data/site';
+// The editorial folio: page number · section name · date, vertical in the left margin of a section (md and up), muted,
+// decorative (aria-hidden). Place it as the FIRST child of a `relative` section, or use <Section folio={{ n, label }}>.
+// Leave `n` out on the cover: it has no number and no date.
+interface Props { n?: number; label: string; class?: string }
+const { n, label, class: className = 'top-14 md:top-20' } = Astro.props;
+---
+<p aria-hidden="true" class:list={['folio', className]}>
+  {n === undefined ? label : `p. ${String(n).padStart(2, '0')} · ${label} · ${folioDate}`}
+</p>

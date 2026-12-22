@@ -10,16 +10,27 @@
  *   noindex     — set true to emit robots noindex
  *   faqSchema   — optional array of {question, answer} to emit FAQPage JSON-LD
  *
- * Provides: HTML5 boilerplate, dynamic meta + OG/Twitter, LocalBusiness
- * JSON-LD, hreflang alternates for ro/en/it, Google Fonts (Space Mono,
- * Inter, JetBrains Mono), Navbar + Footer + WhatsApp floater + slot.
+ * Provides: HTML5 boilerplate, dynamic meta + OG/Twitter, Organization +
+ * LocalBusiness JSON-LD, hreflang alternates (only for the languages the page
+ * really exists in), the consent-gated tracking loaders, and the Ribalta
+ * shell: Header (+ mobile menu) · main · BookingBand · Footer · CookieConsent.
+ * Fonts are self-hosted through @fontsource (no Google CDN, GDPR).
  */
+// Bodoni Moda with BOTH axes (wght + opsz): the opsz rule of the design system needs the optical-size axis.
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
-import Navbar from '../components/Navbar.astro';
+import bodoniLatin from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BookingBand from '../components/BookingBand.astro';
 import CookieConsent from '../components/CookieConsent.astro';
-import CustomCursor from '../components/CustomCursor.astro';
-import { type Locale, locales, switchLocalePath, localizedPath, withTrailingSlash } from '../utils/i18n';
+import { site as studio } from '../data/site';
+import { type Locale, locales, switchLocalePath, localizedPath, withTrailingSlash, stripLocaleFromPath } from '../utils/i18n';
 
 interface FaqEntry {
   question: string;
@@ -55,7 +66,7 @@ interface Props {
   hreflangPaths?: Partial<Record<Locale, string>>;
   /**
    * Drop the <link rel="alternate"> block, x-default included, while
-   * hreflangPaths keeps feeding the language switcher (Navbar reads the same
+   * hreflangPaths keeps feeding the language switcher (Header reads the same
    * prop, so emptying hreflangPaths would empty the switcher too). For a page
    * in no hreflang set that must stay navigable: the 404.
    */
@@ -70,7 +81,7 @@ interface Props {
 const {
   title,
   description = '',
-  image = '/og-image.jpg',
+  image = '/og/default.png',
   locale = 'ro',
   noindex = false,
   faqSchema,
@@ -111,7 +122,7 @@ if (OG_ROUTES.has(ogKey)) {
   else generatedOg = `/og/${ogLocale}/${ogKey}.png`;
 }
 
-const ogSource = image !== '/og-image.jpg' ? image : (generatedOg ?? image);
+const ogSource = image !== '/og/default.png' ? image : (generatedOg ?? image);
 const ogImage = ogSource.startsWith('http') ? ogSource : new URL(ogSource, site).toString();
 
 const clusterLocales = noAlternates
@@ -125,6 +136,15 @@ const alternates = clusterLocales.map((l) => ({
 }));
 const xDefaultPath = noAlternates ? undefined : hreflangPaths ? hreflangPaths.ro : switchLocalePath(Astro.url, 'ro');
 const xDefault = xDefaultPath ? new URL(xDefaultPath, site).toString() : undefined;
+
+// The language switch links to exactly the versions in the hreflang cluster (none guessed). The 404 has no
+// alternates but stays navigable: it falls back to the other languages' home pages.
+const switchTargets: Partial<Record<Locale, string>> = noAlternates
+  ? Object.fromEntries(locales.map((l) => [l, localizedPath(l, '/')]))
+  : Object.fromEntries(clusterLocales.map((l) => [l, hreflangPaths?.[l] ?? switchLocalePath(Astro.url, l)]));
+// No closing booking band on the cover and on Contact: both end on their own call to action.
+const basePath = stripLocaleFromPath(Astro.url.pathname);
+const showBookingBand = basePath !== '/' && basePath !== '/contact/';
 
 const orgId = `${site.origin}/#organization`;
 const personId = `${site.origin}/despre#person`;
@@ -159,13 +179,13 @@ const localBusinessSchema = {
     {
       '@type': 'Organization',
       '@id': orgId,
-      name: 'Green Pheonix Concept',
+      name: 'Ribalta Studio',
       legalName: 'GREEN PHEONIX CONCEPT S.R.L.',
       url: site.origin,
-      logo: new URL('/logo_gpc.svg', site).toString(),
-      image: new URL('/logo_gpc.svg', site).toString(),
+      logo: new URL('/favicon.svg', site).toString(),
+      image: new URL('/og/default.png', site).toString(),
       description:
-        'Agenție de performance marketing din Brașov. Construim sisteme de marketing care aduc clienți reali, nu doar vanity metrics. Meta Ads, Google Ads, social media organic, websites care convertesc.',
+        'Ribalta Studio: site-uri, reclame, video și social media pentru afaceri bune din România. Lucrezi direct cu mine, din Brașov.',
       foundingDate: '2022',
       founder: {
         '@id': personId,
@@ -177,7 +197,7 @@ const localBusinessSchema = {
       taxID: 'RO45667331',
       vatID: 'RO45667331',
       identifier: 'J2022000195397',
-      email: 'contact@greenpheonixconcept.com',
+      email: studio.email,
       telephone: '+40793650902',
       areaServed: [
         { '@type': 'Country', name: 'Romania' },
@@ -203,7 +223,7 @@ const localBusinessSchema = {
         {
           '@type': 'ContactPoint',
           telephone: '+40793650902',
-          email: 'contact@greenpheonixconcept.com',
+          email: studio.email,
           contactType: 'customer service',
           availableLanguage: ['Romanian', 'English', 'Italian'],
           areaServed: ['RO', 'IT', 'EU'],
@@ -214,11 +234,13 @@ const localBusinessSchema = {
     {
       '@type': 'ProfessionalService',
       '@id': `${site.origin}/#localbusiness`,
-      name: 'Green Pheonix Concept',
+      name: 'Ribalta Studio',
       url: site.origin,
-      image: new URL('/logo_gpc.svg', site).toString(),
+      image: new URL('/og/default.png', site).toString(),
+      logo: new URL('/favicon.svg', site).toString(),
+      parentOrganization: { '@id': orgId },
       telephone: '+40793650902',
-      email: 'contact@greenpheonixconcept.com',
+      email: studio.email,
       priceRange: '€€',
       // Remote consultant — operational locality only, no street/postal,
       // and no fixed geo coordinates (not a visitable office).
@@ -308,20 +330,18 @@ const faqJsonLd = faqSchema && faqSchema.length
 ---
 
 <!doctype html>
-<html lang={locale} class="bg-gpc-white scroll-smooth">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    {/* Favicon: green phoenix mark at 32px+, legible circle+G fallback at 16px. */}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    {/* Flag JS as available so `.reveal` elements start hidden only when
-        we can actually animate them in (no-JS / crawlers see full content). */}
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* Scroll reveals hide `.reveal` only when JS runs (no-JS readers and crawlers see everything). */}
+    <script is:inline>document.documentElement.classList.add('js-reveal');</script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -334,7 +354,7 @@ const faqJsonLd = faqSchema && faqSchema.length
     {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Green Pheonix" />
+    <meta property="og:site_name" content="Ribalta Studio" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noCanonical && <meta property="og:url" content={canonical} />}
@@ -348,13 +368,11 @@ const faqJsonLd = faqSchema && faqSchema.length
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#F7F4EE" />
 
-    {/* Preload only the critical above-the-fold faces: Oswald 700 (hero
-        display headline) + Inter 400 (body). The rest load via @font-face
-        on demand. Fonts are self-hosted (GDPR — no Google CDN). */}
-    <link rel="preload" href="/fonts/oswald-v57-latin_latin-ext-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-v20-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
+    {/* Preload only the two faces every first screen uses (latin subsets; latin-ext with ș/ț loads on demand). */}
+    <link rel="preload" href={bodoniLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
     {faqJsonLd && (
@@ -449,71 +467,40 @@ const faqJsonLd = faqSchema && faqSchema.length
       });
     </script>
   </head>
-  <body class="min-h-screen bg-gpc-white text-gpc-ink antialiased">
-    <Navbar locale={locale} hreflangPaths={hreflangPaths} />
-    <main>
+  <body class="flex min-h-screen flex-col overflow-x-clip bg-paper text-ink">
+    <Header alternates={switchTargets} />
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
-    <Footer locale={locale} />
+    {showBookingBand && <BookingBand />}
+    <Footer alternates={switchTargets} />
 
-    {!hideCookieBanner && <CookieConsent locale={locale} />}
+    {!hideCookieBanner && <CookieConsent />}
 
-    {/* Reveal-on-scroll: add `.is-revealed` when a `.reveal` element enters
-        the viewport (threshold 0.1), then stop observing it. */}
+    {/* ONE IntersectionObserver for the whole site: adds .is-visible to every .reveal once. Elements already on screen
+        at load are shown at once, without a fade, so nothing above the fold ever starts hidden. */}
     <script is:inline>
       (function () {
-        var els = document.querySelectorAll('.reveal');
-        if (!els.length) return;
-        if (!('IntersectionObserver' in window)) {
-          for (var i = 0; i < els.length; i++) els[i].classList.add('is-revealed');
-          return;
-        }
+        var root = document.documentElement;
+        if (!('IntersectionObserver' in window)) { root.classList.remove('js-reveal'); return; }
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              io.unobserve(entry.target);
-            }
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
           });
-        }, { threshold: 0.1 });
-        els.forEach(function (el) { io.observe(el); });
-      })();
-    </script>
-
-    <a
-      href="https://wa.me/40793650902"
-      target="_blank"
-      rel="noopener"
-      aria-label="WhatsApp"
-      class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gpc-green text-white shadow-lg shadow-gpc-green/30 transition-transform hover:scale-110"
-    >
-      <svg viewBox="0 0 24 24" class="h-7 w-7" fill="currentColor" aria-hidden="true">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.464 3.488"/>
-      </svg>
-    </a>
-
-    {/* Magnetic buttons: subtle pull toward the cursor, spring back on
-        leave. Disabled on touch + prefers-reduced-motion. */}
-    <script is:inline>
-      (function () {
-        if (!window.matchMedia) return;
-        if (window.matchMedia('(pointer: coarse)').matches) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var btns = document.querySelectorAll('.magnetic, .btn-main, .pill-btn');
-        btns.forEach(function (btn) {
-          btn.addEventListener('mousemove', function (e) {
-            var rect = btn.getBoundingClientRect();
-            var x = e.clientX - rect.left - rect.width / 2;
-            var y = e.clientY - rect.top - rect.height / 2;
-            btn.style.transform = 'translate(' + x * 0.15 + 'px, ' + y * 0.15 + 'px)';
-          });
-          btn.addEventListener('mouseleave', function () {
-            btn.style.transform = 'translate(0, 0)';
-          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            el.style.transition = 'none';
+            el.classList.add('is-visible');
+            requestAnimationFrame(function () { el.style.removeProperty('transition'); });
+          } else {
+            io.observe(el);
+          }
         });
       })();
     </script>
-
-    <CustomCursor />
   </body>
 </html>

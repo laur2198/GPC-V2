@@ -1,0 +1,19 @@
+---
+// The process line (4 or 5 steps): an ink hairline with one terracotta dot per step and a Plex Mono step number, a Bodoni
+// title and a short text under it. Horizontal from lg up, vertical (rule on the left) on phones.
+interface Props { steps: readonly { title: string; text: string }[]; stepLabel: string; class?: string }
+const { steps, stepLabel, class: className = '' } = Astro.props;
+const cols = steps.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4';
+---
+<ol class:list={['relative grid gap-8 border-l border-ink pl-7 lg:gap-6 lg:border-l-0 lg:border-t lg:pl-0 lg:pt-8 [.on-dark_&]:border-paper', cols, className]}>
+  {steps.map((step, i) => (
+    <li class="reveal relative" style={`--reveal-delay: ${i * 80}ms`}>
+      <span aria-hidden="true" class="absolute -left-[2.1875rem] top-1.5 h-3.5 w-3.5 rounded-full bg-terracotta lg:-top-[2.4375rem] lg:left-0 [.on-dark_&]:bg-ember" />
+      <p class="font-mono text-sm font-medium uppercase tracking-[0.08em] text-muted [.on-dark_&]:text-muted-dark">
+        <span class="sr-only">{stepLabel} </span>{String(i + 1).padStart(2, '0')}
+      </p>
+      <h3 class="mt-2 text-balance font-display text-[1.625rem] font-medium leading-[1.12]">{step.title}</h3>
+      <p class="mt-2 max-w-[28ch] text-lg leading-[1.5] text-muted [.on-dark_&]:text-muted-dark">{step.text}</p>
+    </li>
+  ))}
+</ol>

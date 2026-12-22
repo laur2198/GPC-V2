@@ -1,0 +1,15 @@
+---
+// Frame for REAL screenshots only: 1px ink outline, a sand bar with three small circles and the client's real domain in
+// Plex Mono, then the page (16:10). No gloss, no gradients, no shadows, no mock UI.
+interface Props { domain?: string; /** No outer outline (inside a bordered card). */ flush?: boolean; class?: string }
+const { domain, flush = false, class: className = '' } = Astro.props;
+---
+<div class:list={['overflow-hidden bg-paper', !flush && 'border border-ink', className]}>
+  <div class="flex h-[1.75rem] items-center gap-1.5 border-b border-ink bg-sand px-3">
+    <span aria-hidden="true" class="h-[7px] w-[7px] shrink-0 rounded-full border border-ink"></span>
+    <span aria-hidden="true" class="h-[7px] w-[7px] shrink-0 rounded-full border border-ink"></span>
+    <span aria-hidden="true" class="h-[7px] w-[7px] shrink-0 rounded-full border border-ink"></span>
+    {domain && <span class="ml-2 truncate font-mono text-sm leading-none text-muted">{domain}</span>}
+  </div>
+  <div class="aspect-[16/10] overflow-hidden bg-paper"><slot /></div>
+</div>

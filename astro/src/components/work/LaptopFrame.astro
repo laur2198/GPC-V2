@@ -1,0 +1,10 @@
+---
+// Laptop: a screen (16:10) in a thin ink bezel on a thin base. For real screenshots only.
+const { class: className = '' } = Astro.props as { class?: string };
+---
+<div class:list={['relative', className]}>
+  <div class="rounded-t-[0.5rem] border border-ink bg-ink p-[1.2%] pb-[1.6%]">
+    <div class="aspect-[16/10] overflow-hidden bg-paper"><slot /></div>
+  </div>
+  <div aria-hidden="true" class="relative -mx-[4%] h-2 rounded-b-[0.5rem] border border-t-0 border-ink bg-sand md:h-3"></div>
+</div>

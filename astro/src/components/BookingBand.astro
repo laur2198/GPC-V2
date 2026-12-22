@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+import { i18n } from '../i18n/astro';
+import { localize } from '../paths';
+import Button from './ui/Button.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+// The closing call to action of every page except the cover and Contact (BaseLayout hides it there: those pages end on
+// their own call to action): a sand band, the statement in Bodoni, one terracotta button and the WhatsApp link.
+const { lang, t } = i18n(Astro.currentLocale);
+---
+<section data-testid="booking-band" aria-labelledby="booking-title" class="border-t border-ink bg-sand text-ink">
+  <div class="container-site grid gap-8 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+    <div class="reveal lg:col-span-7">
+      <Eyebrow class="mb-3">{t('booking.eyebrow')}</Eyebrow>
+      <h2 id="booking-title" class="type-h2 max-w-[18ch]">{t('booking.text')}</h2>
+    </div>
+    <div class="reveal flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9" style="--reveal-delay: 100ms">
+      <p class="text-pretty text-lg leading-[1.6] text-ink">{t('booking.sub')}</p>
+      <Button href={localize(lang, site.bookingHref)} data-testid="booking-cta">{t('booking.cta')}</Button>
+      <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-lg font-semibold text-ink underline decoration-terracotta decoration-[0.07em] underline-offset-[0.22em] hover:decoration-[0.14em]">
+        {t('booking.alt')}
+      </a>
+    </div>
+  </div>
+</section>

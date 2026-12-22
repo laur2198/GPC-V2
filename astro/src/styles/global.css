@@ -1,426 +1,165 @@
+/* Ribalta Studio — "Revista" design system (contract: _ribalta-src/design_planning.md).
+   Fonts are self-hosted through @fontsource, imported in layouts/BaseLayout.astro (no Google CDN):
+   Bodoni Moda Variable (wght + opsz axes), Inter Variable, IBM Plex Mono 400/500. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   Self-hosted fonts (GDPR-friendly — no Google CDN requests).
-   woff2, subsets latin + latin-ext (RO diacritics: ă â î ș ț).
-   Files live in /public/fonts. font-display: swap avoids FOIT.
-   Only weights actually used by the site are shipped:
-     Inter   400 / 500 / 600 / 700   (body, font-medium, prose)
-     Oswald  400 / 700               (headings; 900 usages resolve
-                                       to 700 — Oswald has no 900)
-     Space Mono 400 / 700            (eyebrows / mono labels)
-   ============================================================ */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/inter-v20-latin_latin-ext-regular.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/inter-v20-latin_latin-ext-500.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/inter-v20-latin_latin-ext-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/inter-v20-latin_latin-ext-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/oswald-v57-latin_latin-ext-regular.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/oswald-v57-latin_latin-ext-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/space-mono-v17-latin_latin-ext-regular.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/space-mono-v17-latin_latin-ext-700.woff2') format('woff2');
-}
-
-:root {
-  --gpc-white: #FFFFFF;
-  --gpc-card: #F4F4F5;
-  --gpc-surface: #E4E4E7;
-  --gpc-border: #E0E0E0;
-  --gpc-ink: #050505;
-  --gpc-text-secondary: #52525B;
-  --gpc-text-muted: #71717A;
-  --gpc-green: #43A047;
-  --gpc-green-dark: #2E7D32;
-  --gpc-green-light: #66BB6A;
-  --gpc-red: #FF0033;
-  --gpc-red-dark: #CC0029;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--gpc-white);
-  color: var(--gpc-ink);
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Oswald', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -0.5px;
-  line-height: 1;
-  margin: 0;
-}
-
-p { margin: 0; }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img, svg, video {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes pulse-green {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: 0.5; transform: scale(0.8); }
-}
-
-.accent-line,
-.glow-green,
-.glow-cyan {
-  color: var(--gpc-green);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
-}
-
-.pulsing-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background-color: var(--gpc-green);
-  border-radius: 50%;
-  box-shadow: 0 0 8px var(--gpc-green);
-  animation: pulse-green 2s infinite;
-}
-
-/* Noise overlay — subtle print-like grain over coloured sections.
-   Inline SVG fractal noise (cheaper than a PNG). The host element must be
-   positioned (relative/absolute) and ideally overflow-hidden. */
-.noise-overlay::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.04;
-  pointer-events: none;
-  mix-blend-mode: overlay;
-}
-
-/* Phoenix hero — mouse parallax + a draw-on-load decorative stroke accent.
-   The logo itself is a raster-backed SVG (can't be stroke-drawn), so the
-   "draw" effect lives on a thin orbital ring stroked around it. */
-.phoenix-parallax {
-  transition: transform 0.3s ease-out;
-  will-change: transform;
-}
-.phoenix-ring circle {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-}
-.phoenix-ring.phoenix-drawn circle {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 3s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .phoenix-parallax {
-    transition: none;
-    transform: none !important;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem; /* anchors land below the sticky header */
   }
-  .phoenix-ring circle {
-    stroke-dashoffset: 0;
+  body {
+    @apply bg-paper font-sans text-lg text-ink antialiased;
   }
-  .phoenix-ring.phoenix-drawn circle {
-    transition: none;
+  /* One focus ring for the whole site: 3px ink on light grounds, 3px cream inside .on-dark. */
+  :focus-visible {
+    outline: 3px solid theme('colors.ink');
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: theme('colors.paper');
+  }
+  ::selection {
+    background: theme('colors.terracotta.DEFAULT');
+    color: #fff;
+  }
+  /* Bodoni Moda: below 64px the manual optical size is small (opsz 20), otherwise the hairlines vanish (brief §3).
+     Classes that set 64px+ sizes (.type-cover, .type-cover-number, .opsz-auto) hand the axis back to the browser. */
+  .font-display,
+  .font-logo {
+    font-variation-settings: 'opsz' 20;
+  }
+  .opsz-auto {
+    font-variation-settings: normal;
   }
 }
 
-/* Custom cursor — restored from the live HTML `.cursor-dot` /
-   `.cursor-outline`. The dot is solid brand green; the outline is a
-   thin green ring that trails the pointer. Over interactive elements
-   (body.hovering) both invert to red and the ring grows. `cursor: none`
-   is applied ONLY when JS has confirmed a fine pointer and added
-   `.has-custom-cursor`, so no-JS / touch / keyboard users keep a normal
-   cursor. */
-.cursor-dot,
-.cursor-outline {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10005;
-  pointer-events: none;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background-color: var(--gpc-green);
-  transition: width 0.2s, height 0.2s, background-color 0.2s;
-}
-.cursor-outline {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--gpc-green);
-  opacity: 0.5;
-  transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
-}
-.has-custom-cursor,
-.has-custom-cursor a,
-.has-custom-cursor button,
-.has-custom-cursor .pill-btn {
-  cursor: none;
-}
-body.hovering .cursor-outline {
-  width: 65px;
-  height: 65px;
-  background-color: rgba(67, 160, 71, 0.1);
-  border-color: var(--gpc-red);
-}
-body.hovering .cursor-dot {
-  background-color: var(--gpc-red);
-}
-/* Touch devices: never show the custom cursor, keep native pointer. */
-@media (pointer: coarse) {
-  .cursor-dot,
-  .cursor-outline {
-    display: none !important;
+@layer components {
+  /* Page gutter: 20px on phones, wide magazine margins from md up (the folio lives in the left margin). */
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 md:px-14 lg:px-[6%];
   }
-  .has-custom-cursor,
-  .has-custom-cursor a,
-  .has-custom-cursor button {
-    cursor: auto;
+
+  /* ───────── Type scale (design_planning.md §3): Bodoni Moda for display, Inter for reading, Plex Mono for data ───────── */
+  .type-cover {
+    @apply font-display font-medium leading-[0.98] tracking-[-0.02em] text-balance;
+    font-size: clamp(2.75rem, 1rem + 6.6vw, 6.5rem); /* 44px phone → 104px wide: the cover title */
   }
-}
-/* Keyboard navigation takes priority — hide the cursor while a
-   focus-visible element is present. */
-body:has(:focus-visible) .cursor-dot,
-body:has(:focus-visible) .cursor-outline {
-  display: none;
+  @media (min-width: 900px) {
+    .type-cover {
+      font-variation-settings: normal;
+    }
+  }
+  .type-h1-page {
+    @apply font-display font-medium leading-[1.02] tracking-[-0.02em] text-balance;
+    font-size: clamp(2.5rem, 1.2rem + 4.2vw, 4.75rem); /* 40px phone → 76px wide: inner page title */
+  }
+  @media (min-width: 1100px) {
+    .type-h1-page {
+      font-variation-settings: normal;
+    }
+  }
+  .type-h2 {
+    @apply font-display font-medium leading-[1.05] tracking-[-0.015em] text-balance;
+    font-size: clamp(2.25rem, 1.4rem + 2.5vw, 3.5rem); /* 36px phone → 56px wide */
+  }
+  .type-h3 {
+    @apply font-display text-[1.75rem] font-medium leading-[1.12] tracking-[-0.01em] text-balance md:text-[2.125rem];
+  }
+  /* Big figures: price, result, step number. Bodoni, tabular. Colour comes from the caller (terracotta or ink). */
+  .type-figure {
+    @apply font-display font-medium leading-[0.95] tracking-[-0.02em] tabular-nums;
+  }
+  /* The cover number: 88px on a phone (weight 600: hairlines survive small bright screens), 176px on desktop. */
+  .type-cover-number {
+    @apply font-display font-semibold leading-[0.9] tracking-[-0.03em] tabular-nums text-terracotta;
+    font-size: clamp(5.5rem, 3rem + 10vw, 11rem);
+    font-variation-settings: normal;
+  }
+  @media (min-width: 640px) {
+    .type-cover-number {
+      @apply font-medium;
+    }
+  }
+  .type-lead {
+    @apply max-w-[56ch] text-lg leading-[1.6] text-pretty md:text-xl;
+  }
+  .type-body {
+    @apply max-w-[66ch] text-lg leading-[1.6] text-pretty;
+  }
+  /* Overline / eyebrow: the magazine's small section name. Plex Mono caps, tracked, 14px floor. */
+  .eyebrow,
+  .kicker {
+    @apply font-mono text-sm font-medium uppercase leading-snug tracking-[0.08em] text-muted;
+  }
+  .kicker-accent {
+    @apply text-terracotta;
+  }
+  /* Source / date line under a figure. */
+  .source {
+    @apply font-mono text-sm leading-[1.5] text-muted;
+  }
+  /* The editorial folio in the left margin (Folio component): page number · section · date. Decorative. */
+  .folio {
+    @apply absolute hidden font-mono text-[0.8125rem] uppercase leading-none tracking-[0.08em] text-muted md:block;
+    left: 1.125rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+  .on-dark .eyebrow,
+  .on-dark .kicker,
+  .on-dark .source,
+  .on-dark .folio {
+    @apply text-muted-dark;
+  }
+  /* Text links inside copy. */
+  .link-underline {
+    @apply font-semibold underline decoration-terracotta decoration-[0.07em] underline-offset-[0.22em];
+  }
 }
 
-/* Magnetic buttons — the button is "pulled" subtly toward the cursor
-   (JS sets an inline translate) and springs back on mouseleave. Easing
-   matches the live HTML physical-element curve. The JS is gated on a
-   fine pointer + no reduced-motion (see BaseLayout); this is just the
-   spring. */
-.magnetic {
-  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .magnetic {
-    transition: none;
-    transform: none !important;
-  }
-}
-
-/* Reveal-on-scroll — restored from the live HTML `.reveal` behaviour.
-   Sections start translated down + transparent and ease in (expo-out)
-   when they enter the viewport (IntersectionObserver, threshold 0.1).
-   Gated behind `html.js` so that without JavaScript (or for crawlers)
-   the content is always visible — no hidden-content SEO penalty. */
-.js .reveal {
+/* Scroll reveals: ONE shared IntersectionObserver (script in layouts/BaseLayout.astro) adds .is-visible.
+   Hidden only when JS runs (html.js-reveal), never above the fold, never with reduced motion. */
+.js-reveal .reveal {
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(16px);
   transition:
-    opacity 1s cubic-bezier(0.165, 0.84, 0.44, 1),
-    transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
-  will-change: opacity, transform;
+    opacity 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
-.js .reveal.is-revealed {
+.js-reveal .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
-/* Text-outline: hollow / stroked headline word — signature treatment on
-   accent words like "VÂND". Stroke thickened to 1.5px and coloured brand
-   green for readability (was 1px transparent-ink, hard to read at a glance). */
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--gpc-green);
-  paint-order: stroke fill;
+/* Comparator bars fill ONCE when the comparator is 60% in view (ui/Comparator.astro script sets data-filled). */
+.cmp-bar {
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--bar-delay, 0ms);
 }
-/* Fallback / alternative: solid green accent word, no outline.
-   Swap `.text-outline` → `.text-filled` on the accent word if a fully
-   filled treatment is preferred over the hollow one. */
-.text-filled {
-  color: var(--gpc-green);
-}
-/* White stroke for use on dark backgrounds (footer, dark cards). */
-.text-outline-white {
-  color: transparent;
-  -webkit-text-stroke: 1px #ffffff;
+.js-reveal .cmp:not([data-filled]) .cmp-bar {
+  transform: scaleX(0);
 }
 
-/* Footer giant typographic poster — restored from the live HTML
-   `.footer-giant-text` (Oswald 700, ~13.5vw, line-height 0.8,
-   white that eases to brand green on hover). Decorative, not a link. */
-.footer-giant-text {
-  font-family: 'Oswald', sans-serif;
-  font-weight: 700;
-  /* Tempered from clamp(2rem, 13.5vw, 12rem) — most aggressive level,
-     reduced so it reads as a statement, not a shout dominating the footer. */
-  font-size: clamp(1.85rem, 12vw, 11.25rem);
-  line-height: 0.8;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  color: #ffffff;
-  cursor: default;
-  transition: color 0.5s ease;
-}
-.footer-giant-text:hover {
-  color: var(--gpc-green);
-}
-.footer-giant-text sup {
-  font-size: 0.25em;
-  vertical-align: super;
-}
-@media (max-width: 768px) {
-  .footer-giant-text {
-    font-size: clamp(1.85rem, 16vw, 5.5rem);
-  }
-}
-
-/* Sophisticated headline — restored from the live HTML hero.
-   Each .line-1/.line-2/.line-3 is a flex item so they stack
-   vertically. .line-2 carries the editorial indent + brand color. */
-.sophisticated-headline {
-  font-family: 'Oswald', sans-serif;
-  font-weight: 900;
-  /* Tempered ~7% from clamp(3.5rem, 7vw, 7rem) for quieter authority. */
-  font-size: clamp(3.25rem, 6.5vw, 6.5rem);
-  line-height: 0.82;
-  /* Relaxed tracking from -1.5px toward neutral (Oswald is condensed). */
-  letter-spacing: -0.5px;
-  text-transform: uppercase;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Heavy hero treatment for page-title h1s (compact hero + interior
-   pages). Oswald 900, tighter line-height + negative tracking — the
-   "smash" statement weight, scoped to heroes only. */
-.hero-heavy {
-  font-weight: 900;
-  line-height: 0.85;
-  /* Relaxed tracking from -1.5px toward neutral. */
-  letter-spacing: -0.5px;
-}
-.sophisticated-headline .line-1,
-.sophisticated-headline .line-3 {
-  color: var(--gpc-ink);
-}
-.sophisticated-headline .line-2 {
-  color: var(--gpc-green);
-  margin-left: 40px;
-}
-@media (max-width: 768px) {
-  .sophisticated-headline {
-    font-size: clamp(2.35rem, 10.5vw, 4.2rem);
-    letter-spacing: -0.5px;
-  }
-  .sophisticated-headline .line-2 { margin-left: 0; }
-}
-
-::selection { background: var(--gpc-green); color: #ffffff; }
-
-/* WCAG 2.4.7 — visible focus for keyboard users */
-*:focus-visible {
-  outline: 2px solid var(--gpc-green);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-button:focus-visible,
-a:focus-visible {
-  box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.25);
-}
-
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline-offset: 0;
-  box-shadow: 0 0 0 2px rgba(67, 160, 71, 0.4);
-}
-
-/* WCAG 2.3.3 — respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .js-reveal .cmp:not([data-filled]) .cmp-bar {
+    transform: none;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .marquee-track {
-    animation: none !important;
-  }
-
-  /* Reveal-on-scroll: show instantly, no slide/fade. */
-  .js .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 }

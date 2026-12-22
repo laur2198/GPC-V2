@@ -1,0 +1,7 @@
+---
+// The magazine's small section name above a heading ("Cuprins · Servicii"): Plex Mono caps, tracked, muted.
+// `accent` = terracotta (cream grounds only, never on sand). The menu uses normal words; THIS is where magazine names live.
+interface Props { accent?: boolean; class?: string }
+const { accent = false, class: className = '' } = Astro.props;
+---
+<p class:list={['kicker', accent && 'kicker-accent', className]}><slot /></p>

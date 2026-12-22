@@ -1,0 +1,27 @@
+---
+import type { CaseStudy } from '../data/cases';
+import { isDraft } from '../data/publishing';
+import { i18n } from '../i18n/astro';
+import { localize } from '../paths';
+import CaseCover from './CaseCover.astro';
+import DraftBadge from './ui/DraftBadge.astro';
+// Portfolio ("Reportaje") tile: the cover (a real screenshot or the first figure), the rubric (sector · city), the client
+// in Bodoni and the one-line result. The whole tile links to the case page (stretched title link).
+interface Props { study: CaseStudy; headingLevel?: 'h2' | 'h3'; class?: string }
+const { study, headingLevel = 'h3', class: className = '' } = Astro.props;
+const { lang, t, m } = i18n(Astro.currentLocale);
+const text = m.content.cases[study.id];
+const Heading = headingLevel;
+---
+<article data-testid="case-study-tile" class:list={['group relative flex h-full flex-col text-ink', className]}>
+  <div class="relative">
+    <CaseCover study={study} class="aspect-[16/10]" imgClass="transition-transform duration-700 ease-out group-hover:scale-[1.02]" />
+    {isDraft(study.status) && <DraftBadge kind="case" class="absolute left-3 top-3 z-10 max-w-[calc(100%-1.5rem)]" />}
+  </div>
+  <p class="kicker mt-5">{t('ui.reportRubric')} · {[text.sector, text.location].filter(Boolean).join(' · ')}</p>
+  <Heading class="mt-2 text-balance font-display text-[1.75rem] font-medium leading-[1.1] md:text-[2rem]">
+    <a href={localize(lang, study.to)} class="decoration-terracotta decoration-[0.06em] underline-offset-[0.16em] after:absolute after:inset-0 after:content-[''] group-hover:underline">{text.client}</a>
+  </Heading>
+  <p class="mt-2 text-lg leading-snug text-muted">{text.result}</p>
+  <p aria-hidden="true" class="mt-auto pt-4 text-lg font-semibold text-terracotta underline decoration-[0.07em] underline-offset-[0.22em]">{t('ui.seeCase')} →</p>
+</article>

@@ -1,0 +1,129 @@
+---
+import { Menu, X } from '@lucide/astro';
+import { site } from '../data/site';
+import { i18n } from '../i18n/astro';
+import type { Lang } from '../i18n/types';
+import { localize } from '../paths';
+import LanguageSwitch from './LanguageSwitch.astro';
+import Logo from './Logo.astro';
+import { navItems } from './navItems';
+import Button from './ui/Button.astro';
+// Sticky cream header with a 1px ink rule: logo · menu · RO/EN/IT · "Programează un apel". Full menu from xl; below it
+// the menu button opens the full-screen drawer (the mobile menu, below), and the terracotta button stays visible next
+// to the logo on every screen size. Active page = a 2px terracotta line.
+// The drawer is a modal dialog in plain JS: focus moved in and trapped, Escape and every link close it, page scroll
+// locked while open, focus returned to the menu button.
+interface Props { alternates: Partial<Record<Lang, string>> }
+const { alternates } = Astro.props;
+const { lang, t } = i18n(Astro.currentLocale);
+const here = Astro.url.pathname;
+const items = navItems.map((item) => {
+  const href = localize(lang, item.to);
+  return { href, label: t(item.label), active: here === href || here.startsWith(href) };
+});
+const booking = localize(lang, site.bookingHref);
+---
+<header data-testid="site-header" class="sticky top-0 z-40 border-b border-ink bg-paper text-ink">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:border focus:border-ink focus:bg-paper focus:px-4 focus:py-2.5 focus:font-semibold focus:text-ink">
+    {t('header.skipToContent')}
+  </a>
+  <div class="container-site flex h-[4.25rem] items-center justify-between gap-2 sm:gap-6 md:h-[5rem]">
+    <Logo class="!text-[1.5rem] md:!text-[1.875rem]" />
+    <nav aria-label={t('header.mainNavLabel')} class="hidden flex-1 xl:block">
+      <ul class="flex items-center justify-end gap-1 2xl:gap-3">
+        {items.map((item) => (
+          <li>
+            <a href={item.href} data-testid="header-nav-link" aria-current={item.active ? 'page' : undefined} class="relative flex min-h-11 items-center px-3 text-[1.0625rem] font-medium transition-colors hover:text-terracotta">
+              {item.label}
+              <span aria-hidden="true" class:list={['absolute inset-x-3 bottom-1 h-0.5 bg-terracotta transition-opacity duration-200', item.active ? 'opacity-100' : 'opacity-0']}></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-1.5 sm:gap-3 md:gap-4">
+      <LanguageSwitch alternates={alternates} class="hidden xl:flex" />
+      <Button href={booking} size="sm" arrow={false} class="whitespace-nowrap !px-3 sm:!px-4" data-testid="header-cta">{t('header.cta')}</Button>
+      <button type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label={t('header.openMenu')} class="grid h-11 w-11 shrink-0 place-items-center text-ink xl:hidden">
+        <Menu aria-hidden="true" class="h-7 w-7" stroke-width={1.75} />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={t('header.menuTitle')} hidden class="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper text-ink xl:hidden [&[hidden]]:!hidden">
+    <div class="container-site flex h-[4.25rem] shrink-0 items-center justify-between border-b border-ink md:h-[5rem]">
+      <Logo class="!text-[1.5rem] md:!text-[1.875rem]" />
+      <button type="button" data-menu-close aria-label={t('header.closeMenu')} class="grid h-11 w-11 place-items-center text-ink">
+        <X aria-hidden="true" class="h-7 w-7" stroke-width={1.75} />
+      </button>
+    </div>
+    <nav aria-label={t('header.mainNavLabel')} class="container-site flex-1 pt-6">
+      <ul class="border-t border-ink">
+        {items.map((item, i) => (
+          <li class="border-b border-line">
+            <a href={item.href} aria-current={item.active ? 'page' : undefined} class="flex min-h-14 items-center gap-4 py-2.5 font-display text-[2rem] font-medium leading-none transition-colors hover:text-terracotta">
+              <span aria-hidden="true" class="w-7 font-mono text-sm font-medium tracking-[0.06em] text-muted">{String(i + 1).padStart(2, '0')}</span>
+              <span class:list={[item.active && 'underline decoration-terracotta decoration-2 underline-offset-[0.2em]']}>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="container-site shrink-0 space-y-6 pb-10 pt-8">
+      <Button href={booking} class="w-full">{t('header.cta')}</Button>
+      <div class="flex items-center justify-between">
+        <LanguageSwitch alternates={alternates} class="-ml-2" />
+        <a href={site.phoneHref} class="min-h-11 py-2.5 text-lg font-semibold tabular-nums underline decoration-[0.08em] underline-offset-[0.2em] hover:decoration-terracotta">{site.phoneDisplay}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const panel = document.getElementById('mobile-menu');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  if (panel && toggle) {
+    let previousOverflow = '';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    const open = () => {
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      panel.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+      document.addEventListener('keydown', onKey);
+    };
+    const close = () => {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKey);
+      toggle.focus();
+    };
+    toggle.addEventListener('click', open);
+    panel.querySelector('[data-menu-close]')?.addEventListener('click', close);
+    // Every link closes the drawer (an anchor on the same page would otherwise stay covered).
+    panel.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => { if (!panel.hidden) close(); }));
+    // Growing past xl hides the drawer by CSS: release the scroll lock too.
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => { if (e.matches && !panel.hidden) close(); });
+  }
+</script>

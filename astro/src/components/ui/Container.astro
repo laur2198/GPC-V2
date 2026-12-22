@@ -1,0 +1,5 @@
+---
+// Page gutter wrapper: 20px on phones, wide magazine margins from md up, max 1600px.
+const { class: className = '' } = Astro.props as { class?: string };
+---
+<div class:list={['container-site', className]}><slot /></div>

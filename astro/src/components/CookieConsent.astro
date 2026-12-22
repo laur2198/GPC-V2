@@ -1,139 +1,114 @@
 ---
 /**
- * CookieConsent
- *
- * Props:
- *   locale — 'ro' | 'en' | 'it' (default 'ro')
- *
- * GDPR cookie banner — sticky bottom, 3 buttons (Accept all /
- * Essentials only / Customize), preference stored in localStorage
- * under "gpc_cookie_consent" with shape:
- *   { version: 2, granted: { analytics: bool, marketing: bool }, ts: number }
+ * CookieConsent — the Ribalta look (dark bar along the bottom, ≤ 30dvh on a phone; settings = card bottom-left, a sheet
+ * on a phone) on the UNCHANGED consent logic of the live site:
  *
  * Legea nr. 219/2026 (art. 4 din Legea 506/2004):
- * - "Acceptă tot" și "Doar necesare" au EXACT același stil (refuz la fel de vizibil).
- * - Fiecare alegere se trimite în jurnalul de consimțământ (/api/consent, Pages Function)
- *   cu un ID aleator de browser (localStorage "gpc_consent_id"); ora o pune serverul.
- * - Retragerea unei categorii acordate anterior șterge cookie-urile ei și reîncarcă pagina,
- *   ca scripturile deja încărcate să nu mai ruleze.
- * - Orice schimbare de text/butoane → crește CURRENT_VERSION (re-cere consimțământul).
+ * - "Accept" și "Doar esențiale" au EXACT același stil (refuzul e la fel de vizibil ca acceptul).
+ * - Fiecare alegere se trimite în jurnalul de consimțământ (/api/consent, Pages Function → KV CONSENT_LOG) cu un ID
+ *   aleator de browser (localStorage "gpc_consent_id"); ora o pune serverul.
+ * - Retragerea unei categorii acordate anterior șterge cookie-urile ei și reîncarcă pagina, ca scripturile deja
+ *   încărcate să nu mai ruleze.
+ * - Orice schimbare de text/butoane → crește BANNER_VERSION (intră în jurnal); CURRENT_VERSION re-cere consimțământul.
  *
- * On accept-all, adds `consent-given` class to <html> so any future
- * analytics scripts gated on `html.consent-given` can fire.
- *
- * Hides itself once a choice is recorded. Cyberpunk dark + neon green.
+ * Preference in localStorage "gpc_cookie_consent": { version: 2, granted: { analytics, marketing }, ts }.
+ * Every choice dispatches `gpc:cookie-consent` with { analytics, marketing }: the GA4 / Clarity / Meta / TikTok loaders
+ * in BaseLayout's <head> listen for it. Nothing loads before a choice. The footer's "Setări cookie" calls
+ * window.gpcOpenCookieSettings().
  */
-import { type Locale, t } from '../utils/i18n';
+import { i18n } from '../i18n/astro';
 import { LEGAL_PATHS } from '../utils/legal-routes.mjs';
-
-interface Props {
-  locale?: Locale;
-}
-const { locale = 'ro' } = Astro.props;
-
-interface Strings {
-  title: string;
-  body: string;
-  policyLink: string;
-  acceptAll: string;
-  essentialOnly: string;
-  customize: string;
-  save: string;
-  categories: { essential: string; analytics: string; marketing: string };
-}
-const c = t<Strings>(locale, 'cookies');
-// Versiunea politicii de cookies pentru limba curentă (intră în jurnalul de consimțământ).
 import { cookies as cookiesRo } from '../data/legal/legal.ro';
 import { cookies as cookiesEn } from '../data/legal/legal.en';
 import { cookies as cookiesIt } from '../data/legal/legal.it';
-const policyVersion = { ro: cookiesRo, en: cookiesEn, it: cookiesIt }[locale].lastUpdated;
+import Button from './ui/Button.astro';
+
+const { lang, t } = i18n(Astro.currentLocale);
+// Version of the cookie policy in this language (goes into the consent log).
+const policyVersion = { ro: cookiesRo, en: cookiesEn, it: cookiesIt }[lang].lastUpdated;
 // Straight to the canonical URL: a consent link should not bounce through a redirect.
-const policyHref = LEGAL_PATHS.cookies[locale];
+const policyHref = LEGAL_PATHS.cookies[lang];
 ---
 
-<aside
+<section
   id="cookie-consent"
-  data-locale={locale}
+  data-locale={lang}
   data-policy-version={policyVersion}
+  data-view="banner"
+  aria-labelledby="cookie-title"
   hidden
-  aria-label="Cookie consent"
-  class="fixed inset-x-0 bottom-0 z-[60] border-t border-gpc-border bg-gpc-white shadow-[0_-8px_24px_rgba(0,0,0,0.08)]"
+  data-testid="cookie-banner"
+  class="on-dark group/cc fixed inset-x-0 bottom-0 z-[35] max-h-[30dvh] overflow-y-auto border-t-[3px] border-ember bg-ink px-4 py-3 text-paper md:flex md:items-center md:justify-between md:gap-8 md:px-[6%] md:py-4 data-[view=settings]:block data-[view=settings]:max-h-[calc(100dvh-1.5rem)] data-[view=settings]:p-6 md:data-[view=settings]:inset-x-auto md:data-[view=settings]:bottom-6 md:data-[view=settings]:left-6 md:data-[view=settings]:max-w-[30rem] md:data-[view=settings]:border-[3px] md:data-[view=settings]:p-7 [&[hidden]]:!hidden"
 >
-  <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-5 lg:flex-row lg:items-start lg:gap-8">
-    <div class="flex-1">
-      <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-gpc-green">
-        {c.title}
-      </p>
-      <p class="mt-2 max-w-3xl font-sans text-sm leading-relaxed text-gpc-ink/85">
-        {c.body}{' '}
-        <a href={policyHref} class="text-gpc-green underline-offset-2 hover:underline">
-          {c.policyLink}
-        </a>.
-      </p>
+  <h2 id="cookie-title" class="sr-only group-data-[view=settings]/cc:not-sr-only group-data-[view=settings]/cc:font-display group-data-[view=settings]/cc:text-[1.75rem] group-data-[view=settings]/cc:font-medium group-data-[view=settings]/cc:leading-tight">
+    <span class="group-data-[view=settings]/cc:hidden">{t('cookies.title')}</span>
+    <span class="hidden group-data-[view=settings]/cc:inline">{t('cookies.settingsTitle')}</span>
+  </h2>
 
-      <div id="cookie-customize" hidden class="mt-4 grid gap-2 font-mono text-xs">
-        <label class="flex cursor-not-allowed items-center justify-between border border-gpc-border bg-gpc-card/30 px-3 py-2 text-gpc-ink/70 opacity-80">
-          <span>{c.categories.essential}</span>
-          <input type="checkbox" checked disabled class="h-4 w-4 accent-gpc-green" />
-        </label>
-        <label class="flex cursor-pointer items-center justify-between border border-gpc-border bg-gpc-card/30 px-3 py-2 text-gpc-ink/85 transition-colors hover:border-gpc-green has-[:checked]:border-gpc-green has-[:checked]:bg-gpc-green/10">
-          <span>{c.categories.analytics}</span>
-          <input type="checkbox" data-cookie-cat="analytics" class="h-4 w-4 accent-gpc-green" />
-        </label>
-        <label class="flex cursor-pointer items-center justify-between border border-gpc-border bg-gpc-card/30 px-3 py-2 text-gpc-ink/85 transition-colors hover:border-gpc-green has-[:checked]:border-gpc-green has-[:checked]:bg-gpc-green/10">
-          <span>{c.categories.marketing}</span>
-          <input type="checkbox" data-cookie-cat="marketing" class="h-4 w-4 accent-gpc-green" />
-        </label>
-      </div>
-    </div>
-
-    <div class="flex flex-wrap items-start gap-2 lg:flex-col lg:flex-nowrap">
-      <button
-        type="button"
-        data-cookie-action="accept-all"
-        class="min-h-[44px] bg-gpc-green px-5 py-3 font-mono text-xs uppercase tracking-widest text-white transition-colors hover:bg-gpc-green-dark"
-      >
-        {c.acceptAll}
-      </button>
-      <button
-        type="button"
-        data-cookie-action="essential-only"
-        class="min-h-[44px] bg-gpc-green px-5 py-3 font-mono text-xs uppercase tracking-widest text-white transition-colors hover:bg-gpc-green-dark"
-      >
-        {c.essentialOnly}
-      </button>
-      <button
-        type="button"
-        data-cookie-action="customize"
-        class="border border-gpc-border bg-gpc-card/30 min-h-[44px] px-4 py-3 font-mono text-xs uppercase tracking-widest text-gpc-ink/80 transition-colors hover:border-gpc-green hover:text-gpc-green"
-      >
-        {c.customize}
-      </button>
-      <button
-        type="button"
-        data-cookie-action="save"
-        hidden
-        class="min-h-[44px] bg-gpc-green px-5 py-3 font-mono text-xs uppercase tracking-widest text-white transition-colors hover:bg-gpc-green-dark"
-      >
-        {c.save}
-      </button>
-    </div>
+  {/* Phones, banner view: one short line + "Setări". */}
+  <div class="flex items-center justify-between gap-3 md:hidden group-data-[view=settings]/cc:hidden">
+    <p class="text-base leading-snug">{t('cookies.textShort')}</p>
+    <button type="button" data-cookie-action="customize" class="-mr-2 min-h-11 shrink-0 px-2 text-base font-semibold underline decoration-[0.08em] underline-offset-[0.25em] hover:decoration-ember">
+      {t('cookies.settings')}
+    </button>
   </div>
-</aside>
+
+  <p class="mt-3 hidden text-base leading-[1.6] md:mt-0 md:block md:flex-1 md:leading-snug group-data-[view=settings]/cc:mt-3 group-data-[view=settings]/cc:block group-data-[view=settings]/cc:leading-[1.6]">
+    {t('cookies.text')}{' '}
+    <a href={policyHref} class="font-semibold underline decoration-[0.08em] underline-offset-[0.2em] hover:decoration-ember">{t('cookies.policyLink')}</a>
+  </p>
+
+  <fieldset data-cookie-settings class="mt-6 hidden space-y-4 border-t border-paper/40 pt-6 group-data-[view=settings]/cc:block">
+    <legend class="sr-only">{t('cookies.settingsTitle')}</legend>
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-base font-semibold">{t('cookies.necessaryName')}</p>
+        <p class="text-base text-muted-dark">{t('cookies.necessaryText')}</p>
+      </div>
+      <span class="kicker shrink-0 pt-1">{t('cookies.alwaysOn')}</span>
+    </div>
+    {[
+      { key: 'analytics', name: t('cookies.analyticsName'), text: t('cookies.analyticsText') },
+      { key: 'marketing', name: t('cookies.marketingName'), text: t('cookies.marketingText') },
+    ].map((item) => (
+      <label class="flex cursor-pointer items-start justify-between gap-4">
+        <span>
+          <span class="block text-base font-semibold">{item.name}</span>
+          <span class="block text-base text-muted-dark">{item.text}</span>
+        </span>
+        <input type="checkbox" role="switch" data-cookie-cat={item.key} class="peer sr-only" />
+        <span aria-hidden="true" class="relative mt-1 h-7 w-12 shrink-0 rounded-full border border-paper bg-transparent transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-paper after:transition-transform peer-checked:border-ember peer-checked:bg-ember peer-checked:after:translate-x-5 peer-checked:after:bg-ink peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-paper"></span>
+      </label>
+    ))}
+  </fieldset>
+
+  {/* Banner view: Accept and "Doar esențiale" share ONE style (Legea 219/2026). */}
+  <div class="mt-1 grid grid-cols-2 gap-2 md:mt-0 md:flex md:shrink-0 md:items-center md:gap-3 group-data-[view=settings]/cc:hidden">
+    <Button size="sm" arrow={false} data-cookie-action="accept-all">{t('cookies.acceptAll')}</Button>
+    <Button size="sm" arrow={false} data-cookie-action="essential-only">{t('cookies.essentialOnly')}</Button>
+    <button type="button" data-cookie-action="customize" class="hidden min-h-11 px-2 text-base font-semibold underline decoration-[0.08em] underline-offset-[0.25em] hover:decoration-ember md:inline-block">
+      {t('cookies.settings')}
+    </button>
+  </div>
+  {/* Settings view: save the switches, or accept all; refusing = save with both off. */}
+  <div class="mt-6 hidden flex-wrap items-center gap-3 group-data-[view=settings]/cc:flex">
+    <Button size="sm" arrow={false} data-cookie-action="save">{t('cookies.save')}</Button>
+    <Button size="sm" arrow={false} data-cookie-action="accept-all">{t('cookies.acceptAll')}</Button>
+  </div>
+</section>
 
 <script>
   const STORAGE_KEY = 'gpc_cookie_consent';
   const CURRENT_VERSION = 2;
   const ID_KEY = 'gpc_consent_id';
-  const BANNER_VERSION = '2026-11-25';
+  // Ribalta rebrand: new banner look and text.
+  const BANNER_VERSION = '2026-12-22';
   const CATEGORY_COOKIES: Record<'analytics' | 'marketing', RegExp> = {
     analytics: /^(_ga(_.*)?|_gid|_clck|_clsk|CLID|ANONCHK|SM|MR|MUID)$/,
     marketing: /^(_fbp|_fbc|_ttp|_tt_enable_cookie|ttcsid.*)$/,
   };
   const banner = document.getElementById('cookie-consent');
   if (banner) {
-    const customize = banner.querySelector<HTMLDivElement>('#cookie-customize');
-    const saveBtn = banner.querySelector<HTMLButtonElement>('[data-cookie-action="save"]');
     const cats = banner.querySelectorAll<HTMLInputElement>('[data-cookie-cat]');
 
     type Granted = { analytics: boolean; marketing: boolean };
@@ -161,9 +136,7 @@ const policyHref = LEGAL_PATHS.cookies[locale];
       html.classList.toggle('consent-analytics', granted.analytics);
       html.classList.toggle('consent-marketing', granted.marketing);
       // Custom event so analytics loaders can react.
-      document.dispatchEvent(
-        new CustomEvent('gpc:cookie-consent', { detail: granted })
-      );
+      document.dispatchEvent(new CustomEvent('gpc:cookie-consent', { detail: granted }));
     }
 
     function consentId(): string {
@@ -206,6 +179,14 @@ const policyHref = LEGAL_PATHS.cookies[locale];
       }
     }
 
+    function show(view: 'banner' | 'settings') {
+      banner!.dataset.view = view;
+      banner!.removeAttribute('hidden');
+    }
+    function hide() {
+      banner!.setAttribute('hidden', '');
+    }
+
     function persist(granted: Granted) {
       const prev = readConsent();
       const value: Consent = { version: CURRENT_VERSION, granted, ts: Date.now() };
@@ -226,11 +207,14 @@ const policyHref = LEGAL_PATHS.cookies[locale];
       hide();
     }
 
-    function show() {
-      banner?.removeAttribute('hidden');
-    }
-    function hide() {
-      banner?.setAttribute('hidden', '');
+    function openSettings() {
+      const prev = readConsent();
+      cats.forEach((c) => {
+        const key = c.dataset.cookieCat as keyof Granted;
+        c.checked = prev ? prev.granted[key] : false;
+      });
+      show('settings');
+      banner!.querySelector<HTMLElement>('[data-cookie-cat]')?.focus();
     }
 
     const existing = readConsent();
@@ -243,27 +227,14 @@ const policyHref = LEGAL_PATHS.cookies[locale];
     } else {
       clearCookies(CATEGORY_COOKIES.analytics);
       clearCookies(CATEGORY_COOKIES.marketing);
-      show();
+      show('banner');
     }
 
-    // Footer "Cookie settings" link re-opens the banner (pre-filled).
-    (window as unknown as { gpcOpenCookieSettings?: () => void }).gpcOpenCookieSettings = function () {
-      const prev = readConsent();
-      if (prev) {
-        cats.forEach((c) => {
-          const key = c.dataset.cookieCat as keyof Granted;
-          if (key in prev.granted) c.checked = prev.granted[key];
-        });
-      }
-      customize?.removeAttribute('hidden');
-      saveBtn?.removeAttribute('hidden');
-      banner.querySelector<HTMLButtonElement>('[data-cookie-action="customize"]')?.setAttribute('hidden', '');
-      show();
-    };
+    // Footer "Setări cookie" re-opens the banner on the settings view (pre-filled).
+    (window as unknown as { gpcOpenCookieSettings?: () => void }).gpcOpenCookieSettings = openSettings;
 
     banner.addEventListener('click', (event) => {
-      const target = event.target as HTMLElement;
-      const btn = target.closest<HTMLButtonElement>('[data-cookie-action]');
+      const btn = (event.target as HTMLElement).closest<HTMLElement>('[data-cookie-action]');
       if (!btn) return;
       const action = btn.dataset.cookieAction;
       if (action === 'accept-all') {
@@ -271,9 +242,7 @@ const policyHref = LEGAL_PATHS.cookies[locale];
       } else if (action === 'essential-only') {
         persist({ analytics: false, marketing: false });
       } else if (action === 'customize') {
-        customize?.removeAttribute('hidden');
-        saveBtn?.removeAttribute('hidden');
-        btn.setAttribute('hidden', '');
+        openSettings();
       } else if (action === 'save') {
         const granted: Granted = { analytics: false, marketing: false };
         cats.forEach((c) => {

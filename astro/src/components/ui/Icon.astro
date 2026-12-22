@@ -1,0 +1,17 @@
+---
+import { Clapperboard, Compass, Megaphone, MonitorSmartphone, Search, Target } from '@lucide/astro';
+import type { IconName } from '../../data/services';
+// Lucide icons by name (data files stay free of component imports). stroke-width 1.75, decorative next to text.
+interface Props { name: IconName; class?: string }
+const { name, class: className = 'h-5 w-5' } = Astro.props;
+const icons = {
+  clapperboard: Clapperboard,
+  compass: Compass,
+  megaphone: Megaphone,
+  'monitor-smartphone': MonitorSmartphone,
+  search: Search,
+  target: Target,
+};
+const Cmp = icons[name];
+---
+<Cmp aria-hidden="true" class={className} stroke-width={1.75} />

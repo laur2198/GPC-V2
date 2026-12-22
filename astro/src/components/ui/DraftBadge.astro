@@ -1,0 +1,12 @@
+---
+import { i18n } from '../../i18n/astro';
+// The "Ciornă" flag on anything unpublished that is shown while SHOW_DRAFTS is on (data/publishing.ts). Ink pill, cream
+// mono text and a #E86A3A dot: readable on any ground. Never the only signal: it has text.
+interface Props { kind: 'case' | 'article'; class?: string }
+const { kind, class: className = '' } = Astro.props;
+const { t } = i18n(Astro.currentLocale);
+---
+<span data-testid="draft-badge" class:list={['inline-flex max-w-full items-start gap-2 rounded-[2px] bg-ink px-2.5 py-1 font-mono text-sm font-medium uppercase leading-snug tracking-[0.06em] text-paper', className]}>
+  <span aria-hidden="true" class="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
+  {kind === 'case' ? t('ui.draftCase') : t('ui.draftArticle')}
+</span>

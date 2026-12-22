@@ -1,0 +1,49 @@
+---
+import { formatNumber } from '../../data/figures';
+import { langOf } from '../../i18n/astro';
+// A figure that counts up ONCE, when it is fully in view (≤ 1.1 s). The FINAL value is in the markup from first paint and
+// in the accessible text, so crawlers, no-JS readers and anyone scrolling past see the right number. With
+// prefers-reduced-motion nothing moves. Digits are tabular, so the layout does not jump.
+interface Props { value: number; decimals?: number; duration?: number; class?: string }
+const { value, decimals, duration = 1100, class: className = '' } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const final = formatNumber(value, lang, decimals);
+const d = decimals ?? (Number.isInteger(value) ? 0 : 1);
+const locale = { ro: 'ro-RO', en: 'en-GB', it: 'it-IT' }[lang];
+---
+<span class:list={['tabular-nums', className]}>
+  <span class="sr-only">{final}</span>
+  <span aria-hidden="true" data-countup={value} data-decimals={d} data-locale={locale} data-duration={Math.min(duration, 1200)}>{final}</span>
+</span>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-countup]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
+    els.forEach((el) => {
+      const value = Number(el.dataset.countup);
+      const decimals = Number(el.dataset.decimals);
+      const duration = Number(el.dataset.duration);
+      const fmt = new Intl.NumberFormat(el.dataset.locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      const final = el.textContent;
+      const r = el.getBoundingClientRect();
+      // Already fully in view at load (the cover number): show the start value before it counts.
+      if (r.top >= 0 && r.bottom <= window.innerHeight && r.height > 0) el.textContent = fmt.format(0);
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          const t0 = performance.now();
+          const step = (now: number) => {
+            const p = Math.min(1, (now - t0) / duration);
+            el.textContent = p === 1 ? final : fmt.format(value * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        },
+        { threshold: 1 },
+      );
+      io.observe(el);
+    });
+  }
+</script>

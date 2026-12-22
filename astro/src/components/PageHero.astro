@@ -1,0 +1,48 @@
+---
+import { i18n } from '../i18n/astro';
+import { localize, paths } from '../paths';
+import Eyebrow from './ui/Eyebrow.astro';
+import Folio from './ui/Folio.astro';
+// Hero of every inner page, visible on first paint (never .reveal): breadcrumbs (Plex Mono), kicker, Bodoni H1 (the one
+// h1 of the page), lead, actions, optional aside (cols 9–12), folio, hairline below. Cream ground.
+// Slots: lead, actions, aside. Breadcrumbs are visual; the BreadcrumbList JSON-LD comes from BaseLayout.
+interface Crumb { label: string; href?: string }
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** 'long' for a title that is a whole sentence (an article headline). */
+  titleSize?: 'default' | 'long';
+  /** Trail after "Acasă", e.g. [{ label: 'Servicii', href: '/servicii/' }, { label: 'Meta Ads' }]. */
+  breadcrumbs?: Crumb[];
+  folio?: { n?: number; label: string };
+}
+const { eyebrow, title, titleSize = 'default', breadcrumbs, folio } = Astro.props;
+const { lang, t } = i18n(Astro.currentLocale);
+const hasAside = Astro.slots.has('aside');
+const crumbLink = 'underline decoration-transparent decoration-[0.08em] underline-offset-[0.2em] transition-colors hover:decoration-current';
+---
+<section class="relative border-b border-ink bg-paper text-ink">
+  {folio && <Folio n={folio.n} label={folio.label} class="top-12 md:top-16" />}
+  <div class="container-site grid gap-10 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-12 lg:items-end lg:gap-x-6">
+    <div class={hasAside ? 'lg:col-span-7' : 'lg:col-span-9'}>
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <nav aria-label={t('ui.breadcrumbLabel')} class="mb-6">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-sm uppercase tracking-[0.06em] text-muted">
+            <li><a href={localize(lang, paths.home)} class={crumbLink}>{t('nav.home')}</a></li>
+            {breadcrumbs.map((crumb) => (
+              <li class="flex items-center gap-2">
+                <span aria-hidden="true">/</span>
+                {crumb.href ? <a href={crumb.href} class={crumbLink}>{crumb.label}</a> : <span aria-current="page" class="text-ink">{crumb.label}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {eyebrow && <Eyebrow class="mb-4">{eyebrow}</Eyebrow>}
+      <h1 class:list={['type-h1-page', titleSize === 'long' ? 'max-w-[24ch] [font-size:clamp(2rem,1.4rem+2.2vw,3.25rem)]' : 'max-w-[16ch]']}>{title}</h1>
+      {Astro.slots.has('lead') && <div class="type-lead mt-6 text-muted"><slot name="lead" /></div>}
+      {Astro.slots.has('actions') && <div class="mt-8 flex flex-wrap gap-4"><slot name="actions" /></div>}
+    </div>
+    {hasAside && <div class="lg:col-span-4 lg:col-start-9"><slot name="aside" /></div>}
+  </div>
+</section>

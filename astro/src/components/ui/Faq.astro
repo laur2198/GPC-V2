@@ -1,0 +1,31 @@
+---
+import { Plus } from '@lucide/astro';
+// FAQ. The accordion is native <details>/<summary> (no JS; keyboard and screen readers built in); the list is plain text
+// in a two-column ruled row. Questions in Bodoni, answers Inter 18px.
+interface Props { items: readonly { q: string; a: string }[]; variant?: 'accordion' | 'list'; class?: string }
+const { items, variant = 'accordion', class: className = '' } = Astro.props;
+---
+{variant === 'list' ? (
+  <dl class:list={['border-t border-ink', className]}>
+    {items.map((item) => (
+      <div class="grid gap-3 border-b border-line py-6 md:grid-cols-[1fr_1.6fr] md:gap-10 md:py-7">
+        <dt class="text-balance font-display text-[1.5rem] font-medium leading-[1.15] md:text-[1.75rem]">{item.q}</dt>
+        <dd class="type-body">{item.a}</dd>
+      </div>
+    ))}
+  </dl>
+) : (
+  <div class:list={['border-t border-ink [.on-dark_&]:border-paper', className]}>
+    {items.map((item) => (
+      <details class="group border-b border-line [.on-dark_&]:border-line-dark">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-xl font-medium leading-snug transition-colors hover:text-terracotta md:text-[1.625rem] [&::-webkit-details-marker]:hidden [.on-dark_&]:hover:text-ember">
+          <span>{item.q}</span>
+          <span aria-hidden="true" class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center border border-ink text-ink transition-transform duration-300 group-open:rotate-45 [.on-dark_&]:border-paper [.on-dark_&]:text-paper">
+            <Plus class="h-4 w-4" stroke-width={2} />
+          </span>
+        </summary>
+        <p class="type-body -mt-1 pb-7 pr-12">{item.a}</p>
+      </details>
+    ))}
+  </div>
+)}

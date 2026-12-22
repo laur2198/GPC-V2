@@ -1,2 +1,6 @@
 # Sursa proiectului Ribalta (React/Vite, export Biela) — doar referință locală, nu se publică
 _ribalta-src/
+
+# Local-only verification artefacts (screenshots, Lighthouse reports)
+docs/screenshots/
+docs/lighthouse/

@@ -12,7 +12,13 @@ import RichWork from './RichWork.astro';
 // its empty frame is a banner.
 interface Props { blocks: readonly RichBlock[]; values?: Record<string, string>; wide?: boolean; eager?: boolean; class?: string }
 const { blocks, values, wide = false, eager = false, class: className = '' } = Astro.props;
-const shown = blocks.filter((b) => !('slot' in b) || SHOW_PLACEHOLDERS);
+// A block that is nothing but a gap ("[DE COMPLETAT …]", "[… — de completat]") is preview-only too: in production it is
+// not rendered at all, like the empty frames.
+const GAP_ONLY = /^\s*\[[^\]]*(?:de completat|de verificat)[^\]]*\]\s*$/i;
+const gapOnly = (b: RichBlock) =>
+  ('p' in b && GAP_ONLY.test(b.p)) || ('note' in b && GAP_ONLY.test(b.note)) || ('h3' in b && GAP_ONLY.test(b.h3)) ||
+  ('list' in b && b.list.every((i) => GAP_ONLY.test(i))) || ('steps' in b && b.steps.every((i) => GAP_ONLY.test(i)));
+const shown = blocks.filter((b) => SHOW_PLACEHOLDERS || (!('slot' in b) && !gapOnly(b)));
 ---
 <div class={className}>
   {shown.map((block, i) => (

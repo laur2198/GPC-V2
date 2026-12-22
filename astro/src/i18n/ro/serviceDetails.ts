@@ -5,13 +5,14 @@
 //   - the old audit price (150 €) → {audit}, filled from content.plans.audit (the one price source);
 //   - the "Exemplu concret" blocks are removed: Kokoro's figures have no source and the web example named the
 //     natural-stone firm (also anonymised in the web approach text). The web page links the sourced Ioana Bălan report instead;
-//   - the closing CTA blocks are removed: the global BookingBand closes every inner page.
+//   - the closing CTA blocks are removed: the global BookingBand closes every inner page;
+//   - first person singular ("mă uit", "construiesc"), with the minimal phrase changes that needs: no new claim, no new figure.
 // Strings may hold <strong> and <a>: rendered with set:html.
 export const serviceDetails = {
   "googleAds": {
     "eyebrow": "Rubrică · Google Ads",
     "h1": "Google Ads. Intent peste interest.",
-    "subHeadline": "Search + Performance Max + YouTube. Capturăm cererea existentă, nu o construim din zero. Mai eficient când produsul tău e căutat activ.",
+    "subHeadline": "Search + Performance Max + YouTube. Captez cererea existentă, nu o construiesc din zero. Mai eficient când produsul tău e căutat activ.",
     "meta": {
       "title": "Google Ads: Search, Performance Max, YouTube | Ribalta",
       "description": "Campanii Google Ads intent-based: Search-first, negative keywords agresive, landing page alignment, conversion tracking enhanced."
@@ -34,11 +35,11 @@ export const serviceDetails = {
     },
     "approach": {
       "eyebrow": "Abordare",
-      "heading": "Strategia noastră Google Ads",
+      "heading": "Strategia mea Google Ads",
       "points": [
         {
           "title": "Search-first, automation second",
-          "body": "Clienții buni încep cu campanii Search manuale (Manual CPC sau target CPA), nu cu Performance Max. Construim baseline de date înainte să dăm controlul la AI."
+          "body": "Clienții buni încep cu campanii Search manuale (Manual CPC sau target CPA), nu cu Performance Max. Construiesc un baseline de date înainte să dau controlul la AI."
         },
         {
           "title": "Negative keywords agresive",
@@ -50,7 +51,7 @@ export const serviceDetails = {
         },
         {
           "title": "Performance Max strategic, nu impulsiv",
-          "body": "Folosim PMax doar după ce avem baseline de Search clar. Construim asset groups pe semantic themes, nu bulk dump."
+          "body": "Folosesc PMax doar după ce am un baseline de Search clar. Construiesc asset groups pe semantic themes, nu bulk dump."
         },
         {
           "title": "Conversion tracking enhanced",
@@ -128,7 +129,7 @@ export const serviceDetails = {
     },
     "kpi": {
       "eyebrow": "KPI",
-      "heading": "Cum măsurăm succesul",
+      "heading": "Cum măsor succesul",
       "primaryTitle": "Primary",
       "primary": [
         "<strong>CPA</strong> — comparat cu LTV target",
@@ -143,7 +144,7 @@ export const serviceDetails = {
         "CTR per ad group",
         "Conversion rate per landing"
       ],
-      "avoidTitle": "NU urmărim ca scop final",
+      "avoidTitle": "NU urmăresc ca scop final",
       "avoid": [
         "Volume de clicks fără context conversion",
         "Position absolute (poziția 1 nu = rentabil)",
@@ -165,7 +166,7 @@ export const serviceDetails = {
       "good": [
         "<strong>Vrei să construiești o prezență de durată</strong>, nu doar reclame on-off",
         "<strong>Înțelegi că rezultatele vin în 3-6 luni</strong>, nu peste noapte",
-        "<strong>Poți susține content production</strong> — fie producem noi, fie ai resurse interne",
+        "<strong>Poți susține content production</strong> — fie îl produc eu, fie ai resurse interne",
         "<strong>Ai un brand cu personalitate</strong> care merită amplificat (nu generic)"
       ],
       "badTitle": "NU e potrivit dacă:",
@@ -182,7 +183,7 @@ export const serviceDetails = {
       "points": [
         {
           "title": "Audit content existent",
-          "body": "Vedem ce a performat la tine istoric, ce nu, ce putem replica scalabil."
+          "body": "Mă uit la ce a performat la tine istoric, ce nu și ce pot replica scalabil."
         },
         {
           "title": "Content pillars definiție",
@@ -194,7 +195,7 @@ export const serviceDetails = {
         },
         {
           "title": "Performance feedback loop",
-          "body": "La fiecare 30 zile evaluăm ce funcționează, ajustăm pillars/format/frequency."
+          "body": "La fiecare 30 de zile evaluez ce funcționează și ajustez pillars/format/frequency."
         }
       ]
     },
@@ -263,7 +264,7 @@ export const serviceDetails = {
     },
     "kpi": {
       "eyebrow": "KPI",
-      "heading": "Cum măsurăm succesul",
+      "heading": "Cum măsor succesul",
       "primaryTitle": "Primary",
       "primary": [
         "<strong>Engagement rate</strong> (lift față de industrie)",
@@ -277,32 +278,32 @@ export const serviceDetails = {
         "Reach + impressions",
         "Top performing content patterns"
       ],
-      "avoidTitle": "NU urmărim ca scop final",
+      "avoidTitle": "NU urmăresc ca scop final",
       "avoid": [
         "Vanity followers count",
         "Like-uri totale (low intent signal)",
-        "Posting frequency pentru „să fim prezenți”"
+        "Posting frequency pentru „să fii prezent”"
       ]
     }
   },
   "webDev": {
     "eyebrow": "Rubrică · Site‑uri",
     "h1": "Web Development. Site-uri care vând.",
-    "subHeadline": "Astro, WordPress și plugin-uri custom. Construim site-uri rapide, gândite pentru conversie. De la landing page la e-commerce custom — cu structură care durează.",
+    "subHeadline": "Astro, WordPress și plugin-uri custom. Construiesc site-uri rapide, gândite pentru conversie. De la landing page la e-commerce custom — cu structură care durează.",
     "meta": {
       "title": "Site-uri rapide în Astro și WordPress | Ribalta Studio",
       "description": "Site-uri rapide gândite pentru conversie: Astro pentru performanță, WordPress pentru content, plugin-uri custom. Core Web Vitals 95+, SEO și AEO ready."
     },
     "forWho": {
       "heading": "Pentru cine funcționează",
-      "goodTitle": "Lucrăm pe web development dacă:",
+      "goodTitle": "Lucrez pe web development dacă:",
       "good": [
         "<strong>Vrei un site care produce business</strong>, nu un portfolio decorativ",
         "<strong>Înțelegi că performance contează</strong> — Core Web Vitals afectează SEO și conversie direct",
         "<strong>Vrei ownership real</strong> — domain pe numele tău, hosting profesional, cod documentat",
         "<strong>Ai context de afaceri clar</strong> — știi ce vinzi, cui vinzi, ce trebuie să facă vizitatorul"
       ],
-      "badTitle": "NU lucrăm dacă:",
+      "badTitle": "NU lucrez dacă:",
       "bad": [
         "Vrei „un site frumos cât mai ieftin” fără criterii business",
         "Refuzi să investești în hosting profesional (sub 25 EUR/lună = performance compromis)",
@@ -311,8 +312,8 @@ export const serviceDetails = {
     },
     "approach": {
       "eyebrow": "Abordare",
-      "heading": "De ce alegem stack-urile pe care le folosim",
-      "intro": "Nu folosim un singur framework „pentru că asta știm”. Alegem stack-ul în funcție de nevoia ta concretă:",
+      "heading": "De ce aleg stack-urile pe care le folosesc",
+      "intro": "Nu folosesc un singur framework „pentru că asta știu”. Aleg stack-ul în funcție de nevoia ta concretă:",
       "points": [
         {
           "title": "Astro 5 — site-uri statice, multilingve, optimizate AI",
@@ -320,7 +321,7 @@ export const serviceDetails = {
         },
         {
           "title": "WordPress — content management frecvent",
-          "body": "E-commerce complex prin WooCommerce, multi-author blog cu workflow editorial, forms și integrări CRM extensive, plugin-uri custom dezvoltate de noi. <strong>Folosit pentru</strong>: e-commerce, site-uri cu update zilnic, integrări business complex."
+          "body": "E-commerce complex prin WooCommerce, multi-author blog cu workflow editorial, forms și integrări CRM extensive, plugin-uri custom dezvoltate de mine. <strong>Folosit pentru</strong>: e-commerce, site-uri cu update zilnic, integrări business complex."
         },
         {
           "title": "Plugin-uri WordPress custom — funcționalități unice",
@@ -388,7 +389,7 @@ export const serviceDetails = {
           "bullets": [
             "Documentație tehnică completă",
             "Training video pentru admin panel (dacă WordPress)",
-            "Hosting setup recomandat (te ghidăm prin contractare)",
+            "Hosting setup recomandat (te ghidez prin contractare)",
             "30 zile suport post-lansare inclus"
           ]
         }
@@ -396,7 +397,7 @@ export const serviceDetails = {
     },
     "kpi": {
       "eyebrow": "KPI",
-      "heading": "Cum măsurăm succesul",
+      "heading": "Cum măsor succesul",
       "primaryTitle": "Primary",
       "primary": [
         "<strong>Conversion rate</strong> (formular completat / vânzare / call booked)",
@@ -410,7 +411,7 @@ export const serviceDetails = {
         "Pages per session",
         "Goal completions GA4"
       ],
-      "avoidTitle": "NU urmărim ca scop final",
+      "avoidTitle": "NU urmăresc ca scop final",
       "avoid": [
         "„Cât de frumos arată” (subiectiv, irelevant business)",
         "Page views totale fără context conversion",
@@ -444,8 +445,8 @@ export const serviceDetails = {
     },
     "approach": {
       "eyebrow": "Abordare",
-      "heading": "Ce facem diferit de alte agenții",
-      "intro": "Auditurile generice pe care le primești sunt în mare parte content template + screenshot-uri din Lighthouse. NU asta facem noi.",
+      "heading": "Ce fac diferit de alte agenții",
+      "intro": "Auditurile generice pe care le primești sunt în mare parte content template + screenshot-uri din Lighthouse. NU asta fac eu.",
       "points": [
         {
           "title": "Discovery call profund",
@@ -465,7 +466,7 @@ export const serviceDetails = {
         },
         {
           "title": "Decision criteria documente",
-          "body": "Ce trebuie să fie adevărat ca să continuăm pe direcția X, ce semnale ne fac să pivotăm."
+          "body": "Ce trebuie să fie adevărat ca să continuăm pe direcția X și ce semnale ne fac să pivotăm."
         }
       ]
     },
@@ -525,7 +526,7 @@ export const serviceDetails = {
     },
     "kpi": {
       "eyebrow": "KPI",
-      "heading": "Cum măsurăm succesul",
+      "heading": "Cum măsor succesul",
       "intro": "Audit/Strategy nu produce direct revenue — produce decizii informate. Măsurarea succesului:",
       "primaryTitle": "Criterii de calitate audit",
       "primary": [
@@ -550,17 +551,17 @@ export const serviceDetails = {
       "eyebrow": "Format",
       "heading": "Cum se contractează",
       "paragraphs": [
-        "<strong>Discovery call de 30 de minute — gratuit.</strong> Ascultăm întâi, evaluăm dacă suntem potriviți.",
+        "<strong>Discovery call de 30 de minute — gratuit.</strong> Ascult întâi, apoi evaluez dacă ne potrivim.",
         "<strong>Audit standalone</strong> — proiect punctual. Document complet, livrabile concrete, fără obligație de continuare.",
         "<strong>Audit complet — {audit}, livrare 48h.</strong> Se scade integral din prima factură dacă lucrăm împreună.",
-        "Prețurile de pornire sunt pe pagina de <a href=\"/preturi/\" class=\"link-underline\">Prețuri</a>. Prețul final îl stabilim după discovery call, pentru că depinde de scope: audit Meta Ads simplu ≠ audit ecosistem complet 5 axe; discovery 60 min ≠ workshop strategic 2 zile. Spunem onest cât costă pentru cazul tău concret."
+        "Prețurile de pornire sunt pe pagina de <a href=\"/preturi/\" class=\"link-underline\">Prețuri</a>. Prețul final îl stabilim după discovery call, pentru că depinde de scope: audit Meta Ads simplu ≠ audit ecosistem complet 5 axe; discovery 60 min ≠ workshop strategic 2 zile. Îți spun onest cât costă pentru cazul tău concret."
       ]
     }
   },
   "contentProduction": {
     "eyebrow": "Rubrică · Producție de conținut",
     "h1": "Content Production. Conținut care performează.",
-    "subHeadline": "Reels, UGC, carousels, fotografie de produs. Producem conținut autentic care funcționează pe algoritmii moderni — nu video-uri pompoase pe care nimeni nu le urmărește.",
+    "subHeadline": "Reels, UGC, carousels, fotografie de produs. Produc conținut autentic care funcționează pe algoritmii moderni — nu video-uri pompoase pe care nimeni nu le urmărește.",
     "meta": {
       "title": "Producție de conținut: Reels, UGC, foto | Ribalta",
       "description": "Conținut autentic care performează pe algoritmii moderni: Reels, TikToks, carousels, UGC sourcing, fotografie produs. Production in-house, fără stock."
@@ -587,13 +588,13 @@ export const serviceDetails = {
       "intro": "Algoritmii Meta și TikTok detectează „content publicitar” prin: cinematic camera angles, stock music generic, color grading exagerat, voice-over fără personalitate, branding heavy, production value evident „agency-made”. Conținutul care câștigă e vertical iPhone footage, hook în primele 3 secunde, story-driven, person-led, music trending platform-native, casual voice-over.",
       "points": [
         {
-          "body": "Asta nu înseamnă „neglijent” — înseamnă „polished în direcția potrivită”. Producem cu cap, optimizăm pentru platformă, nu pentru reel showcase."
+          "body": "Asta nu înseamnă „neglijent” — înseamnă „polished în direcția potrivită”. Produc cu cap, optimizez pentru platformă, nu pentru reel showcase."
         }
       ]
     },
     "deliverables": {
       "eyebrow": "Livrabile",
-      "heading": "Ce producem concret",
+      "heading": "Ce produc concret",
       "items": [
         {
           "num": "01",
@@ -663,7 +664,7 @@ export const serviceDetails = {
     },
     "kpi": {
       "eyebrow": "KPI",
-      "heading": "Cum măsurăm succesul",
+      "heading": "Cum măsor succesul",
       "primaryTitle": "Primary",
       "primary": [
         "Reach + impressions per post (vs baseline cont)",
@@ -677,7 +678,7 @@ export const serviceDetails = {
         "Reels plays + completion rate",
         "Comment quality (depth signal)"
       ],
-      "avoidTitle": "NU urmărim ca scop final",
+      "avoidTitle": "NU urmăresc ca scop final",
       "avoid": [
         "„Viral” video singular (efemer, irrepetabil)",
         "Like-uri totale (low intent signal)",

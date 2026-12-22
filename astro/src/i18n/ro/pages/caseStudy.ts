@@ -93,7 +93,7 @@ export const caseStudy = {
             text: 'Site‑ul a fost lansat în octombrie 2026. Urmează măsurarea: primele cifre apar aici când există.',
           },
         ],
-        placeholder: '[Lista celor 8 țări și livrabilele exacte — de completat]',
+        placeholder: 'Cele 8 rute spre România: Germania, Austria, Olanda, Belgia, Franța, Italia, Cehia, Polonia.',
       },
       results: {
         eyebrow: 'Livrabile',

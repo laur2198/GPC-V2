@@ -59,4 +59,6 @@ export default defineConfig({
     }),
   ],
   compressHTML: true,
+  // The site's CSS is small: inline it, so no stylesheet blocks the first paint.
+  build: { inlineStylesheets: 'always' },
 });

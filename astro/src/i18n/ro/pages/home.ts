@@ -3,6 +3,11 @@
 // number is never typed twice; placeholders such as {after} and {before} are filled by the sections. Lemet Stone is never
 // named; BYG, Kokoro and drafts are not on the cover. See design_planning.md §6 and the brief §5.
 export const home = {
+  /** <title> and meta description (SEO: title < 60, description < 155 characters). */
+  meta: {
+    title: 'Ribalta Studio · Site-uri, reclame și video, Brașov',
+    description: 'Ribalta Studio: site‑uri, reclame, video și social media pentru afaceri bune din România. Lucrezi direct cu mine, din Brașov.',
+  },
   title: 'Afaceri bune, puse în valoare.',
   hero: {
     eyebrow: 'Studio de marketing și web · Brașov',

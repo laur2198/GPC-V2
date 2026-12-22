@@ -1,0 +1,36 @@
+---
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import { fill } from '../../data/figures';
+import { monthlyPlans, teaserPlans } from '../../data/plans';
+import { i18n } from '../../i18n/astro';
+import { localize, paths } from '../../paths';
+// CONVERT (soft, dense, sand). "Abonamente": the three main prices as three EQUAL columns (nothing recommended), the price
+// in Bodoni terracotta (40px+: allowed on sand). Prices come ONLY from content.plans.
+const { lang, m } = i18n(Astro.currentLocale);
+const copy = m.pages.home.subscriptions;
+const plans = m.content.plans;
+---
+<Section tone="sand" space="sm" labelledBy="home-subscriptions-title" folio={{ n: 8, label: copy.folio }}>
+  <SectionHeader id="home-subscriptions-title" eyebrow={copy.eyebrow} title={fill(copy.title, { amount: plans.social.amount })} intro={copy.intro}>
+    <ArrowLink slot="action" href={localize(lang, paths.pricing)} tone="ink">{copy.all}</ArrowLink>
+  </SectionHeader>
+  <ul aria-label={copy.listLabel} class="grid gap-x-6 gap-y-6 md:grid-cols-3">
+    {teaserPlans.map((id, i) => {
+      const plan = plans[id];
+      return (
+        <li class="reveal flex flex-col border-t-[3px] border-ink bg-paper px-5 pb-6 pt-4" style={`--reveal-delay: ${i * 80}ms`}>
+          <p class="kicker">{monthlyPlans.includes(id) ? copy.cadenceMonthly : copy.cadenceOnce}</p>
+          <h3 class="mt-2 font-display text-[1.5rem] font-medium leading-tight">{plan.name}</h3>
+          <p class="mt-4 flex items-baseline gap-2 whitespace-nowrap">
+            <span class="font-mono text-sm uppercase tracking-[0.08em] text-muted">{plan.prefix}</span>
+            <span class="font-display text-[3rem] font-medium leading-none tabular-nums text-terracotta md:text-[3.25rem]">{plan.amount}</span>
+            {plan.period && <span class="text-lg font-semibold">{plan.period}</span>}
+          </p>
+          <p class="mt-4 text-lg leading-[1.5] text-muted">{plan.fineprint || plan.summary}</p>
+        </li>
+      );
+    })}
+  </ul>
+</Section>

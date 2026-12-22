@@ -1,0 +1,59 @@
+---
+import ReportCard from '../../components/ReportCard.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import BrowserFrame from '../../components/work/BrowserFrame.astro';
+import EmptyWorkSlot from '../../components/work/EmptyWorkSlot.astro';
+import WorkImage from '../../components/work/WorkImage.astro';
+import { fill, formatNumber, speedFigure } from '../../data/figures';
+import { getPost } from '../../data/posts';
+import { getShot } from '../../data/work';
+import { i18n } from '../../i18n/astro';
+import { localize, paths } from '../../paths';
+// SHOWCASE. "Reportaje recente": ONLY what is published (the Ioana speed article as the lead, with her real site; the
+// anonymous pilot and calculator with labelled empty frames: that client gave no consent for pictures). BYG, Kokoro and
+// every draft stay OFF the cover, so it looks complete with SHOW_DRAFTS = false. Lead 7 columns, the others 4 from col 9.
+const { lang, m } = i18n(Astro.currentLocale);
+const copy = m.pages.home.reports;
+const f = speedFigure;
+const shot = getShot('ioanaDesktop');
+const [visits, budget] = m.content.pilot.metrics;
+const speed = copy.items.ioanaSpeed;
+const pilot = copy.items.pilotMeta;
+const calc = copy.items.stoneCalculator;
+---
+<Section tone="paper" space="sm" labelledBy="reports-title" folio={{ n: 5, label: copy.folio }}>
+  <SectionHeader id="reports-title" eyebrow={copy.eyebrow} title={copy.title}>
+    <ArrowLink slot="action" href={localize(lang, paths.portfolio)} tone="ink">{copy.all}</ArrowLink>
+  </SectionHeader>
+  <div aria-label={copy.listLabel} role="list" class="grid gap-x-6 gap-y-12 lg:grid-cols-12">
+    <div role="listitem" class="reveal lg:col-span-7">
+      <ReportCard
+        size="lead"
+        href={localize(lang, getPost('ioanaSpeed').to)}
+        rubric={speed.rubric}
+        title={fill(copy.speedTitle, { before: formatNumber(f.lcpBefore, lang), after: formatNumber(f.lcpAfter, lang) })}
+        meta={speed.meta}
+        figure={`${formatNumber(f.lcpAfter, lang)} ${m.pages.home.cover.unit}`}
+        figureLabel={speed.figureLabel}
+      >
+        <BrowserFrame domain={shot.domain}>
+          <WorkImage shot={shot} alt={m.content.work[shot.id].alt} sizes="(min-width: 1024px) 55vw, 100vw" />
+        </BrowserFrame>
+      </ReportCard>
+    </div>
+    <div class="grid content-start gap-10 lg:col-span-4 lg:col-start-9">
+      <div role="listitem" class="reveal" style="--reveal-delay: 90ms">
+        <ReportCard href={localize(lang, getPost('pilotMeta').to)} rubric={pilot.rubric} title={fill(pilot.title, { visits: visits.value, budget: budget.value })} meta={pilot.meta}>
+          <EmptyWorkSlot label={pilot.slot} class="aspect-[16/9]" />
+        </ReportCard>
+      </div>
+      <div role="listitem" class="reveal" style="--reveal-delay: 160ms">
+        <ReportCard href={localize(lang, getPost('stoneCalculator').to)} rubric={calc.rubric} title={calc.title} meta={calc.meta}>
+          <EmptyWorkSlot label={calc.slot} class="aspect-[16/9]" />
+        </ReportCard>
+      </div>
+    </div>
+  </div>
+</Section>

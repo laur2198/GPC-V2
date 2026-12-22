@@ -1,0 +1,48 @@
+---
+import PriceCard from '../../components/PriceCard.astro';
+import Button from '../../components/ui/Button.astro';
+import Section from '../../components/ui/Section.astro';
+import { monthlyPlans, planOrder } from '../../data/plans';
+import { site } from '../../data/site';
+import { i18n } from '../../i18n/astro';
+import { localize } from '../../paths';
+// CONVERT. The five prices (brief §7) as a numbered, ruled list: all rows equal (nothing recommended). Under it, on sand,
+// the honest note: everything else is priced on the call. The h2 is for screen readers: the hero already says it.
+const anchors: Record<string, string> = { social: 'social-media', socialAds: 'social-media-reclame', website: 'site', shop: 'magazin-online', audit: 'audit' };
+const { lang, m } = i18n(Astro.currentLocale);
+const copy = m.pages.pricing.plans;
+---
+<Section tone="paper" space="sm" labelledBy="plans-title" class="!pb-0">
+  <h2 id="plans-title" class="sr-only">{copy.title}</h2>
+  <ol aria-label={copy.listLabel} class="border-t border-ink">
+    {planOrder.map((id, i) => {
+      const plan = m.content.plans[id];
+      return (
+        <li class="reveal scroll-mt-28" style={`--reveal-delay: ${i * 60}ms`}>
+          <PriceCard
+            id={anchors[id]}
+            number={String(i + 1).padStart(2, '0')}
+            name={plan.name}
+            prefix={plan.prefix}
+            amount={plan.amount}
+            period={plan.period}
+            summary={plan.summary}
+            features={plan.features}
+            featuresLabel={copy.featuresLabel}
+            fineprint={plan.fineprint}
+            cadence={monthlyPlans.includes(id) ? copy.cadenceMonthly : copy.cadenceOnce}
+          />
+        </li>
+      );
+    })}
+  </ol>
+</Section>
+<section aria-labelledby="custom-title" class="mt-14 bg-sand md:mt-20">
+  <div class="container-site grid gap-8 py-12 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+    <h2 id="custom-title" class="type-h2 reveal lg:col-span-7">{copy.note}</h2>
+    <div class="reveal lg:col-span-4 lg:col-start-9" style="--reveal-delay: 100ms">
+      <p class="text-pretty text-lg leading-[1.6]">{copy.noteDetail}</p>
+      <div class="mt-6"><Button href={localize(lang, site.bookingHref)}>{copy.cta}</Button></div>
+    </div>
+  </div>
+</section>

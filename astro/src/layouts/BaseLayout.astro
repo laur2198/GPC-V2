@@ -14,17 +14,12 @@
  * LocalBusiness JSON-LD, hreflang alternates (only for the languages the page
  * really exists in), the consent-gated tracking loaders, and the Ribalta
  * shell: Header (+ mobile menu) · main · BookingBand · Footer · CookieConsent.
- * Fonts are self-hosted through @fontsource (no Google CDN, GDPR).
+ * Fonts are self-hosted subsets (global.css; no Google CDN, GDPR).
  */
-// Bodoni Moda with BOTH axes (wght + opsz): the opsz rule of the design system needs the optical-size axis.
-import '@fontsource-variable/bodoni-moda/opsz.css';
-import '@fontsource-variable/bodoni-moda/opsz-italic.css';
-import '@fontsource-variable/inter';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
-import bodoniLatin from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+// The two faces every first screen uses, preloaded (the @font-face rules are in global.css).
+import bodoniUrl from '../assets/fonts/web/bodoni-moda-opsz-wght.woff2?url';
+import interUrl from '../assets/fonts/web/inter-wght.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BookingBand from '../components/BookingBand.astro';
@@ -370,9 +365,9 @@ const faqJsonLd = faqSchema && faqSchema.length
 
     <meta name="theme-color" content="#F7F4EE" />
 
-    {/* Preload only the two faces every first screen uses (latin subsets; latin-ext with ș/ț loads on demand). */}
-    <link rel="preload" href={bodoniLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    {/* Preload the two faces every first screen uses (one subset file each, Romanian included). */}
+    <link rel="preload" href={bodoniUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
     {faqJsonLd && (

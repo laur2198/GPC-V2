@@ -1,26 +1,31 @@
 ---
-// Coperta (/) — PHASE 2 SHELL. The cover sections (CoverHero, CoverReport, Portrait, Contents, Problems, RecentReports,
-// FiguresOfMonth, ProcessLine, Subscriptions, Editorial) are ported in phase 3. Until then the page shows the new
-// shell (header, footer, cookie banner) around an empty, labelled cover.
+// Coperta (Acasă, /): the sections of brief §5 in order. Header, footer and cookie banner come from BaseLayout; the
+// closing BookingBand is NOT shown here (the cover ends on its own Editorial call to action).
+// Rhythm: dense (sand / ruled) sections alternate with airy ones.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Eyebrow from '../components/ui/Eyebrow.astro';
-import Folio from '../components/ui/Folio.astro';
+import Contents from '../sections/home/Contents.astro';
+import CoverHero from '../sections/home/CoverHero.astro';
+import Editorial from '../sections/home/Editorial.astro';
+import FiguresOfMonth from '../sections/home/FiguresOfMonth.astro';
+import Portrait from '../sections/home/Portrait.astro';
+import ProcessLine from '../sections/home/ProcessLine.astro';
+import Problems from '../sections/home/Problems.astro';
+import RecentReports from '../sections/home/RecentReports.astro';
+import Subscriptions from '../sections/home/Subscriptions.astro';
 import { i18n } from '../i18n/astro';
 
-const { t, m } = i18n(Astro.currentLocale);
+const { m } = i18n(Astro.currentLocale);
+const meta = m.pages.home.meta;
 ---
 
-<BaseLayout
-  title={t('meta.siteName')}
-  description="Ribalta Studio: site-uri, reclame, video și social media pentru afaceri bune din România. Lucrezi direct cu mine, din Brașov."
-  locale="ro"
->
-  <section class="relative bg-paper text-ink" aria-labelledby="cover-title">
-    <Folio label="Coperta" class="top-14 md:top-20" />
-    <div class="container-site grid min-h-[60vh] content-center gap-6 py-16 md:py-24">
-      <Eyebrow>{m.pages.home.hero.eyebrow}</Eyebrow>
-      <h1 id="cover-title" class="type-cover max-w-[14ch]">{m.pages.home.title}</h1>
-      <p class="source">[Coperta se construiește în faza 3]</p>
-    </div>
-  </section>
+<BaseLayout title={meta.title} description={meta.description} locale="ro">
+  <CoverHero />
+  <Portrait />
+  <Contents />
+  <Problems />
+  <RecentReports />
+  <FiguresOfMonth />
+  <ProcessLine />
+  <Subscriptions />
+  <Editorial />
 </BaseLayout>

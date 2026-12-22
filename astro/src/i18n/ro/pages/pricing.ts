@@ -1,4 +1,9 @@
 export const pricing = {
+  /** <title> and meta description: {social}, {socialAds}, {website}, {shop}, {audit} = content.plans amounts. */
+  meta: {
+    title: 'Prețuri: abonamente de la {social}/lună | Ribalta Studio',
+    description: 'Social media de la {social}/lună, cu reclame de la {socialAds}/lună. Site de la {website}, magazin online de la {shop}, audit {audit}. Prețuri finale.',
+  },
   /** "{amount}" = the monthly price of content.plans.social ("490 €"): one source for the figure. */
   title: 'Abonamente de la {amount} pe lună.',
   folio: 'Abonamente',
@@ -48,7 +53,7 @@ export const pricing = {
         a: 'Nu. Bugetul de reclame se plătește direct către Meta, din contul tău. Abonamentul acoperă munca de strategie, creație și optimizare.',
       },
       {
-        q: 'Ce se întâmplă cu cei 290 € pe audit?',
+        q: 'Ce se întâmplă cu cei {audit} pe audit?',
         a: 'Dacă după audit continuăm cu un abonament, suma se scade din prima factură de abonament.',
       },
       {
@@ -57,7 +62,7 @@ export const pricing = {
       },
       {
         q: 'Prețurile includ TVA?',
-        a: 'Green Pheonix Concept SRL nu este plătitoare de TVA, deci la prețurile afișate nu se adaugă TVA.',
+        a: 'Firma nu este plătitoare de TVA, deci la prețurile afișate nu se adaugă TVA.',
       },
       {
         q: 'Trebuie să plătesc mentenanță lunară pentru site?',

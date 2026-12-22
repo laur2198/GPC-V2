@@ -1,0 +1,41 @@
+---
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import Comparator from '../../components/ui/Comparator.astro';
+import CountUp from '../../components/ui/CountUp.astro';
+import { fill, formatNumber, speedFigure } from '../../data/figures';
+import { getPost } from '../../data/posts';
+import { i18n } from '../../i18n/astro';
+import { localize } from '../../paths';
+// HOOK (the cover report, brief §5.3): 3,2 s in Bodoni terracotta (counts up once; the final value is in the HTML), the
+// sentence, the comparator 7,9 s → 3,2 s on one scale, the source, the link to the article. Figures: data/figures.ts.
+// CONDITION before publishing (brief v2): check the SIGNED termination deed of 05.10.2026 (Ioana Bălan's portfolio right).
+const { lang, m } = i18n(Astro.currentLocale);
+const copy = m.pages.home.cover;
+const f = speedFigure;
+const sentence = fill(copy.sentence, { after: formatNumber(f.lcpAfter, lang), before: formatNumber(f.lcpBefore, lang) });
+---
+<aside aria-labelledby="cover-report-title" class="border-t-[3px] border-ink bg-paper pt-4">
+  <h2 id="cover-report-title" class="kicker kicker-accent">{copy.kicker}</h2>
+  <p class="mt-1 flex items-baseline">
+    <CountUp value={f.lcpAfter} decimals={1} class="type-cover-number" />
+    <span aria-hidden="true" class="ml-2 font-display text-[3.25rem] font-medium leading-none text-terracotta md:text-[4.75rem]">{copy.unit}</span>
+  </p>
+  <p class="mt-2 max-w-[24rem] text-lg leading-[1.45] text-ink md:text-xl">{sentence}</p>
+  <Comparator
+    surface={false}
+    rule={false}
+    class="mt-1 max-w-[26rem]"
+    groups={[
+      {
+        scale: f.lcpScale,
+        scaleLabel: fill(copy.scale, { max: formatNumber(f.lcpScale, lang) }),
+        rows: [
+          { label: copy.before, value: f.lcpBefore, display: `${formatNumber(f.lcpBefore, lang)} ${copy.unit}`, tone: 'before' },
+          { label: copy.after, value: f.lcpAfter, display: `${formatNumber(f.lcpAfter, lang)} ${copy.unit}`, tone: 'after' },
+        ],
+      },
+    ]}
+    source={copy.source}
+  />
+  <p class="mt-3"><ArrowLink href={localize(lang, getPost('ioanaSpeed').to)}>{copy.link}</ArrowLink></p>
+</aside>

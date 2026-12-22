@@ -1,0 +1,51 @@
+---
+import { Check, Minus } from '@lucide/astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import { i18n } from '../../i18n/astro';
+// PROVE. What each monthly plan includes, side by side: a real <table> with caption and headers; every mark has text for
+// screen readers ("Inclus" / "Nu este inclus") and a minus for "not included" (never colour alone). Both columns equal.
+const { t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.pricing.compare;
+const plans = m.content.plans;
+const cols = [
+  { key: 'social' as const, plan: plans.social },
+  { key: 'socialAds' as const, plan: plans.socialAds },
+];
+---
+<Section tone="paper" space="sm" labelledBy="compare-title">
+  <SectionHeader id="compare-title" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
+  <div class="reveal relative -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+    <table class="w-full min-w-[34rem] table-fixed border-collapse border-y border-ink text-left">
+      <caption class="sr-only">{copy.caption}</caption>
+      <thead>
+        <tr class="align-bottom">
+          <th scope="col" class="w-[46%] border-b border-ink p-3 font-mono text-sm font-medium uppercase tracking-[0.08em] text-muted sm:p-5 md:w-1/2 md:px-0 md:py-6">{copy.featureCol}</th>
+          {cols.map(({ plan }) => (
+            <th scope="col" class="border-b border-ink p-3 sm:p-5 md:py-6">
+              <span class="block font-display text-xl font-medium leading-snug md:text-[1.75rem]">{plan.name}</span>
+              <span class="mt-1 block text-lg font-normal tabular-nums text-terracotta">{plan.prefix} <span class="font-semibold">{plan.amount}</span>{plan.period}</span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {copy.rows.map((row, i) => {
+          const rule = i === copy.rows.length - 1 ? '' : 'border-b border-line';
+          return (
+            <tr>
+              <th scope="row" class:list={['p-3 text-lg font-normal leading-snug sm:p-5 md:px-0', rule]}>{row.label}</th>
+              {cols.map(({ key }) => (
+                <td class:list={['p-3 sm:p-5', rule]}>
+                  {row[key] ? <Check aria-hidden="true" class="h-6 w-6 text-terracotta" stroke-width={2.5} /> : <Minus aria-hidden="true" class="h-6 w-6 text-muted" stroke-width={2} />}
+                  <span class="sr-only">{row[key] ? t('ui.included') : t('ui.notIncluded')}</span>
+                </td>
+              ))}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="source reveal mt-5">{copy.footnote}</p>
+</Section>

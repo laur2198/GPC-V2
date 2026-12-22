@@ -1,0 +1,17 @@
+---
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import StepList from '../../components/ui/StepList.astro';
+import { i18n } from '../../i18n/astro';
+import { localize, paths } from '../../paths';
+// ESTABLISH (airy). "Procesul": the five steps (content.process.steps, one source) on a hairline with a terracotta dot each.
+const { lang, t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.home.process;
+---
+<Section tone="paper" labelledBy="home-process-title" folio={{ n: 7, label: copy.folio }}>
+  <SectionHeader id="home-process-title" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro}>
+    <ArrowLink slot="action" href={localize(lang, paths.process)}>{t('ui.seeProcess')}</ArrowLink>
+  </SectionHeader>
+  <StepList steps={m.content.process.steps} stepLabel={t('ui.stepLabel')} />
+</Section>

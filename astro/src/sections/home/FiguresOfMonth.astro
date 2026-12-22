@@ -1,0 +1,70 @@
+---
+import Comparator from '../../components/ui/Comparator.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import { fill, formatNumber, pilotFigure, speedFigure } from '../../data/figures';
+import { i18n } from '../../i18n/astro';
+// PROVE (dense, sand). "Cifrele lunii": the approved comparators, each with its source and period. At launch there are two
+// (Ioana's speed and score; the pilot's two costs). The pilot is NOT a before/after and says so in its note. The section
+// stays on the cover until there are 4 approved comparators (then /rezultate/cifre/, brief §5.8).
+const { lang, m } = i18n(Astro.currentLocale);
+const copy = m.pages.home.figures;
+const s = speedFigure;
+const p = pilotFigure;
+const sp = copy.speed;
+const pl = copy.pilot;
+const n = (v: number, d?: number) => formatNumber(v, lang, d);
+---
+<Section tone="sand" space="sm" labelledBy="figures-title" folio={{ n: 6, label: copy.folio }}>
+  <SectionHeader id="figures-title" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
+  <div class="grid gap-x-6 gap-y-8 lg:grid-cols-12">
+    <div class="reveal border-t-[3px] border-ink bg-paper px-5 pb-5 pt-4 lg:col-span-6">
+      <p class="kicker">{sp.kicker}</p>
+      <h3 class="mt-1 text-balance font-display text-[1.75rem] font-medium leading-[1.12] md:text-[2.125rem]">{sp.title}</h3>
+      <Comparator
+        surface={false}
+        rule={false}
+        title={sp.lcp}
+        groups={[
+          {
+            scale: s.lcpScale,
+            scaleLabel: fill(sp.scaleSeconds, { max: n(s.lcpScale) }),
+            rows: [
+              { label: sp.before, value: s.lcpBefore, display: `${n(s.lcpBefore)} ${sp.unitSeconds}`, tone: 'before' },
+              { label: sp.after, value: s.lcpAfter, display: `${n(s.lcpAfter)} ${sp.unitSeconds}`, tone: 'after' },
+            ],
+          },
+          {
+            scale: s.scoreScale,
+            scaleLabel: fill(sp.scaleScore, { max: n(s.scoreScale) }),
+            rows: [
+              { label: sp.before, value: s.scoreBefore, display: n(s.scoreBefore), tone: 'before' },
+              { label: sp.after, value: s.scoreAfter, display: n(s.scoreAfter), tone: 'after' },
+            ],
+          },
+        ]}
+        source={sp.source}
+      />
+    </div>
+    <div class="reveal border-t-[3px] border-ink bg-paper px-5 pb-5 pt-4 lg:col-span-6" style="--reveal-delay: 100ms">
+      <p class="kicker">{pl.kicker}</p>
+      <h3 class="mt-1 text-balance font-display text-[1.75rem] font-medium leading-[1.12] md:text-[2.125rem]">{pl.title}</h3>
+      <Comparator
+        surface={false}
+        rule={false}
+        groups={[
+          {
+            scale: p.scale,
+            scaleLabel: fill(pl.scale, { max: n(p.scale) }),
+            rows: [
+              { label: pl.click, value: p.costPerClick, display: `${n(p.costPerClick, 2)} ${pl.unit}`, tone: 'before' },
+              { label: pl.visit, value: p.costPerVisit, display: `${n(p.costPerVisit, 2)} ${pl.unit}`, tone: 'neutral' },
+            ],
+          },
+        ]}
+        note={pl.note}
+        source={pl.source}
+      />
+    </div>
+  </div>
+</Section>

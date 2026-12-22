@@ -1,6 +1,49 @@
 /* Ribalta Studio — "Revista" design system (contract: _ribalta-src/design_planning.md).
-   Fonts are self-hosted through @fontsource, imported in layouts/BaseLayout.astro (no Google CDN):
-   Bodoni Moda Variable (wght + opsz axes), Inter Variable, IBM Plex Mono 400/500. */
+   Fonts: the @font-face rules below.
+   Bodoni Moda (wght + opsz axes), Inter (wght), IBM Plex Mono 400/500. */
+/* Self-hosted fonts (no Google CDN, GDPR). Subsets cut from the google/fonts sources (OFL, licences in src/assets/fonts/)
+   with pyftsubset: Basic Latin + Latin-1 + Romanian (ă â î ș ț, and the legacy ş ţ) + Italian accents + punctuation
+   (U+2011, „ ” – — …) + € and arrows. Anything else falls back to the system font.
+   Bodoni Moda keeps BOTH axes: wght 500–600 and opsz 6–96 (the opsz rule below needs the optical-size axis). */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('../assets/fonts/web/bodoni-moda-opsz-wght.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0102-0103, U+0131, U+0152-0153, U+015E-015F, U+0162-0163, U+0218-021B, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2248, U+2260;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/web/bodoni-moda-italic-opsz.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0102-0103, U+0131, U+0152-0153, U+015E-015F, U+0162-0163, U+0218-021B, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2248, U+2260;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../assets/fonts/web/inter-wght.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0102-0103, U+0131, U+0152-0153, U+015E-015F, U+0162-0163, U+0218-021B, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2248, U+2260;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/web/ibm-plex-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/web/ibm-plex-mono-500.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -77,6 +120,13 @@
     @apply font-display font-semibold leading-[0.9] tracking-[-0.03em] tabular-nums text-terracotta;
     font-size: clamp(5.5rem, 3rem + 10vw, 11rem);
     font-variation-settings: normal;
+  }
+  /* Phones (< 640px, ~88px): a smaller optical size (opsz 36) so the hairlines of the 2 and the 3 survive small bright
+     screens (brief v2 §3; compared in docs/screenshots/faza-3/opsz/). Wider screens hand the axis back to the browser. */
+  @media (max-width: 639px) {
+    .type-cover-number {
+      font-variation-settings: 'opsz' 36;
+    }
   }
   @media (min-width: 640px) {
     .type-cover-number {

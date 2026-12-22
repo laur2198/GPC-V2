@@ -1,0 +1,19 @@
+---
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Faq from '../../components/ui/Faq.astro';
+import Section from '../../components/ui/Section.astro';
+import { i18n } from '../../i18n/astro';
+// PROVE (objections). The pricing questions, every answer open (nobody should have to click to learn the VAT or the budget
+// rule). Cream ground with a rule on top. `items` arrive with {audit} already filled by the page (one price source).
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+const { m } = i18n(Astro.currentLocale);
+const copy = m.pages.pricing.faq;
+---
+<Section tone="paper" rule labelledBy="pricing-faq-title">
+  <div class="reveal mb-8 md:mb-10">
+    <Eyebrow class="mb-3">{copy.eyebrow}</Eyebrow>
+    <h2 id="pricing-faq-title" class="type-h2 max-w-[18ch]">{copy.title}</h2>
+  </div>
+  <Faq items={items} variant="list" class="reveal" />
+</Section>

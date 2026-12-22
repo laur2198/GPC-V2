@@ -30,10 +30,10 @@ export default {
         },
       },
       fontFamily: {
-        // Self-hosted through @fontsource (no Google CDN). Bodoni carries the opsz axis: see global.css.
-        display: ['"Bodoni Moda Variable"', 'Georgia', '"Times New Roman"', 'serif'],
-        logo: ['"Bodoni Moda Variable"', 'Georgia', '"Times New Roman"', 'serif'],
-        sans: ['"Inter Variable"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        // Self-hosted subsets (@font-face in global.css, no Google CDN). Bodoni carries the opsz axis.
+        display: ['"Bodoni Moda"', 'Georgia', '"Times New Roman"', 'serif'],
+        logo: ['"Bodoni Moda"', 'Georgia', '"Times New Roman"', 'serif'],
+        sans: ['"Inter"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
       },
       maxWidth: {

@@ -1,0 +1,32 @@
+---
+import Button from '../../components/ui/Button.astro';
+import Folio from '../../components/ui/Folio.astro';
+import { site } from '../../data/site';
+import { i18n } from '../../i18n/astro';
+import { localize, paths } from '../../paths';
+import CoverReport from './CoverReport.astro';
+// HOOK. The cover: kicker, the title in Bodoni (the page's h1), the sub, the two buttons, the trust line in Plex Mono, and
+// the cover report beside it (below it on a phone). Visible on first paint (no .reveal). Text 7 columns, report 4 from col 9.
+const { lang, m } = i18n(Astro.currentLocale);
+const copy = m.pages.home.hero;
+---
+<section aria-labelledby="cover-title" class="relative bg-paper pb-12 pt-8 md:pb-16 md:pt-14">
+  <Folio label={m.pages.home.cover.folio} class="top-14" />
+  <div class="container-site grid gap-x-6 gap-y-10 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
+      <p class="kicker">{copy.eyebrow}</p>
+      <h1 id="cover-title" class="type-cover mt-4 max-w-[12ch] md:mt-5">{m.pages.home.title}</h1>
+      <p class="mt-5 max-w-[34rem] text-lg leading-[1.55] text-muted md:mt-7 md:text-xl">{copy.sub}</p>
+      <div class="mt-6 flex flex-wrap gap-3 md:mt-8 md:gap-4">
+        <Button href={localize(lang, site.bookingHref)} class="w-full sm:w-auto">{copy.primary}</Button>
+        <Button href={localize(lang, paths.pricing)} variant="outline" class="w-full sm:w-auto">{copy.secondary}</Button>
+      </div>
+      <ul class="source mt-5 hidden flex-wrap gap-x-2 sm:flex md:mt-6">
+        {copy.trust.map((item, i) => (
+          <li class="flex gap-2">{i > 0 && <span aria-hidden="true">·</span>}{item}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="lg:col-span-4 lg:col-start-9"><CoverReport /></div>
+  </div>
+</section>

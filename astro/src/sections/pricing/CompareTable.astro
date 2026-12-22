@@ -3,8 +3,9 @@ import { Check, Minus } from '@lucide/astro';
 import Section from '../../components/ui/Section.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 import { i18n } from '../../i18n/astro';
-// PROVE. What each monthly plan includes, side by side: a real <table> with caption and headers; every mark has text for
-// screen readers ("Inclus" / "Nu este inclus") and a minus for "not included" (never colour alone). Both columns equal.
+// PROVE. What each monthly plan includes. From 640px: a real <table> with caption and headers, the two plans side by
+// side. Below 640px: one card per plan from the same rows (no horizontal scroll). Every mark has text for screen readers
+// ("Inclus" / "Nu este inclus") and a minus for "not included" (never colour alone). Both plans equal.
 const { t, m } = i18n(Astro.currentLocale);
 const copy = m.pages.pricing.compare;
 const plans = m.content.plans;
@@ -15,7 +16,23 @@ const cols = [
 ---
 <Section tone="paper" space="sm" labelledBy="compare-title">
   <SectionHeader id="compare-title" eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
-  <div class="reveal relative -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+  <ul class="reveal grid gap-6 sm:hidden" aria-label={copy.caption}>
+    {cols.map(({ key, plan }) => (
+      <li class="border-t-[3px] border-ink bg-paper">
+        <h3 class="pt-4 font-display text-[1.75rem] font-medium leading-tight">{plan.name}</h3>
+        <p class="mt-1 text-lg tabular-nums text-terracotta">{plan.prefix} <span class="font-semibold">{plan.amount}</span>{plan.period}</p>
+        <ul class="mt-4 border-t border-ink">
+          {copy.rows.map((row) => (
+            <li class="flex items-start gap-3 border-b border-line py-3 text-lg leading-snug">
+              {row[key] ? <Check aria-hidden="true" class="mt-0.5 h-6 w-6 shrink-0 text-terracotta" stroke-width={2.5} /> : <Minus aria-hidden="true" class="mt-0.5 h-6 w-6 shrink-0 text-muted" stroke-width={2} />}
+              <span class:list={[!row[key] && 'text-muted']}>{row.label}<span class="sr-only">: {row[key] ? t('ui.included') : t('ui.notIncluded')}</span></span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  <div class="reveal relative hidden sm:block">
     <table class="w-full min-w-[34rem] table-fixed border-collapse border-y border-ink text-left">
       <caption class="sr-only">{copy.caption}</caption>
       <thead>

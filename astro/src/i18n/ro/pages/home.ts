@@ -5,8 +5,8 @@
 export const home = {
   /** <title> and meta description (SEO: title < 60, description < 155 characters). */
   meta: {
-    title: 'Ribalta Studio · Site-uri, reclame și video, Brașov',
-    description: 'Ribalta Studio: site‑uri, reclame, video și social media pentru afaceri bune din România. Lucrezi direct cu mine, din Brașov.',
+    title: 'Agenție de marketing și site-uri în Brașov | Ribalta Studio',
+    description: 'Site‑uri rapide, reclame Meta și Google, video și social media pentru afaceri bune din România. Lucrezi direct cu mine, din Brașov.',
   },
   title: 'Afaceri bune, puse în valoare.',
   hero: {
@@ -153,7 +153,7 @@ export const home = {
     eyebrow: 'Abonamente · Prețuri',
     /** "{amount}" = the monthly price from content.plans.social. */
     title: 'De la {amount} pe lună.',
-    intro: 'Firma nu e plătitoare de TVA: prețurile sunt finale.',
+    intro: 'Nu suntem plătitori de TVA, deci prețurile afișate sunt finale.',
     cadenceMonthly: 'Lunar',
     cadenceOnce: 'O singură plată',
     listLabel: 'Cele trei prețuri principale',

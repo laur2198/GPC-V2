@@ -1,16 +1,24 @@
-// Publishing switch for case studies and articles.
+// Publishing switch for case studies, articles and labelled placeholders.
 //
 // Every case study (data/cases.ts) and every article (data/posts.ts) has a status:
 //   'publicat' = ready for the live site;
 //   'ciorna'   = written from a real document but still waiting for the client's written agreement (cases) or for a
 //                new measurement (articles). Drafts carry a visible "Ciornă" badge.
 //
-// SHOW_DRAFTS = true  → this preview: drafts appear in the lists, the homepage, the routes and the clients strip.
-// SHOW_DRAFTS = false → launch: every draft disappears (lists, homepage, filters and counts, routes answer with the
-//                       404 page). Flip this one constant; nothing else needs to change.
-// Remember to remove the draft routes from the App map / UI-check config (.biela/app-map.json,
-// tests/ui/ui-check.config.json) at the same time: see design_planning.md §16.
-export const SHOW_DRAFTS = true;
+// SHOW_DRAFTS = false → production: every draft disappears (lists, homepage, filters and counts, sitemap) and its route
+//                       is not built; every labelled empty frame ("[… – de adăugat]", EmptyWorkSlot) is not rendered and
+//                       the sections lay out without it.
+// SHOW_DRAFTS = true  → preview: drafts appear with their badge and `noindex`, empty frames show where a real photo goes.
+//
+// The value comes from the build: an explicit SHOW_DRAFTS=true|false wins; otherwise Cloudflare Pages previews
+// (CF_PAGES_BRANCH other than the production branch `main`) show drafts, and production and local builds do not.
+const env: Record<string, string | undefined> = typeof process !== 'undefined' ? process.env : {};
+const explicit = env.SHOW_DRAFTS;
+export const SHOW_DRAFTS: boolean =
+  explicit !== undefined ? explicit === 'true' : Boolean(env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== 'main');
+
+/** Labelled empty frames ("[Portret Laurențiu – de adăugat]") follow the same switch: never shown in production. */
+export const SHOW_PLACEHOLDERS: boolean = SHOW_DRAFTS;
 
 export type PublishStatus = 'publicat' | 'ciorna';
 

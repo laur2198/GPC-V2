@@ -8,6 +8,7 @@ import WorkImage from '../../components/work/WorkImage.astro';
 import { disciplines } from '../../data/disciplines';
 import { fill } from '../../data/figures';
 import { serviceHref, services } from '../../data/services';
+import { SHOW_PLACEHOLDERS } from '../../data/publishing';
 import { getShot } from '../../data/work';
 import { i18n } from '../../i18n/astro';
 import { localize, paths } from '../../paths';
@@ -18,7 +19,9 @@ const copy = m.pages.home.contents;
 const [visits, budget] = m.content.pilot.metrics;
 const lines = disciplines.map((d) => {
   const first = services.find((s) => s.id === d.services[0]);
-  return { d, text: copy.items[d.id], href: localize(lang, first ? serviceHref(first) : paths.services) };
+  // A line whose proof is a placeholder has no proof in production: its text takes the free columns.
+  const hasProof = d.proof.kind !== 'slot' || SHOW_PLACEHOLDERS;
+  return { d, hasProof, text: copy.items[d.id], href: localize(lang, first ? serviceHref(first) : paths.services) };
 });
 ---
 <Section tone="paper" space="sm" labelledBy="contents-title" folio={{ n: 3, label: copy.folio }}>
@@ -26,16 +29,16 @@ const lines = disciplines.map((d) => {
     <ArrowLink slot="action" href={localize(lang, paths.services)} tone="ink">{copy.seeService}</ArrowLink>
   </SectionHeader>
   <ol aria-label={copy.listLabel} class="border-t border-ink">
-    {lines.map(({ d, text, href }, i) => (
+    {lines.map(({ d, hasProof, text, href }, i) => (
       <li class="reveal group relative grid items-center gap-x-6 gap-y-4 border-b border-line py-6 md:grid-cols-12 md:py-7" style={`--reveal-delay: ${i * 70}ms`}>
         <p aria-hidden="true" class="font-display text-[3rem] font-medium leading-none tabular-nums text-terracotta md:col-span-2 md:text-[4rem]">{String(i + 1).padStart(2, '0')}</p>
-        <div class="md:col-span-5">
+        <div class={hasProof ? 'md:col-span-5' : 'md:col-span-9'}>
           <h3 class="text-balance font-display text-[1.75rem] font-medium leading-[1.1] md:text-[2.125rem]">
             <a href={href} class="decoration-terracotta decoration-[0.06em] underline-offset-[0.16em] after:absolute after:inset-0 after:content-[''] group-hover:underline">{text.title}</a>
           </h3>
           <p class="mt-2 text-lg leading-[1.5] text-muted">{text.text}</p>
         </div>
-        <div class="md:col-span-4 md:col-start-9">
+        {hasProof && <div class="md:col-span-4 md:col-start-9">
           {d.proof.kind === 'pilot' && (
             <div class="flex items-baseline gap-4 bg-sand px-5 py-4">
               <span class="font-display text-[3.5rem] font-medium leading-none tabular-nums text-terracotta">{visits.value}</span>
@@ -51,7 +54,7 @@ const lines = disciplines.map((d) => {
             );
           })()}
           {d.proof.kind === 'slot' && <EmptyWorkSlot label={copy.slots[d.proof.slot].label} note={copy.slots[d.proof.slot].note} class="h-28 md:h-32" />}
-        </div>
+        </div>}
       </li>
     ))}
   </ol>

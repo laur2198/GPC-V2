@@ -2,6 +2,7 @@
 import Button from '../../components/ui/Button.astro';
 import Folio from '../../components/ui/Folio.astro';
 import EmptyWorkSlot from '../../components/work/EmptyWorkSlot.astro';
+import { SHOW_PLACEHOLDERS } from '../../data/publishing';
 import { site } from '../../data/site';
 import { i18n } from '../../i18n/astro';
 // ESTABLISH (airy). "Omul la vedere": the portrait frame bleeds to the left edge (images bleed, text does not), the name in
@@ -13,9 +14,10 @@ const locale = { ro: 'ro-RO', en: 'en-GB', it: 'it-IT' }[lang];
 ---
 <section aria-labelledby="portrait-title" class="relative bg-sand">
   <Folio n={2} label={copy.folio} class="top-14" />
-  <div class="mx-auto grid max-w-[2000px] lg:grid-cols-12 lg:items-stretch lg:gap-x-6">
-    <EmptyWorkSlot label={copy.portraitSlot} note={copy.portraitNote} class="aspect-[4/3] border-x-0 border-t-0 lg:col-span-5 lg:aspect-auto lg:min-h-[32rem] lg:border-y-0 lg:border-l-0" />
-    <div class="px-5 py-10 sm:px-8 md:px-14 md:py-14 lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col lg:justify-center lg:px-0 lg:py-16 lg:pr-[6%]">
+  {/* Without the portrait (production, until the real photos exist) the text sits in the normal gutter, 8 columns. */}
+  <div class:list={SHOW_PLACEHOLDERS ? 'mx-auto grid max-w-[2000px] lg:grid-cols-12 lg:items-stretch lg:gap-x-6' : 'container-site grid lg:grid-cols-12 lg:gap-x-6'}>
+    {SHOW_PLACEHOLDERS && <EmptyWorkSlot label={copy.portraitSlot} note={copy.portraitNote} class="aspect-[4/3] border-x-0 border-t-0 lg:col-span-5 lg:aspect-auto lg:min-h-[32rem] lg:border-y-0 lg:border-l-0" />}
+    <div class:list={SHOW_PLACEHOLDERS ? 'px-5 py-10 sm:px-8 md:px-14 md:py-14 lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col lg:justify-center lg:px-0 lg:py-16 lg:pr-[6%]' : 'py-12 md:py-16 lg:col-span-9'}>
       <p class="kicker">{copy.kicker}</p>
       <h2 id="portrait-title" class="type-h2 mt-3 !text-[clamp(2.5rem,1.6rem+3vw,4rem)]">{copy.name}</h2>
       <p class="mt-5 max-w-[22ch] font-display text-[1.75rem] font-medium italic leading-[1.22] md:text-[2.25rem]">„{copy.quote}”</p>
@@ -25,7 +27,7 @@ const locale = { ro: 'ro-RO', en: 'en-GB', it: 'it-IT' }[lang];
           {copy.place}<span data-local-time-wrap hidden> · <time data-local-time data-tz={site.timeZone} data-locale={locale} class="tabular-nums"></time> {copy.timeLabel}</span>
         </p>
       </div>
-      <EmptyWorkSlot label={copy.workSlot} note={copy.workNote} class="mt-8 h-32 md:h-40" />
+      {SHOW_PLACEHOLDERS && <EmptyWorkSlot label={copy.workSlot} note={copy.workNote} class="mt-8 h-32 md:h-40" />}
     </div>
   </div>
 </section>

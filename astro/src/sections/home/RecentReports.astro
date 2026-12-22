@@ -8,6 +8,7 @@ import EmptyWorkSlot from '../../components/work/EmptyWorkSlot.astro';
 import WorkImage from '../../components/work/WorkImage.astro';
 import { fill, formatNumber, speedFigure } from '../../data/figures';
 import { getPost } from '../../data/posts';
+import { SHOW_PLACEHOLDERS } from '../../data/publishing';
 import { getShot } from '../../data/work';
 import { i18n } from '../../i18n/astro';
 import { localize, paths } from '../../paths';
@@ -46,12 +47,12 @@ const calc = copy.items.stoneCalculator;
     <div class="grid content-start gap-10 lg:col-span-4 lg:col-start-9">
       <div role="listitem" class="reveal" style="--reveal-delay: 90ms">
         <ReportCard href={localize(lang, getPost('pilotMeta').to)} rubric={pilot.rubric} title={fill(pilot.title, { visits: visits.value, budget: budget.value })} meta={pilot.meta}>
-          <EmptyWorkSlot label={pilot.slot} class="aspect-[16/9]" />
+          {SHOW_PLACEHOLDERS && <EmptyWorkSlot label={pilot.slot} class="aspect-[16/9]" />}
         </ReportCard>
       </div>
       <div role="listitem" class="reveal" style="--reveal-delay: 160ms">
         <ReportCard href={localize(lang, getPost('stoneCalculator').to)} rubric={calc.rubric} title={calc.title} meta={calc.meta}>
-          <EmptyWorkSlot label={calc.slot} class="aspect-[16/9]" />
+          {SHOW_PLACEHOLDERS && <EmptyWorkSlot label={calc.slot} class="aspect-[16/9]" />}
         </ReportCard>
       </div>
     </div>

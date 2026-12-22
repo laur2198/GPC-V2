@@ -19,14 +19,21 @@ interface Props {
 }
 const { href, rubric, title, meta, figure, figureLabel, draft, size = 'compact', headingLevel = 'h3', linkLabel, class: className = '' } = Astro.props;
 const Heading = headingLevel;
+// Without media (a placeholder hidden in production) the card opens on an ink rule instead of a picture.
+const media = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
+const hasMedia = media !== '';
 const lead = size === 'lead';
 ---
 <article data-testid="report-card" class:list={['group relative flex h-full flex-col text-ink', className]}>
-  <div class="relative">
-    <slot />
-    {draft && <DraftBadge kind={draft} class="absolute left-3 top-3 z-10 max-w-[calc(100%-1.5rem)]" />}
-  </div>
-  <p class="kicker mt-5">{rubric}</p>
+  {hasMedia ? (
+    <div class="relative">
+      <Fragment set:html={media} />
+      {draft && <DraftBadge kind={draft} class="absolute left-3 top-3 z-10 max-w-[calc(100%-1.5rem)]" />}
+    </div>
+  ) : (
+    <div class="border-t border-ink">{draft && <DraftBadge kind={draft} class="mt-4" />}</div>
+  )}
+  <p class:list={['kicker', hasMedia ? 'mt-5' : 'mt-4']}>{rubric}</p>
   <div class:list={['mt-2 flex items-start justify-between gap-5', lead && 'md:gap-8']}>
     <Heading class:list={['text-balance font-display font-medium leading-[1.08]', lead ? 'text-[2rem] md:text-[3rem]' : 'text-[1.625rem] md:text-[1.875rem]']}>
       <a href={href} class="decoration-terracotta decoration-[0.06em] underline-offset-[0.16em] after:absolute after:inset-0 after:content-[''] group-hover:underline">{title}</a>

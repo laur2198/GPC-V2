@@ -9,7 +9,7 @@ export const pricing = {
   folio: 'Abonamente',
   hero: {
     eyebrow: 'Abonamente · Prețuri',
-    lead: 'Firma nu e plătitoare de TVA, deci prețurile sunt finale. Încep cu un audit de {audit}, pe care îl scad din prima factură de abonament.',
+    lead: 'Nu suntem plătitori de TVA, deci prețurile afișate sunt finale. Încep cu un audit de {audit}, pe care îl scad din prima factură de abonament.',
   },
   plans: {
     eyebrow: 'Cele cinci prețuri',
@@ -38,7 +38,7 @@ export const pricing = {
       { label: 'Campanii Meta Ads (Facebook, Instagram)', social: false, socialAds: true },
       { label: 'Optimizare săptămânală a reclamelor', social: false, socialAds: true },
     ],
-    footnote: 'Bugetul de reclame nu este inclus și se plătește direct către Meta.',
+    footnote: 'Bugetul de reclame nu este inclus și se plătește direct către Meta sau Google.',
   },
   faq: {
     eyebrow: 'Întrebări despre prețuri',
@@ -50,7 +50,7 @@ export const pricing = {
       },
       {
         q: 'Bugetul de reclame e inclus în abonament?',
-        a: 'Nu. Bugetul de reclame se plătește direct către Meta, din contul tău. Abonamentul acoperă munca de strategie, creație și optimizare.',
+        a: 'Nu. Bugetul de reclame se plătește direct către Meta sau Google, din contul tău. Abonamentul acoperă munca de strategie, creație și optimizare.',
       },
       {
         q: 'Ce se întâmplă cu cei {audit} pe audit?',
@@ -62,7 +62,7 @@ export const pricing = {
       },
       {
         q: 'Prețurile includ TVA?',
-        a: 'Firma nu este plătitoare de TVA, deci la prețurile afișate nu se adaugă TVA.',
+        a: 'Nu suntem plătitori de TVA, deci prețurile afișate sunt finale.',
       },
       {
         q: 'Trebuie să plătesc mentenanță lunară pentru site?',

@@ -1,32 +1,8 @@
-import ro from '../i18n/legacy/ro.json';
-import en from '../i18n/legacy/en.json';
-import it from '../i18n/legacy/it.json';
-
+// URL helpers for the three languages (RO unprefixed, EN under /en/, IT under /it/). The texts live in src/i18n.
 export type Locale = 'ro' | 'en' | 'it';
 
 export const defaultLocale: Locale = 'ro';
 export const locales: Locale[] = ['ro', 'en', 'it'];
-
-export const localeLabels: Record<Locale, string> = {
-  ro: 'RO',
-  en: 'EN',
-  it: 'IT',
-};
-
-const dictionaries = { ro, en, it } as const;
-
-export type Dictionary = typeof ro;
-
-export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale] ?? dictionaries[defaultLocale];
-}
-
-export function getLocaleFromUrl(url: URL | string): Locale {
-  const pathname = typeof url === 'string' ? url : url.pathname;
-  const segment = pathname.split('/').filter(Boolean)[0];
-  if (segment === 'en' || segment === 'it') return segment;
-  return defaultLocale;
-}
 
 export function stripLocaleFromPath(pathname: string): string {
   const parts = pathname.split('/').filter(Boolean);
@@ -54,18 +30,4 @@ export function localizedPath(locale: Locale, path: string): string {
 export function switchLocalePath(currentUrl: URL, target: Locale): string {
   const base = stripLocaleFromPath(currentUrl.pathname);
   return localizedPath(target, base === '/' ? '/' : base);
-}
-
-export function t<T = unknown>(locale: Locale, key: string): T {
-  const dict = getDictionary(locale) as unknown as Record<string, unknown>;
-  const parts = key.split('.');
-  let cur: unknown = dict;
-  for (const p of parts) {
-    if (cur && typeof cur === 'object' && p in (cur as Record<string, unknown>)) {
-      cur = (cur as Record<string, unknown>)[p];
-    } else {
-      return key as unknown as T;
-    }
-  }
-  return cur as T;
 }

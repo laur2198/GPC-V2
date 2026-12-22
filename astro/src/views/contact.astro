@@ -1,0 +1,124 @@
+---
+// Contact ("Corespondență", /contact/): cream hero (the action is the H1) → sand booking block #programare (main action;
+// the Cal.com frame is a preview-only placeholder until the link exists, WhatsApp is the working path) → cream short form
+// (Formspree) → sand direct contacts, which close the page (no global closing band on /contact/).
+import { CalendarDays } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ArrowLink from '../components/ui/ArrowLink.astro';
+import Button from '../components/ui/Button.astro';
+import CheckList from '../components/ui/CheckList.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Section from '../components/ui/Section.astro';
+import ContactForm from '../sections/contact/ContactForm.astro';
+import { SHOW_PLACEHOLDERS } from '../data/publishing';
+import { site } from '../data/site';
+import { i18n } from '../i18n/astro';
+import { localize, paths } from '../paths';
+
+const { lang, t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.contact;
+const cells = Array.from({ length: 35 }, (_, i) => (i >= 2 && i < 32 ? i - 1 : null));
+const linkClass = 'font-semibold text-ink underline decoration-terracotta decoration-[0.07em] underline-offset-[0.22em] transition-[text-decoration-thickness] hover:decoration-[0.14em]';
+const contactSchema = { '@context': 'https://schema.org', '@type': 'ContactPage', name: copy.title, url: new URL(localize(lang, paths.contact), 'https://greenpheonixconcept.com').toString() };
+---
+
+<BaseLayout title={copy.meta.title} description={copy.meta.description} locale={lang} breadcrumbs={[{ name: t('nav.contact'), href: localize(lang, paths.contact) }]} jsonLd={[contactSchema]}>
+  <PageHero breadcrumbs={[{ label: t('nav.contact') }]} eyebrow={copy.hero.eyebrow} title={copy.title} folio={{ n: 1, label: copy.folio }}>
+    <Fragment slot="lead">{copy.hero.lead}</Fragment>
+    <Fragment slot="actions">
+      <Button href="#programare">{copy.hero.primary}</Button>
+      <Button href="#mesaj" variant="outline" arrow={false}>{copy.hero.secondary}</Button>
+    </Fragment>
+    <div slot="aside">
+      <p class="kicker mb-3">{copy.hero.trustLabel}</p>
+      <div class="border-t-[3px] border-ink pt-5"><CheckList items={copy.hero.trust} /></div>
+    </div>
+  </PageHero>
+
+  <Section tone="sand" id="programare" labelledBy="contact-booking-title" folio={{ n: 2, label: copy.booking.folio }} class="scroll-mt-20">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-6">
+      <div class="reveal lg:col-span-4">
+        <Eyebrow class="mb-3">{copy.booking.eyebrow}</Eyebrow>
+        <h2 id="contact-booking-title" class="type-h2 max-w-[12ch]">{copy.booking.title}</h2>
+        <h3 class="kicker mb-4 mt-10">{copy.booking.pointsLabel}</h3>
+        <CheckList items={copy.booking.points} />
+      </div>
+      <section aria-label={copy.booking.frameLabel} class="reveal relative overflow-hidden rounded-[2px] border border-ink bg-paper lg:col-span-7 lg:col-start-6" style="--reveal-delay: 120ms">
+        <header class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b-[3px] border-ink px-6 py-5 md:px-8">
+          <span aria-hidden="true" class="grid h-11 w-11 place-items-center rounded-[2px] border border-ink bg-sand"><CalendarDays class="h-5 w-5" stroke-width={2} /></span>
+          <div>
+            <p class="font-display text-[1.625rem] font-medium leading-tight">{copy.booking.frameTitle}</p>
+            <p class="source">{copy.booking.frameMeta}</p>
+          </div>
+        </header>
+        {SHOW_PLACEHOLDERS ? (
+          <div class="relative px-6 py-8 md:px-8 md:py-10">
+            <div aria-hidden="true" class="hidden select-none opacity-35 sm:block">
+              <div class="grid grid-cols-7 gap-1.5 text-center font-mono text-sm font-medium text-muted">{copy.booking.weekdays.map((day) => <span class="py-1">{day}</span>)}</div>
+              <div class="mt-2 grid grid-cols-7 gap-1.5 text-center text-base tabular-nums">{cells.map((day) => <span class:list={['grid aspect-square place-items-center', day && 'rounded-[2px] border border-line']}>{day ?? ''}</span>)}</div>
+            </div>
+            <div class="grid place-items-center sm:absolute sm:inset-0 sm:p-6">
+              <div class="max-w-[30rem] rounded-[2px] border border-ink bg-sand p-6 text-center md:p-8">
+                <p class="font-mono text-base font-medium leading-snug">{copy.booking.placeholderTitle}</p>
+                <p class="mx-auto mt-3 max-w-[40ch] text-lg leading-[1.55]">{copy.booking.placeholderText}</p>
+                <div class="mt-6 flex justify-center"><Button href={site.whatsappHref} arrow={false}>{copy.booking.placeholderCta}</Button></div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Production, until the Cal.com link exists (TODO: Cal.com in paths.ts): the working path, no placeholder. */
+          <div class="flex flex-col items-start gap-5 px-6 py-8 md:px-8 md:py-10">
+            <a href={site.phoneHref} class="type-figure text-[clamp(2.25rem,1.5rem+3vw,3.25rem)] leading-none tabular-nums text-ink underline decoration-terracotta decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.08em]">{site.phoneDisplay}</a>
+            <Button href={site.whatsappHref} arrow={false}>{copy.booking.placeholderCta}</Button>
+          </div>
+        )}
+      </section>
+    </div>
+  </Section>
+
+  <Section tone="paper" id="mesaj" labelledBy="contact-form-title" folio={{ n: 3, label: copy.form.folio }} class="scroll-mt-20">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-6">
+      <div class="reveal lg:col-span-4">
+        <div class="lg:sticky lg:top-32">
+          <Eyebrow class="mb-3">{copy.form.eyebrow}</Eyebrow>
+          <h2 id="contact-form-title" class="type-h2 max-w-[10ch]">{copy.form.title}</h2>
+          <p class="type-lead mt-5 text-muted">{copy.form.intro}</p>
+          <p class="source mt-6">{copy.form.requiredNote}</p>
+        </div>
+      </div>
+      <div class="reveal lg:col-span-7 lg:col-start-6"><ContactForm /></div>
+    </div>
+  </Section>
+
+  <Section tone="sand" labelledBy="contact-direct-title" folio={{ n: 4, label: copy.direct.folio }}>
+    <div class="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+      <div class="reveal lg:col-span-5">
+        <p class="kicker">{copy.direct.eyebrow}</p>
+        <h2 id="contact-direct-title" class="type-h2 mt-3 max-w-[12ch]">{copy.direct.title}</h2>
+        <p class="type-lead mt-5">{copy.direct.lead}</p>
+        <a href={site.phoneHref} class="type-figure mt-8 block w-fit text-[clamp(2.25rem,1.5rem+3.6vw,3.75rem)] leading-none tabular-nums text-ink underline decoration-terracotta decoration-[0.05em] underline-offset-[0.14em] hover:decoration-[0.08em]">{site.phoneDisplay}</a>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Button href={site.whatsappHref} arrow={false}>{copy.direct.whatsappButton}</Button>
+          <ArrowLink href="#programare" tone="ink">{copy.direct.bookAgain}</ArrowLink>
+        </div>
+      </div>
+      <div class="reveal lg:col-span-6 lg:col-start-7" style="--reveal-delay: 90ms">
+        <dl aria-label={copy.direct.listLabel} class="border-t-[3px] border-ink">
+          {[
+            { label: copy.direct.whatsappLabel, html: `<a href="${site.whatsappHref}" target="_blank" rel="noopener noreferrer" class="${linkClass}">${copy.direct.whatsappText}</a>` },
+            { label: copy.direct.emailLabel, html: `<a href="${site.emailHref}" class="${linkClass} break-all">${site.email}</a>` },
+            { label: copy.direct.hoursLabel, html: `<span class="tabular-nums">${t('footer.hours')}</span>` },
+            { label: copy.direct.locationLabel, html: t('footer.location') },
+          ].map((row) => (
+            <div class="grid items-baseline gap-x-6 gap-y-1 border-b border-ink/25 py-4 sm:grid-cols-[8rem_1fr]">
+              <dt class="kicker">{row.label}</dt>
+              <dd class="text-lg leading-snug" set:html={row.html} />
+            </div>
+          ))}
+        </dl>
+        <p class="source mt-4">{copy.direct.responseNote}</p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

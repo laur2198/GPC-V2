@@ -1,5 +1,5 @@
 ---
-title: "Academia Kokoro Brașov — Rebrand e crescita organica"
+title: "Academia Kokoro Brașov — Rebrand e presenza online"
 language: "it"
 client: "Kokoro Ju Jitsu Academy"
 industry: "Arti marziali / sport per bambini"
@@ -10,23 +10,6 @@ status: "In corso"
 draft: false
 featured: true
 order: 2
-heroMetric:
-  value: "+595%"
-  label: "Crescita impressions Instagram"
-  context: "In 90 giorni, puro organico — senza Meta Ads"
-secondaryMetrics:
-  - value: "+295%"
-    label: "Crescita reach Instagram"
-    context: "9.400 persone uniche"
-  - value: "+536%"
-    label: "Crescita followers IG"
-    context: "70 followers netti, organici"
-  - value: "+85%"
-    label: "Crescita engagement Facebook"
-    context: "Qualità del contenuto, non volume"
-  - value: "47,8%"
-    label: "Pubblico da Brașov"
-    context: "Targeting iper-locale validato"
 services:
   - "Rebrand visivo (Club Sportivo → Accademia)"
   - "Nuova identità visiva (logo, palette, font)"
@@ -35,10 +18,6 @@ services:
   - "Content strategy e produzione"
   - "Campagna giveaway"
   - "14-day enrollment planner"
-testimonial:
-  quote: "Serietà, professionalità, impegno. Li consiglio con piacere."
-  author: "Lucian Florin Bogluț"
-  role: "Fondatore, Kokoro Ju Jitsu Academy · recensione Google, tradotta dal rumeno"
 images:
   hero: "/case-studies/kokoro/adi-portrait.png"
   siteDesktop: "/case-studies/kokoro/site-desktop.webp"
@@ -102,8 +81,7 @@ Nuova identità visiva: palette **dark Japanese aesthetic** (nero, bianco, rosso
 
 Tema WordPress sviluppato da zero per l'estetica dell'accademia:
 - **Nuove pagine specifiche**: `/campioni/` (palmarès), `/orario/` (suddiviso per età), `/iscrizione/` (form ottimizzato per la conversione), `/galleria/` (proof sociale visivo)
-- **Mobile-first** — oltre l'80% del traffico di kokoro.ro arriva da telefono
-- **Performance**: Lighthouse 95+, caricamento sotto i 2 secondi
+- **Mobile-first** — pensato prima di tutto per il telefono
 
 ### Content strategy: 14-day enrollment planner
 
@@ -112,47 +90,13 @@ Calendario editoriale strutturato su un ciclo di 14 giorni, alternando:
 - **Community content**: bambini in allenamento, momenti reali dell'accademia
 - **Conversion content**: offerte di iscrizione, sessioni demo, giveaway
 
-## Risultati organici — 90 giorni, ZERO budget Meta Ads
-
-Tutti i numeri riportati di seguito sono **organici**. Non abbiamo lanciato campagne a pagamento su Kokoro. Questo è un caso di studio su una solida fondazione organica, non sull'amplificazione tramite annunci.
-
-### Instagram (2 mar — 30 mag 2026)
-
-| Metrica | Prima | Dopo 90 giorni | Crescita |
-|---|---|---|---|
-| Impressions | base | 62.300 | **+595%** |
-| Reach | base | 9.400 | **+295%** |
-| Profile visits | base | 969 | **+592%** |
-| Net followers | base | +70 | **+536%** |
-
-**Top performing reel**: con protagonista Adi Bogluț — 4.032 reach individuale (crosspost organico, senza promozione).
-
-### Facebook (1 apr — 30 mag 2026)
-
-| Metrica | Marzo (baseline) | Apr-Mag | Crescita |
-|---|---|---|---|
-| Page reach | 29.700 | 28.900 | -2,7% |
-| Page impressions | 92.500 | 123.400 | +33% |
-| **Engagement totale** | **1.900** | **4.300** | **+126%** |
-| Net followers | base | +86 | +25% |
-
-**Insight chiave**: il reach di Facebook è rimasto relativamente costante, ma l'engagement è raddoppiato. Significa che il contenuto diventa nettamente migliore per impression — esattamente ciò che volevamo come strategia.
-
-### Pubblico — validazione del targeting iper-locale
-
-- **Brașov**: 47,8% del pubblico
-- **Romania**: 91,6% del pubblico
-- **Il resto**: diaspora romena (soprattutto Italia, UK)
-
-Per un'accademia locale, questo è l'ideale. Le risorse organiche non si disperdono su geografie dove non possiamo offrire il servizio.
-
 ## Perché conta
 
 La storia di Kokoro dimostra un principio fondamentale: **prima di lanciare gli annunci, serve una solida fondazione organica**.
 
-Un annuncio a pagamento gettato sopra un profilo social incoerente e un sito scadente = soldi sprecati. Una fondazione organica che già funziona, amplificata tramite ads, scala in modo esponenziale.
+Un annuncio a pagamento gettato sopra un profilo social incoerente e un sito scadente = soldi sprecati.
 
-Per Kokoro siamo alla fine della fase di fondazione. La fase successiva — amplificazione tramite Meta Ads — costruirà sopra risultati organici già validati, non sopra delle promesse.
+Per Kokoro siamo alla fine della fase di fondazione. La fase successiva — amplificazione tramite Meta Ads — costruirà sopra questa fondazione, non sopra delle promesse.
 
 ## Cosa succede ora
 

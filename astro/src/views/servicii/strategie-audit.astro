@@ -1,0 +1,31 @@
+---
+// /servicii/strategie-audit/ — one of the five service pages kept from the live site, on the Revista system (sections/services/ServiceDetail.astro).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../sections/services/ServiceDetail.astro';
+import { i18n } from '../../i18n/astro';
+import { serviceDetailsFor } from '../../i18n/byLang';
+import { localize, paths } from '../../paths';
+
+const { lang, t, m } = i18n(Astro.currentLocale);
+const s = serviceDetailsFor(lang).strategyAudit;
+const name = m.content.services.strategy.title;
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  serviceType: name,
+  description: s.meta.description,
+  provider: { '@id': 'https://greenpheonixconcept.com/#organization' },
+  areaServed: { '@type': 'Country', name: 'Romania' },
+};
+---
+
+<BaseLayout
+  title={s.meta.title}
+  description={s.meta.description}
+  locale={lang}
+  breadcrumbs={[{ name: t('nav.services'), href: localize(lang, paths.services) }, { name, href: Astro.url.pathname }]}
+  jsonLd={[serviceSchema]}
+>
+  <ServiceDetail detail="strategyAudit" serviceId="strategy" folio={s.eyebrow.split(' · ')[0]} />
+</BaseLayout>

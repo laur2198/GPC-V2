@@ -49,7 +49,7 @@ On ioana-balan.ro, the questions about price, areas, deposit and contract get di
 
 ## Public pricing is part of the local strategy
 
-The competitor analysis showed that only about 37% of Romanian wedding bands display their prices. For a premium service, that is an opportunity. A customer who sees the price and what it includes gets in touch already qualified. People looking for something cheap stop taking up everyone's time.
+The competitor analysis showed that few Romanian wedding bands display their prices. For a premium service, that is an opportunity. A customer who sees the price and what it includes gets in touch already qualified. People looking for something cheap stop taking up everyone's time.
 
 Area pages and the packages page work together: the area says "we can come to you, and here is what travel costs", the package says "this is what you get". The customer reaches WhatsApp with all the information they need.
 

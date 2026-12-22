@@ -8,6 +8,7 @@ import type { CollectionEntry } from 'astro:content';
 import type { Messages } from '../i18n/ro';
 import type { Lang } from '../i18n/types';
 import { blogPostPath, postSlugs } from '../paths';
+import { ARTICLE_SLUGS } from '../utils/article-routes.mjs';
 import { archivePosts, posts, type BlogCategory, type Post } from './posts';
 import { isShown, type PublishStatus } from './publishing';
 
@@ -48,11 +49,15 @@ function teaserFor(m: Messages, slug: string): { title: string; excerpt: string;
 }
 
 export function blogEntries(m: Messages, md: CollectionEntry<'blog'>[], lang: Lang = 'ro'): BlogEntry[] {
+  // EN / IT: only the published Ribalta articles that have a version in that language (utils/article-routes.mjs);
+  // drafts exist in Romanian only, whatever SHOW_DRAFTS says.
+  const slugIn = (p: Post) => (lang === 'ro' ? p.slug : (ARTICLE_SLUGS as Record<string, Partial<Record<Lang, string>>>)[p.id]?.[lang]);
+  const shownIn = (status: PublishStatus) => (lang === 'ro' ? isShown(status) : status === 'publicat');
   const ribalta: BlogEntry[] = posts
-    .filter((p) => p.slug && isShown(p.status))
+    .filter((p) => p.slug && slugIn(p) && shownIn(p.status))
     .map((p) => ({
-      slug: p.slug!,
-      href: p.to,
+      slug: slugIn(p)!,
+      href: blogPostPath(slugIn(p)!),
       title: m.content.posts[p.id].title,
       excerpt: m.content.posts[p.id].excerpt,
       category: p.category,
@@ -64,9 +69,9 @@ export function blogEntries(m: Messages, md: CollectionEntry<'blog'>[], lang: La
     }));
   const taken = new Set(ribalta.map((e) => e.slug));
   const legacy: BlogEntry[] = md
-    .filter((e) => e.data.language === lang && !taken.has(e.slug) && isShown(e.data.draft ? 'ciorna' : 'publicat'))
+    .filter((e) => e.data.language === lang && !taken.has(e.slug) && shownIn(e.data.draft ? 'ciorna' : 'publicat'))
     .map((e) => {
-      const teaser = teaserFor(m, e.slug);
+      const teaser = lang === 'ro' ? teaserFor(m, e.slug) : undefined;
       return {
         slug: e.slug,
         href: blogPostPath(e.slug),

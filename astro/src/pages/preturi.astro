@@ -1,40 +1,6 @@
 ---
-// Prețuri ("Abonamente", /preturi/): cream hero (the monthly price in the title, the VAT and audit note beside it) → the
-// five prices as a ruled numbered list + the "custom packages" band on sand → comparison of the two monthly plans → FAQ →
-// the global closing band. Every price comes from content.plans (the one source).
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import CompareTable from '../sections/pricing/CompareTable.astro';
-import PlanGrid from '../sections/pricing/PlanGrid.astro';
-import PricingFaq from '../sections/pricing/PricingFaq.astro';
-import { fill } from '../data/figures';
-import { i18n } from '../i18n/astro';
-import { localize, paths } from '../paths';
-
-const { lang, t, m } = i18n(Astro.currentLocale);
-const plans = m.content.plans;
-const copy = m.pages.pricing;
-const amounts = {
-  social: plans.social.amount,
-  socialAds: plans.socialAds.amount,
-  website: plans.website.amount,
-  shop: plans.shop.amount,
-  audit: plans.audit.amount,
-};
-const faq = copy.faq.items.map((item) => ({ q: fill(item.q, amounts), a: fill(item.a, amounts) }));
+// Route (RO). The page itself is src/views/preturi.astro: one view for RO, EN and IT (language from the URL).
+import View from '../views/preturi.astro';
 ---
 
-<BaseLayout
-  title={fill(copy.meta.title, amounts)}
-  description={fill(copy.meta.description, amounts)}
-  locale="ro"
-  breadcrumbs={[{ name: t('nav.pricing'), href: localize(lang, paths.pricing) }]}
-  faqSchema={faq.map((f) => ({ question: f.q, answer: f.a }))}
->
-  <PageHero eyebrow={copy.hero.eyebrow} title={fill(copy.title, { amount: plans.social.amount })} folio={{ n: 8, label: copy.folio }}>
-    <p slot="aside" class="text-pretty text-lg leading-[1.6] text-muted md:text-xl">{fill(copy.hero.lead, { audit: plans.audit.amount })}</p>
-  </PageHero>
-  <PlanGrid />
-  <CompareTable />
-  <PricingFaq items={faq} />
-</BaseLayout>
+<View />

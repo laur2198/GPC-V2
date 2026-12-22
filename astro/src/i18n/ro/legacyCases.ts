@@ -14,4 +14,6 @@ export const legacyCases = {
     location: 'București',
     result: '20 de pagini de zonă, una pe județ',
   },
-} as const;
+};
+
+export type LegacyCases = typeof legacyCases;

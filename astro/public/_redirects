@@ -1,5 +1,5 @@
 # ============================================================
-# Green Phoenix — Cloudflare Pages redirects
+# Ribalta Studio — Cloudflare Pages redirects
 # Ported from legacy .htaccess + astro.config.mjs redirects.
 # Canonical form is directory-style (trailing slash).
 # Chains collapsed: each source points directly to its final URL.

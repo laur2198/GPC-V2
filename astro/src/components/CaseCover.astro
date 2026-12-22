@@ -9,8 +9,8 @@ import WorkImage from './work/WorkImage.astro';
 // when it has none, its first key figure big on sand. No invented picture, no stock, no AI image.
 interface Props { study: CaseStudy; class?: string; imgClass?: string }
 const { study, class: className = '', imgClass = '' } = Astro.props;
-const { m } = i18n(Astro.currentLocale);
-const text = caseText(m, study);
+const { lang, m } = i18n(Astro.currentLocale);
+const text = caseText(m, study, lang);
 const shot = shotsFor(study.id).find((s) => s.kind === 'desktop');
 const figure = text.metrics[0];
 // No real screenshot and no sourced figure: nothing to show (never an invented picture).

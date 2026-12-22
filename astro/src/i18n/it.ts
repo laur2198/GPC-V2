@@ -1,93 +1,38 @@
 import type { PartialMessages } from './types';
+import { common } from './it/common';
+import { content } from './it/content';
+import { articles } from './it/articles';
+import { about } from './it/pages/about';
+import { blog } from './it/pages/blog';
+import { blogPost } from './it/pages/blogPost';
+import { caseStudy } from './it/pages/caseStudy';
+import { contact } from './it/pages/contact';
+import { home } from './it/pages/home';
+import { metaAds } from './it/pages/metaAds';
+import { notFound } from './it/pages/notFound';
+import { portfolio } from './it/pages/portfolio';
+import { pricing } from './it/pages/pricing';
+import { process } from './it/pages/process';
+import { services } from './it/pages/services';
 
-// Italiano. Fase 2: solo la cornice comune (header, menu, footer, banda di prenotazione, banner cookie, etichette).
-// I testi delle pagine arrivano nella fase 4; fino ad allora una chiave mancante ricade sul rumeno.
+// IT, laid over Romanian (i18n/translate.ts): a key missing here falls back to RO. Drafts (BLAZ, Soul Reset, the
+// "Scor 100" article) and the Romanian Facebook Ads article body stay Romanian only and are never shown in IT.
 export const it: PartialMessages = {
-  meta: { siteName: 'Ribalta Studio' },
-  nav: {
-    home: 'Home',
-    services: 'Servizi',
-    pricing: 'Prezzi',
-    portfolio: 'Risultati',
-    blog: 'Blog',
-    about: 'Chi sono',
-    contact: 'Contatti',
-    process: 'Il processo',
+  ...common,
+  content,
+  pages: {
+    home,
+    services,
+    serviceMetaAds: metaAds,
+    pricing,
+    portfolio,
+    caseStudy,
+    blog,
+    blogPost,
+    articles,
+    about,
+    process,
+    contact,
+    notFound,
   },
-  header: {
-    cta: 'Prenota una call',
-    mainNavLabel: 'Navigazione principale',
-    languageLabel: 'Lingua del sito',
-    openMenu: 'Apri il menu',
-    closeMenu: 'Chiudi il menu',
-    menuTitle: 'Menu',
-    skipToContent: 'Vai al contenuto',
-  },
-  languages: { ro: 'Română', en: 'English', it: 'Italiano' },
-  footer: {
-    tagline: 'Studio di marketing e web di Brașov. Lavori direttamente con me, in rumeno, italiano o inglese.',
-    menuTitle: 'Menu',
-    legalTitle: 'Note legali',
-    contactTitle: 'Contatti',
-    legalNavLabel: 'Informazioni legali',
-    privacy: 'Informativa privacy',
-    cookies: 'Politica sui cookie',
-    terms: 'Termini e condizioni',
-    cookieSettings: 'Impostazioni cookie',
-    phoneLabel: 'Telefono',
-    whatsapp: 'Scrivi su WhatsApp',
-    location: 'Brașov, Romania',
-    hours: 'Lunedì–venerdì, 09:00–18:00',
-    company: 'Ribalta Studio è un marchio di Green Pheonix Concept SRL · CUI 45667331',
-    rights: 'Tutti i diritti riservati.',
-  },
-  booking: {
-    eyebrow: 'Il primo passo',
-    text: 'Prenota una call di 30 minuti. Gratuita, senza impegno.',
-    sub: 'Mi dici dove sei e dove vuoi arrivare. Ti dico sinceramente se e come posso aiutarti.',
-    cta: 'Prenota una call',
-    alt: 'oppure scrivi su WhatsApp',
-  },
-  logo: { wordmark: 'Ribalta', tagline: 'Studio', homeLabel: 'Ribalta Studio — pagina principale' },
-  cookies: {
-    regionLabel: 'Consenso ai cookie',
-    title: 'Usiamo i cookie',
-    text: 'I cookie essenziali fanno funzionare il sito. Con il tuo consenso usiamo anche cookie di analisi e di marketing, per capire cosa funziona.',
-    textShort: 'Usiamo i cookie. Scegli tu quali.',
-    policyLink: 'Dettagli nella politica sui cookie.',
-    acceptAll: 'Accetto',
-    essentialOnly: 'Solo essenziali',
-    settings: 'Impostazioni',
-    save: 'Salva le preferenze',
-    settingsTitle: 'Scegli quali cookie accetti',
-    necessaryName: 'Essenziali',
-    necessaryText: 'Necessari per il funzionamento del sito. Sempre attivi.',
-    analyticsName: 'Analisi',
-    analyticsText: 'Ci mostrano quali pagine vengono lette, senza identificarti.',
-    marketingName: 'Marketing',
-    marketingText: 'Misurano i risultati delle nostre pubblicità.',
-    alwaysOn: 'Sempre attivi',
-  },
-  ui: {
-    from: 'da',
-    readMore: 'Leggi di più',
-    learnMore: 'Scopri di più',
-    seeCase: 'Leggi il reportage',
-    reportRubric: 'Reportage',
-    photoSlot: '[Foto reale – da aggiungere]',
-    seeAllPrices: 'Vedi tutti i prezzi',
-    seeProcess: 'Vedi il processo completo',
-    seeBlog: 'Tutti gli articoli',
-    included: 'Incluso',
-    notIncluded: 'Non incluso',
-    breadcrumbLabel: 'Sei qui',
-    faqTitle: 'Domande frequenti',
-    stepLabel: 'Passo',
-    imagePending: 'Immagine in preparazione',
-    draftCase: 'Bozza – in attesa dell’approvazione del cliente',
-    draftArticle: 'Bozza',
-    tableLabel: 'Tabella',
-    ctaEyebrow: 'Parliamone',
-    ctaButton: 'Prenota una call gratuita',
-  },
-};
+} as PartialMessages;

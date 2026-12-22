@@ -49,7 +49,7 @@ Su ioana-balan.ro, le domande su prezzo, zone, acconto e contratto hanno rispost
 
 ## Il prezzo pubblico fa parte della strategia locale
 
-Dall'analisi dei concorrenti è emerso che solo circa il 37% delle band per matrimoni in Romania mostra i prezzi. Per un servizio premium è un'opportunità. Un cliente che vede il prezzo e cosa include ti contatta già qualificato. Chi cerca qualcosa di economico smette di far perdere tempo a tutti.
+Dall'analisi dei concorrenti è emerso che poche band per matrimoni in Romania mostrano i prezzi. Per un servizio premium è un'opportunità. Un cliente che vede il prezzo e cosa include ti contatta già qualificato. Chi cerca qualcosa di economico smette di far perdere tempo a tutti.
 
 Pagine locali e pagina dei pacchetti lavorano insieme: la zona dice "possiamo venire da te, ed ecco quanto costa la trasferta", il pacchetto dice "questo è ciò che ottieni". Il cliente arriva su WhatsApp con tutte le informazioni.
 

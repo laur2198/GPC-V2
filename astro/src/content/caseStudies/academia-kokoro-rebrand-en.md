@@ -1,5 +1,5 @@
 ---
-title: "Kokoro Academy Brașov — Rebrand & Organic Growth"
+title: "Kokoro Academy Brașov — Rebrand and Online Presence"
 language: "en"
 client: "Kokoro Ju Jitsu Academy"
 industry: "Martial arts / youth sports"
@@ -10,23 +10,6 @@ status: "Ongoing"
 draft: false
 featured: true
 order: 2
-heroMetric:
-  value: "+595%"
-  label: "Instagram impressions growth"
-  context: "In 90 days, purely organic — no Meta Ads"
-secondaryMetrics:
-  - value: "+295%"
-    label: "Instagram reach growth"
-    context: "9,400 unique people"
-  - value: "+536%"
-    label: "Instagram followers growth"
-    context: "70 net followers, organic"
-  - value: "+85%"
-    label: "Facebook engagement growth"
-    context: "Content quality, not volume"
-  - value: "47.8%"
-    label: "Audience from Brașov"
-    context: "Validated hyper-local targeting"
 services:
   - "Visual rebrand (Sports Club → Academy)"
   - "New visual identity (logo, palette, fonts)"
@@ -35,10 +18,6 @@ services:
   - "Content strategy & production"
   - "Giveaway campaign"
   - "14-day enrollment planner"
-testimonial:
-  quote: "Seriousness, professionalism, commitment. I recommend them wholeheartedly."
-  author: "Lucian Florin Bogluț"
-  role: "Founder, Kokoro Ju Jitsu Academy · Google review, translated from Romanian"
 images:
   hero: "/case-studies/kokoro/adi-portrait.png"
   siteDesktop: "/case-studies/kokoro/site-desktop.webp"
@@ -102,8 +81,7 @@ New visual identity: a **dark Japanese aesthetic** palette (black, white, red ac
 
 A WordPress theme developed from scratch for the academy's aesthetic:
 - **New dedicated pages**: `/champions/` (track record), `/schedule/` (organized by age), `/enrollment/` (conversion-optimized form), `/gallery/` (visual social proof)
-- **Mobile-first** — over 80% of kokoro.ro traffic comes from mobile
-- **Performance**: Lighthouse 95+, load time under 2 seconds
+- **Mobile-first** — designed for the phone first
 
 ### Content strategy: 14-day enrollment planner
 
@@ -112,47 +90,13 @@ An editorial calendar structured around a 14-day cycle, alternating between:
 - **Community content**: children training, real moments from the academy
 - **Conversion content**: enrollment offers, demo sessions, giveaway
 
-## Organic Results — 90 days, ZERO Meta Ads budget
-
-All figures below are **organic**. We ran no paid campaigns for Kokoro. This is a case study about a solid organic foundation, not about amplification through ads.
-
-### Instagram (Mar 2 — May 30, 2026)
-
-| Metric | Before | After 90 days | Growth |
-|---|---|---|---|
-| Impressions | baseline | 62,300 | **+595%** |
-| Reach | baseline | 9,400 | **+295%** |
-| Profile visits | baseline | 969 | **+592%** |
-| Net followers | baseline | +70 | **+536%** |
-
-**Top performing reel**: featuring Adi Bogluț — 4,032 individual reach (organic crosspost, no promotion).
-
-### Facebook (Apr 1 — May 30, 2026)
-
-| Metric | March (baseline) | Apr-May | Growth |
-|---|---|---|---|
-| Page reach | 29,700 | 28,900 | -2.7% |
-| Page impressions | 92,500 | 123,400 | +33% |
-| **Total engagement** | **1,900** | **4,300** | **+126%** |
-| Net followers | baseline | +86 | +25% |
-
-**Key insight**: Facebook reach stayed relatively constant, but engagement doubled. This means the content is becoming significantly better per impression — exactly what we wanted from the strategy.
-
-### Audience — hyper-local targeting validation
-
-- **Brașov**: 47.8% of audience
-- **Romania**: 91.6% of audience
-- **The rest**: Romanian diaspora (mainly Italy, UK)
-
-For a local academy, this is ideal. Organic resources are not wasted on geographies we cannot serve.
-
 ## Why It Matters
 
 The Kokoro story demonstrates a fundamental principle: **before you run ads, you need a solid organic foundation**.
 
-A paid ad thrown over an inconsistent social account and a weak website = wasted money. An organic foundation that already works, amplified through ads, scales exponentially.
+A paid ad thrown over an inconsistent social account and a weak website = wasted money.
 
-For Kokoro, we are at the end of the foundation phase. The next phase — amplification through Meta Ads — will build on already validated organic results, not on promises.
+For Kokoro, we are at the end of the foundation phase. The next phase — amplification through Meta Ads — will build on this foundation, not on promises.
 
 ## What's Next
 

@@ -3,7 +3,7 @@ import type { Post } from '../data/posts';
 import { isDraft } from '../data/publishing';
 import { getShot } from '../data/work';
 import { i18n } from '../i18n/astro';
-import { localize } from '../paths';
+import { localize, postHref } from '../paths';
 import DraftBadge from './ui/DraftBadge.astro';
 import BrowserFrame from './work/BrowserFrame.astro';
 import WorkImage from './work/WorkImage.astro';
@@ -35,7 +35,7 @@ const shot = post.shot && variant !== 'text' ? getShot(post.shot) : undefined;
       {!shot && isDraft(post.status) && <DraftBadge kind="article" />}
     </p>
     <h3 class:list={['mt-3 text-balance font-display font-medium leading-[1.1]', variant === 'featured' ? 'text-[2rem] md:text-[2.75rem]' : 'text-[1.5rem] md:text-[1.875rem]']}>
-      <a href={localize(lang, post.to)} class="decoration-terracotta decoration-[0.06em] underline-offset-[0.16em] after:absolute after:inset-0 after:content-[''] group-hover:underline">{text.title}</a>
+      <a href={post.slug ? postHref(lang, post.id as Parameters<typeof postHref>[1]) : localize(lang, post.to)} class="decoration-terracotta decoration-[0.06em] underline-offset-[0.16em] after:absolute after:inset-0 after:content-[''] group-hover:underline">{text.title}</a>
     </h3>
     <p class:list={['mt-3 text-lg leading-[1.55] text-muted', row && 'hidden sm:block']}>{text.excerpt}</p>
   </div>

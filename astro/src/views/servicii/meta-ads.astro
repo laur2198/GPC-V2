@@ -1,0 +1,157 @@
+---
+// Rubrică (Meta Ads, /servicii/meta-ads/): cream hero with the pilot's number → what you get (sand) → who it is for (cream)
+// → how we work (sand) → the linked report: the anonymous pilot (cream) → FAQ (sand) → starting price (cream) → the global
+// closing band. Figures from content.pilot + data/figures.ts; the price from content.plans.socialAds. The firm is never named.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import PageHero from '../../components/PageHero.astro';
+import PriceCard from '../../components/PriceCard.astro';
+import ReportCard from '../../components/ReportCard.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import Button from '../../components/ui/Button.astro';
+import CheckList from '../../components/ui/CheckList.astro';
+import Comparator from '../../components/ui/Comparator.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Faq from '../../components/ui/Faq.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import StepList from '../../components/ui/StepList.astro';
+import EmptyWorkSlot from '../../components/work/EmptyWorkSlot.astro';
+import { fill, formatNumber, pilotFigure } from '../../data/figures';
+import { SHOW_PLACEHOLDERS } from '../../data/publishing';
+import { site } from '../../data/site';
+import { i18n } from '../../i18n/astro';
+import { localize, paths, postHref } from '../../paths';
+
+const { lang, t, m } = i18n(Astro.currentLocale);
+const copy = m.pages.serviceMetaAds;
+const pilot = copy.hero.pilot;
+const [visits, budget] = m.content.pilot.metrics;
+const n = (v: number, d?: number) => formatNumber(v, lang, d);
+const pl = m.pages.home.figures.pilot;
+const p = pilotFigure;
+const plan = m.content.plans.socialAds;
+const pilotHref = postHref(lang, 'pilotMeta');
+const booking = localize(lang, site.bookingHref);
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: copy.title,
+  serviceType: 'Meta Ads',
+  provider: { '@id': 'https://greenpheonixconcept.com/#organization' },
+  areaServed: { '@type': 'Country', name: 'Romania' },
+  offers: { '@type': 'Offer', priceCurrency: 'EUR', price: plan.amount.replace(/[^\d]/g, ''), description: `${plan.name}: ${plan.prefix} ${plan.amount}${plan.period}` },
+};
+---
+
+<BaseLayout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  locale={lang}
+  breadcrumbs={[{ name: t('nav.services'), href: localize(lang, paths.services) }, { name: copy.title, href: localize(lang, paths.serviceMetaAds) }]}
+  faqSchema={copy.faq.items.map((f) => ({ question: f.q, answer: f.a }))}
+  jsonLd={[serviceSchema]}
+>
+  <PageHero breadcrumbs={[{ label: t('nav.services'), href: localize(lang, paths.services) }, { label: copy.title }]} eyebrow={copy.hero.eyebrow} title={copy.h1} folio={{ n: 1, label: copy.folio }}>
+    <Fragment slot="lead">{copy.hero.promise}</Fragment>
+    <Fragment slot="actions">
+      <Button href={booking}>{copy.hero.primary}</Button>
+      <Button href="#pret" variant="outline" arrow={false}>{copy.hero.secondary}</Button>
+    </Fragment>
+    <aside slot="aside" aria-label={pilot.kicker} class="border-t-[3px] border-ink pt-4">
+      <p class="kicker kicker-accent">{pilot.kicker}</p>
+      <p class="type-cover-number mt-1">{visits.value}</p>
+      <p class="mt-2 max-w-[24rem] text-lg leading-[1.45] text-ink md:text-xl">{fill(pilot.sentence, { budget: budget.value, cost: n(p.costPerVisit, 2) })}</p>
+      <p class="source mt-3">{pl.source}</p>
+      <p class="mt-2"><ArrowLink href={pilotHref}>{pilot.link}</ArrowLink></p>
+    </aside>
+  </PageHero>
+
+  <Section tone="sand" space="sm" labelledBy="deliverables-title" folio={{ n: 2, label: copy.deliverables.folio }}>
+    <SectionHeader id="deliverables-title" eyebrow={copy.deliverables.eyebrow} title={copy.deliverables.title} intro={copy.deliverables.intro} />
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {copy.deliverables.items.map((item, i) => (
+        <li class="reveal" style={`--reveal-delay: ${(i % 3) * 80}ms`}><Card title={item.title} text={item.text} eyebrow={String(i + 1).padStart(2, '0')} /></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section tone="paper" labelledBy="audience-title" folio={{ n: 3, label: copy.audience.folio }}>
+    <SectionHeader id="audience-title" eyebrow={copy.audience.eyebrow} title={copy.audience.title} />
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
+      <div class="reveal border-t-[3px] border-ink pt-5 lg:col-span-7">
+        <h3 class="type-h3 mb-6">{copy.audience.forTitle}</h3>
+        <CheckList items={copy.audience.forItems} />
+      </div>
+      <div class="reveal border-t border-ink pt-5 lg:col-span-4 lg:col-start-9" style="--reveal-delay: 100ms">
+        <h3 class="type-h3 mb-6 text-muted">{copy.audience.notTitle}</h3>
+        <CheckList items={copy.audience.notItems} marker="minus" class="text-muted" />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand" labelledBy="how-title" folio={{ n: 4, label: copy.steps.folio }}>
+    <SectionHeader id="how-title" eyebrow={copy.steps.eyebrow} title={copy.steps.title} />
+    <StepList steps={copy.steps.items} stepLabel={t('ui.stepLabel')} />
+  </Section>
+
+  <Section tone="paper" labelledBy="related-case-title" folio={{ n: 5, label: copy.relatedCase.folio }}>
+    <SectionHeader id="related-case-title" eyebrow={copy.relatedCase.eyebrow} title={copy.relatedCase.title} intro={copy.relatedCase.intro} />
+    <div class="grid gap-x-6 gap-y-12 lg:grid-cols-12">
+      <div class="reveal lg:col-span-7">
+        <ReportCard size="lead" href={pilotHref} rubric={copy.relatedCase.eyebrow} title={fill(copy.relatedCase.reportTitle, { visits: visits.value, budget: budget.value })} meta={m.content.pilot.client} linkLabel={copy.relatedCase.read}>
+          {SHOW_PLACEHOLDERS && <EmptyWorkSlot label={copy.relatedCase.slot} class="aspect-[16/9]" />}
+        </ReportCard>
+      </div>
+      <div class="grid content-start gap-8 lg:col-span-4 lg:col-start-9">
+        <div class="reveal" style="--reveal-delay: 100ms">
+          <Comparator
+            title={pl.kicker}
+            groups={[{ scale: p.scale, scaleLabel: fill(pl.scale, { max: n(p.scale) }), rows: [
+              { label: pl.click, value: p.costPerClick, display: `${n(p.costPerClick, 2)} ${pl.unit}`, tone: 'before' },
+              { label: pl.visit, value: p.costPerVisit, display: `${n(p.costPerVisit, 2)} ${pl.unit}`, tone: 'neutral' },
+            ] }]}
+            note={pl.note}
+            source={pl.source}
+          />
+        </div>
+        <ul aria-label={copy.relatedCase.metricsLabel} class="border-t-[3px] border-ink">
+          {m.content.pilot.metrics.map((metric) => (
+            <li class="reveal border-b border-line py-4">
+              <p class="type-figure text-[2.5rem] text-terracotta">{metric.value}</p>
+              <p class="mt-1 text-lg leading-snug text-muted">{metric.label}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand" labelledBy="meta-faq-title" folio={{ n: 6, label: copy.faq.folio }}>
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-6">
+      <div class="reveal lg:col-span-4">
+        <div class="lg:sticky lg:top-32">
+          <Eyebrow class="mb-5">{copy.faq.eyebrow}</Eyebrow>
+          <h2 id="meta-faq-title" class="type-h2">{copy.faq.title}</h2>
+        </div>
+      </div>
+      <Faq items={copy.faq.items} class="reveal lg:col-span-7 lg:col-start-6 [&_summary:hover]:text-ink" />
+    </div>
+  </Section>
+
+  <Section tone="paper" id="pret" labelledBy="meta-price-title" class="scroll-mt-20" folio={{ n: 7, label: copy.price.folio }}>
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-6">
+      <div class="reveal lg:col-span-6">
+        <Eyebrow class="mb-4">{copy.price.eyebrow}</Eyebrow>
+        <h2 id="meta-price-title" class="type-h2 max-w-[18ch]">{copy.price.title}</h2>
+        <p class="type-body mt-5 text-muted">{copy.price.text}</p>
+        <p class="mt-4"><ArrowLink href={localize(lang, paths.pricing)}>{copy.price.secondary}</ArrowLink></p>
+      </div>
+      <div class="reveal lg:col-span-4 lg:col-start-9" style="--reveal-delay: 100ms">
+        <PriceCard variant="card" name={plan.name} prefix={plan.prefix} amount={plan.amount} period={plan.period} summary={plan.summary} features={plan.features} fineprint={plan.fineprint}>
+          <Button slot="action" href={booking}>{copy.price.cta}</Button>
+        </PriceCard>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

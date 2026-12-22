@@ -1,31 +1,6 @@
 ---
-// Coperta (Acasă, /): the sections of brief §5 in order. Header, footer and cookie banner come from BaseLayout; the
-// closing BookingBand is NOT shown here (the cover ends on its own Editorial call to action).
-// Rhythm: dense (sand / ruled) sections alternate with airy ones.
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Contents from '../sections/home/Contents.astro';
-import CoverHero from '../sections/home/CoverHero.astro';
-import Editorial from '../sections/home/Editorial.astro';
-import FiguresOfMonth from '../sections/home/FiguresOfMonth.astro';
-import Portrait from '../sections/home/Portrait.astro';
-import ProcessLine from '../sections/home/ProcessLine.astro';
-import Problems from '../sections/home/Problems.astro';
-import RecentReports from '../sections/home/RecentReports.astro';
-import Subscriptions from '../sections/home/Subscriptions.astro';
-import { i18n } from '../i18n/astro';
-
-const { m } = i18n(Astro.currentLocale);
-const meta = m.pages.home.meta;
+// Route (RO). The page itself is src/views/index.astro: one view for RO, EN and IT (language from the URL).
+import View from '../views/index.astro';
 ---
 
-<BaseLayout title={meta.title} description={meta.description} locale="ro">
-  <CoverHero />
-  <Portrait />
-  <Contents />
-  <Problems />
-  <RecentReports />
-  <FiguresOfMonth />
-  <ProcessLine />
-  <Subscriptions />
-  <Editorial />
-</BaseLayout>
+<View />

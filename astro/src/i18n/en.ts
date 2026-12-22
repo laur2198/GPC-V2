@@ -1,93 +1,38 @@
 import type { PartialMessages } from './types';
+import { common } from './en/common';
+import { content } from './en/content';
+import { articles } from './en/articles';
+import { about } from './en/pages/about';
+import { blog } from './en/pages/blog';
+import { blogPost } from './en/pages/blogPost';
+import { caseStudy } from './en/pages/caseStudy';
+import { contact } from './en/pages/contact';
+import { home } from './en/pages/home';
+import { metaAds } from './en/pages/metaAds';
+import { notFound } from './en/pages/notFound';
+import { portfolio } from './en/pages/portfolio';
+import { pricing } from './en/pages/pricing';
+import { process } from './en/pages/process';
+import { services } from './en/pages/services';
 
-// English. Phase 2: the shared shell only (header, menu, footer, booking band, cookie banner, shared labels).
-// Page texts follow in phase 4; until then a missing key falls back to Romanian.
+// EN, laid over Romanian (i18n/translate.ts): a key missing here falls back to RO. Drafts (BLAZ, Soul Reset, the
+// "Scor 100" article) and the Romanian Facebook Ads article body stay Romanian only and are never shown in EN.
 export const en: PartialMessages = {
-  meta: { siteName: 'Ribalta Studio' },
-  nav: {
-    home: 'Home',
-    services: 'Services',
-    pricing: 'Prices',
-    portfolio: 'Results',
-    blog: 'Blog',
-    about: 'About',
-    contact: 'Contact',
-    process: 'Process',
+  ...common,
+  content,
+  pages: {
+    home,
+    services,
+    serviceMetaAds: metaAds,
+    pricing,
+    portfolio,
+    caseStudy,
+    blog,
+    blogPost,
+    articles,
+    about,
+    process,
+    contact,
+    notFound,
   },
-  header: {
-    cta: 'Book a call',
-    mainNavLabel: 'Main navigation',
-    languageLabel: 'Site language',
-    openMenu: 'Open the menu',
-    closeMenu: 'Close the menu',
-    menuTitle: 'Menu',
-    skipToContent: 'Skip to content',
-  },
-  languages: { ro: 'Română', en: 'English', it: 'Italiano' },
-  footer: {
-    tagline: 'Marketing and web studio from Brașov. You work directly with me, in Romanian, Italian or English.',
-    menuTitle: 'Menu',
-    legalTitle: 'Legal',
-    contactTitle: 'Contact',
-    legalNavLabel: 'Legal information',
-    privacy: 'Privacy policy',
-    cookies: 'Cookie policy',
-    terms: 'Terms of service',
-    cookieSettings: 'Cookie settings',
-    phoneLabel: 'Phone',
-    whatsapp: 'Message on WhatsApp',
-    location: 'Brașov, Romania',
-    hours: 'Monday–Friday, 09:00–18:00',
-    company: 'Ribalta Studio is a brand of Green Pheonix Concept SRL · CUI 45667331',
-    rights: 'All rights reserved.',
-  },
-  booking: {
-    eyebrow: 'First step',
-    text: 'Book a 30-minute call. Free, no strings attached.',
-    sub: 'You tell me where you are and where you want to get. I tell you honestly whether and how I can help.',
-    cta: 'Book a call',
-    alt: 'or message me on WhatsApp',
-  },
-  logo: { wordmark: 'Ribalta', tagline: 'Studio', homeLabel: 'Ribalta Studio — home page' },
-  cookies: {
-    regionLabel: 'Cookie consent',
-    title: 'We use cookies',
-    text: 'Essential cookies keep the site working. With your consent, we also use analytics and marketing cookies to understand what works.',
-    textShort: 'We use cookies. You choose which.',
-    policyLink: 'Details in the cookie policy.',
-    acceptAll: 'Accept',
-    essentialOnly: 'Essential only',
-    settings: 'Settings',
-    save: 'Save preferences',
-    settingsTitle: 'Choose which cookies you accept',
-    necessaryName: 'Essential',
-    necessaryText: 'Needed for the site to work. Always on.',
-    analyticsName: 'Analytics',
-    analyticsText: 'Shows us which pages are read, without identifying you.',
-    marketingName: 'Marketing',
-    marketingText: 'Measures the results of our ads.',
-    alwaysOn: 'Always on',
-  },
-  ui: {
-    from: 'from',
-    readMore: 'Read more',
-    learnMore: 'Learn more',
-    seeCase: 'Read the report',
-    reportRubric: 'Report',
-    photoSlot: '[Real photo – to be added]',
-    seeAllPrices: 'See all prices',
-    seeProcess: 'See the full process',
-    seeBlog: 'All articles',
-    included: 'Included',
-    notIncluded: 'Not included',
-    breadcrumbLabel: 'You are here',
-    faqTitle: 'Frequently asked questions',
-    stepLabel: 'Step',
-    imagePending: 'Image in preparation',
-    draftCase: 'Draft – awaiting the client’s approval',
-    draftArticle: 'Draft',
-    tableLabel: 'Table',
-    ctaEyebrow: 'Let’s talk',
-    ctaButton: 'Book a free call',
-  },
-};
+} as PartialMessages;

@@ -11,20 +11,6 @@ status: "Online · ottobre 2026"
 draft: false
 featured: true
 order: 3
-heroMetric:
-  value: "20"
-  label: "pagine locali, una per provincia"
-  context: "Architettura SEO locale, da Ilfov a Mehedinți"
-secondaryMetrics:
-  - value: "4"
-    label: "pagine dedicate per tipo di evento"
-    context: "Matrimonio, battesimo, evento privato, corporate"
-  - value: "1 tap"
-    label: "da ogni pagina a WhatsApp"
-    context: "Il canale che gli sposi usano già"
-  - value: "0"
-    label: "font caricati da Google"
-    context: "Self-hosted, nessun dato inviato a terzi"
 services:
   - "Analisi competitiva (band per matrimoni in Romania)"
   - "Strategia e architettura dell'informazione"
@@ -33,10 +19,6 @@ services:
   - "SEO locale: 20 pagine per provincia"
   - "AEO: FAQ costruite sulle domande reali degli sposi"
   - "Accessibilità e conformità GDPR / tutela consumatori"
-testimonial:
-  quote: "Abbiamo collaborato molto bene e in modo piacevole con il team di Green Phoenix Concept. Una squadra giovane, con molte idee innovative e allo stesso tempo molto attenta a ciò che dovevamo realizzare. Consiglio questa squadra con fiducia!"
-  author: "Grand Music Events"
-  role: "Band per matrimoni · recensione Google, tradotta dal rumeno"
 images:
   hero: "/case-studies/ioana-balan/desktop-home.webp"
   mobile: "/case-studies/ioana-balan/mobile-home.webp"
@@ -73,7 +55,7 @@ Nel mercato romeno delle band per matrimoni, la decisione avviene in tre passagg
 
 ### Analisi prima del design
 
-Siamo partiti da un'analisi dei concorrenti diretti. Il dato principale: solo circa il 37% delle band per matrimoni in Romania mostra i prezzi pubblicamente. Per un'artista premium, la trasparenza diventa un elemento distintivo, a patto che il prezzo sia accompagnato da cosa si ottiene.
+Siamo partiti da un'analisi dei concorrenti diretti. Il dato principale: poche band per matrimoni in Romania mostrano i prezzi pubblicamente. Per un'artista premium, la trasparenza diventa un elemento distintivo, a patto che il prezzo sia accompagnato da cosa si ottiene.
 
 ### Prototipo validato, poi sviluppo
 

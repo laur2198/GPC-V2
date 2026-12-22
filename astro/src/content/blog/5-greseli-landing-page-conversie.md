@@ -5,7 +5,6 @@ publishDate: 2026-05-08
 author: "Laurențiu Bogdan"
 category: "[de setat]"
 tags: []
-heroImage: "/images/blog/placeholder.svg"
 language: "ro"
 draft: true
 ---

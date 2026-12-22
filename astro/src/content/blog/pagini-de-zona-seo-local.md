@@ -48,7 +48,7 @@ Pe ioana-balan.ro, întrebările despre preț, zone, avans și contract au răsp
 
 ## Prețul public face parte din strategia locală
 
-Din analiza concurenței am văzut că doar aproximativ 37% dintre formațiile de nuntă din România își afișează prețurile. Pentru un serviciu premium, asta e o oportunitate. Un client care vede prețul și ce include îl contactează deja calificat. Cine caută ceva ieftin nu mai consumă timpul nimănui.
+Din analiza concurenței am văzut că puține formații de nuntă din România își afișează prețurile. Pentru un serviciu premium, asta e o oportunitate. Un client care vede prețul și ce include îl contactează deja calificat. Cine caută ceva ieftin nu mai consumă timpul nimănui.
 
 Paginile de zonă și pagina de oferte lucrează împreună: zona spune „putem veni la tine și cât costă drumul”, oferta spune „asta primești”. Clientul ajunge pe WhatsApp cu toate informațiile.
 

@@ -28,8 +28,8 @@ The company is not VAT-registered: prices are final. Details: [Prices](https://g
 Custom packages are discussed on a call.
 
 ## Results (with sources)
-- A folk singer's website: mobile load time (LCP) down from 7.9 s to 3.2 s; PageSpeed score 61 → 90 (PageSpeed Insights, mobile, 14.09 and 18.12.2026)
-- A Meta Ads pilot for a natural-stone company in Brașov: 855 visits from 750.70 lei; 0.88 lei per visit, 0.68 lei per link click (Meta Ads export, May 2026)
+- [A folk singer's website](https://greenpheonixconcept.com/en/blog/from-7-9-to-3-2-seconds-singer-website/): mobile load time (LCP) down from 7.9 s to 3.2 s; PageSpeed score 61 → 90 (PageSpeed Insights, mobile, 14.09 and 18.12.2026)
+- [A Meta Ads pilot for a natural-stone company in Brașov](https://greenpheonixconcept.com/en/blog/855-visits-from-750-lei-meta-ads-pilot/): 855 visits from 750.70 lei; 0.88 lei per visit, 0.68 lei per link click (Meta Ads export, May 2026)
 - [Portfolio](https://greenpheonixconcept.com/en/portofoliu/): every published case study
 
 ## How I work

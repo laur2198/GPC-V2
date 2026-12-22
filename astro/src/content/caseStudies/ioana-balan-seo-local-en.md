@@ -11,20 +11,6 @@ status: "Launched · October 2026"
 draft: false
 featured: true
 order: 3
-heroMetric:
-  value: "20"
-  label: "local landing pages, one per county"
-  context: "Local SEO architecture, from Ilfov to Mehedinți"
-secondaryMetrics:
-  - value: "4"
-    label: "dedicated pages per event type"
-    context: "Wedding, christening, private event, corporate"
-  - value: "1 tap"
-    label: "from any page to WhatsApp"
-    context: "The channel couples already use"
-  - value: "0"
-    label: "fonts loaded from Google"
-    context: "Self-hosted, no data sent to third parties"
 services:
   - "Competitive analysis (Romanian wedding bands)"
   - "Strategy and information architecture"
@@ -33,10 +19,6 @@ services:
   - "Local SEO: 20 county pages"
   - "AEO: FAQ built on couples' real questions"
   - "Accessibility and GDPR / consumer-law compliance"
-testimonial:
-  quote: "We worked very well and pleasantly with the team at Green Phoenix Concept. A young team with lots of innovative ideas and, at the same time, very attentive to what we needed to get done. I confidently recommend this team!"
-  author: "Grand Music Events"
-  role: "Wedding band · Google review, translated from Romanian"
 images:
   hero: "/case-studies/ioana-balan/desktop-home.webp"
   mobile: "/case-studies/ioana-balan/mobile-home.webp"
@@ -73,7 +55,7 @@ In the Romanian wedding band market, the decision happens in three steps: couple
 
 ### Analysis before design
 
-We started with an analysis of direct competitors. The key finding: only about 37% of Romanian wedding bands display their prices publicly. For a premium artist, transparency becomes a differentiator, as long as the price comes with a clear picture of what it buys.
+We started with an analysis of direct competitors. The key finding: few Romanian wedding bands display their prices publicly. For a premium artist, transparency becomes a differentiator, as long as the price comes with a clear picture of what it buys.
 
 ### Validated prototype, then build
 

@@ -2,9 +2,10 @@
 import { CircleAlert } from '@lucide/astro';
 import Button from '../../components/ui/Button.astro';
 import { services } from '../../data/services';
+import { messagesFor } from '../../i18n/translate';
 import { i18n } from '../../i18n/astro';
 import { LEGAL_PATHS } from '../../utils/legal-routes.mjs';
-import { localize, paths } from '../../paths';
+import { thanksPath } from '../../paths';
 // The short contact form → Formspree (mjgznoda), as on the live site: honeypot `_gotcha`, conversion events (GA4
 // form_submit, Meta Lead, TikTok SubmitForm, each only if its consented script is loaded), then /multumim/.
 // Validation in plain JS (Ribalta rules): errors appear after the first submit, update live, an error summary takes
@@ -12,8 +13,10 @@ import { localize, paths } from '../../paths';
 // which redirects to `_next`.
 const { lang, m } = i18n(Astro.currentLocale);
 const copy = m.pages.contact.form;
-const thanks = new URL(localize(lang, paths.thanks), 'https://greenpheonixconcept.com').toString();
+const thanks = new URL(thanksPath[lang], 'https://greenpheonixconcept.com').toString();
 const control = 'block w-full min-h-12 rounded-[2px] border border-muted bg-paper px-4 py-3 text-lg text-ink transition-[background-color,border-color] duration-150 hover:border-ink aria-[invalid=true]:border-ink aria-[invalid=true]:bg-sand';
+const ro = messagesFor('ro');
+const roCopy = ro.pages.contact;
 const fields = [
   { id: 'name', label: copy.name, required: true },
   { id: 'email', label: copy.email, required: true },
@@ -27,11 +30,11 @@ const messages = { ...copy.errors, summary: copy.errorSummary, sending: copy.sen
   method="POST"
   novalidate
   aria-labelledby="contact-form-title"
-  data-redirect={localize(lang, paths.thanks)}
+  data-redirect={thanksPath[lang]}
   data-messages={JSON.stringify(messages)}
   class="grid gap-6 md:grid-cols-2"
 >
-  <input type="hidden" name="_subject" value="Mesaj nou de pe site (Ribalta Studio, RO)" />
+  <input type="hidden" name="_subject" value={`Mesaj nou de pe site (Ribalta Studio, ${lang.toUpperCase()})`} />
   <input type="hidden" name="_next" value={thanks} />
   <input type="hidden" name="_language" value={lang} />
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-px w-px opacity-0" />
@@ -66,8 +69,9 @@ const messages = { ...copy.errors, summary: copy.errorSummary, sending: copy.sen
     <label for="contact-service" class="block text-lg font-semibold">{copy.service}</label>
     <div class="mt-2">
       <select id="contact-service" name="service" class:list={[control, 'cursor-pointer']}>
-        <option value={copy.serviceUnsure}>{copy.serviceUnsure}</option>
-        {services.map((s) => <option value={m.content.services[s.id].title}>{m.content.services[s.id].title}</option>)}
+        {/* The submitted value is the Romanian name in every language, so Formspree filters and templates see one set. */}
+        <option value={roCopy.form.serviceUnsure}>{copy.serviceUnsure}</option>
+        {services.map((s) => <option value={ro.content.services[s.id].title}>{m.content.services[s.id].title}</option>)}
       </select>
     </div>
   </div>

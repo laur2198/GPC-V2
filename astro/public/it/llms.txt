@@ -28,8 +28,8 @@ L'azienda non è soggetta a IVA: i prezzi sono finali. Dettagli: [Prezzi](https:
 I pacchetti personalizzati si discutono in una call.
 
 ## Risultati (con fonte)
-- Il sito di una cantante di musica popolare: tempo di caricamento su mobile (LCP) sceso da 7,9 s a 3,2 s; punteggio PageSpeed 61 → 90 (PageSpeed Insights, mobile, 14.09 e 18.12.2026)
-- Un pilota Meta Ads per un'azienda di pietra naturale di Brașov: 855 visite con 750,70 lei; 0,88 lei per visita, 0,68 lei per clic sul link (export Meta Ads, maggio 2026)
+- [Il sito di una cantante di musica popolare](https://greenpheonixconcept.com/it/blog/da-7-9-a-3-2-secondi-sito-cantante/): tempo di caricamento su mobile (LCP) sceso da 7,9 s a 3,2 s; punteggio PageSpeed 61 → 90 (PageSpeed Insights, mobile, 14.09 e 18.12.2026)
+- [Un pilota Meta Ads per un'azienda di pietra naturale di Brașov](https://greenpheonixconcept.com/it/blog/855-visite-con-750-lei-pilota-meta-ads/): 855 visite con 750,70 lei; 0,88 lei per visita, 0,68 lei per clic sul link (export Meta Ads, maggio 2026)
 - [Portfolio](https://greenpheonixconcept.com/it/portofoliu/): tutti i casi studio pubblicati
 
 ## Come lavoro

@@ -11,20 +11,20 @@ import SectionHeader from '../../components/ui/SectionHeader.astro';
 import BrowserFrame from '../../components/work/BrowserFrame.astro';
 import WorkImage from '../../components/work/WorkImage.astro';
 import { fill, formatNumber, speedFigure } from '../../data/figures';
-import { getPost } from '../../data/posts';
 import { services, type ServiceId } from '../../data/services';
 import { site } from '../../data/site';
 import { getShot } from '../../data/work';
 import { i18n } from '../../i18n/astro';
-import { serviceDetails, type ServiceDetailKey } from '../../i18n/ro/serviceDetails';
-import { localize, paths } from '../../paths';
+import { serviceDetailsFor } from '../../i18n/byLang';
+import type { ServiceDetailKey } from '../../i18n/ro/serviceDetails';
+import { localize, paths, postHref } from '../../paths';
 // One of the five kept service pages, on the Revista system: hero (breadcrumbs, kicker, H1, lead) → for whom (fit / misfit)
 // → approach (numbered ruled rows) → deliverables (cards) → how success is measured (3 columns) → [format] → [the related
 // report, sourced] → starting price (content.plans, or "priced on the call") → the global closing band.
 interface Props { detail: ServiceDetailKey; serviceId: ServiceId; folio: string }
 const { detail, serviceId, folio } = Astro.props;
 const { lang, t, m } = i18n(Astro.currentLocale);
-const s = serviceDetails[detail];
+const s = serviceDetailsFor(lang)[detail];
 const service = services.find((x) => x.id === serviceId)!;
 const plan = service.plan ? m.content.plans[service.plan] : undefined;
 const listCopy = m.pages.services.list;
@@ -128,7 +128,7 @@ const next = () => ++n;
   <Section tone="paper" labelledBy="related-title" folio={{ n: next(), label: m.pages.serviceMetaAds.relatedCase.folio }}>
     <SectionHeader id="related-title" eyebrow={reports.items.ioanaSpeed.rubric} title={m.pages.serviceMetaAds.relatedCase.title} />
     <div class="reveal lg:w-7/12">
-      <ReportCard size="lead" href={localize(lang, getPost('ioanaSpeed').to)} rubric={reports.items.ioanaSpeed.rubric} title={fill(reports.speedTitle, { before: formatNumber(f.lcpBefore, lang), after: formatNumber(f.lcpAfter, lang) })} meta={reports.items.ioanaSpeed.meta} figure={`${formatNumber(f.lcpAfter, lang)} ${m.pages.home.cover.unit}`} figureLabel={reports.items.ioanaSpeed.figureLabel} linkLabel={reports.read}>
+      <ReportCard size="lead" href={postHref(lang, 'ioanaSpeed')} rubric={reports.items.ioanaSpeed.rubric} title={fill(reports.speedTitle, { before: formatNumber(f.lcpBefore, lang), after: formatNumber(f.lcpAfter, lang) })} meta={reports.items.ioanaSpeed.meta} figure={`${formatNumber(f.lcpAfter, lang)} ${m.pages.home.cover.unit}`} figureLabel={reports.items.ioanaSpeed.figureLabel} linkLabel={reports.read}>
         <BrowserFrame domain={shot.domain}><WorkImage shot={shot} alt={m.content.work[shot.id].alt} /></BrowserFrame>
       </ReportCard>
     </div>

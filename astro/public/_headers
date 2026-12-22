@@ -1,5 +1,5 @@
 # ============================================================
-# Green Phoenix — Cloudflare Pages headers
+# Ribalta Studio — Cloudflare Pages headers
 # Ported from legacy .htaccess (mod_headers + immutable assets).
 # Gzip/Expires/ErrorDocument/dotfiles intentionally omitted —
 # handled by Cloudflare automatically.

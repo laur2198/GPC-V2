@@ -1,40 +1,6 @@
 ---
-// 404, "o pagină lipsă din revistă": cream hero with a way back to the cover and to the reports; beside it a big 404 in
-// Bodoni and the main pages as a ruled list. noindex, no canonical, no alternates (served at whatever URL was missing),
-// absent from the sitemap; the language switch still offers the three home pages.
-import { ArrowRight } from '@lucide/astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Button from '../components/ui/Button.astro';
-import { navItems } from '../components/navItems';
-import { i18n } from '../i18n/astro';
-import { localize, paths } from '../paths';
-
-const { lang, t, m } = i18n(Astro.currentLocale);
-const copy = m.pages.notFound;
+// Route (RO). The page itself is src/views/404.astro: one view for RO, EN and IT (language from the URL).
+import View from '../views/404.astro';
 ---
 
-<BaseLayout title={`${copy.title} | Ribalta Studio`} description={copy.lead} locale="ro" noindex noAlternates noCanonical hreflangPaths={{ ro: '/', en: '/en/', it: '/it/' }}>
-  <PageHero eyebrow={copy.eyebrow} title={copy.headline} folio={{ n: 404, label: copy.folio }}>
-    <Fragment slot="lead">{copy.lead}</Fragment>
-    <Fragment slot="actions">
-      <Button href={localize(lang, paths.home)} data-testid="not-found-home-link">{copy.backHome}</Button>
-      <Button href={localize(lang, paths.portfolio)} variant="outline" arrow={false}>{copy.reports}</Button>
-    </Fragment>
-    <nav slot="aside" aria-label={copy.linksLabel}>
-      <p aria-hidden="true" class="type-cover-number">404</p>
-      <p class="kicker mb-3 mt-6">{copy.linksLabel}</p>
-      <ul class="border-t-[3px] border-ink">
-        {navItems.map((item, i) => (
-          <li class="border-b border-line">
-            <a href={localize(lang, item.to)} class="group flex min-h-12 items-center gap-4 py-3 font-display text-[1.625rem] font-medium leading-tight">
-              <span aria-hidden="true" class="w-8 shrink-0 font-mono text-sm font-medium tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
-              <span class="decoration-terracotta decoration-[0.06em] underline-offset-[0.2em] group-hover:underline">{t(item.label)}</span>
-              <ArrowRight aria-hidden="true" class="ml-auto h-5 w-5 -translate-x-1 text-terracotta opacity-0 transition-[opacity,transform] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" stroke-width={2} />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </PageHero>
-</BaseLayout>
+<View />

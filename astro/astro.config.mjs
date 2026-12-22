@@ -37,6 +37,8 @@ function sitemapWithoutNoindex() {
   };
 }
 
+import { ARTICLE_SLUGS, articleCluster } from './src/utils/article-routes.mjs';
+
 const SITE = 'https://greenpheonixconcept.com';
 
 // The sitemap's i18n pairing matches URLs by locale prefix, which can't see
@@ -50,6 +52,13 @@ const blogAlternates = new Map(
     Object.entries(hreflangPathsFor(post, blogClusters)).map(([lang, path]) => ({ lang, url: SITE + path })),
   ])
 );
+// The Ribalta articles pair through their own route map (one slug per language). Drafts have one language only and
+// never reach the sitemap; the Facebook Ads budget article (RO only) pairs through the Markdown cluster above.
+for (const id of Object.keys(ARTICLE_SLUGS)) {
+  const cluster = Object.entries(articleCluster(id));
+  if (cluster.length < 2) continue;
+  for (const [, path] of cluster) blogAlternates.set(SITE + path, cluster.map(([lang, p]) => ({ lang, url: SITE + p })));
+}
 
 // Legal pages have per-locale slugs too; their clusters come from the same
 // route map LegalDoc uses for the page head.

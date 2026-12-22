@@ -686,6 +686,7 @@ export const serviceDetails = {
       ]
     }
   }
-} as const;
+};
 
-export type ServiceDetailKey = keyof typeof serviceDetails;
+export type ServiceDetails = typeof serviceDetails;
+export type ServiceDetailKey = keyof ServiceDetails;

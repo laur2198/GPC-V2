@@ -3,9 +3,8 @@ import ArrowLink from '../../components/ui/ArrowLink.astro';
 import Comparator from '../../components/ui/Comparator.astro';
 import CountUp from '../../components/ui/CountUp.astro';
 import { fill, formatNumber, speedFigure } from '../../data/figures';
-import { getPost } from '../../data/posts';
 import { i18n } from '../../i18n/astro';
-import { localize } from '../../paths';
+import { localize, postHref } from '../../paths';
 // HOOK (the cover report, brief §5.3): 3,2 s in Bodoni terracotta (counts up once; the final value is in the HTML), the
 // sentence, the comparator 7,9 s → 3,2 s on one scale, the source, the link to the article. Figures: data/figures.ts.
 // CONDITION before publishing (brief v2): check the SIGNED termination deed of 05.10.2026 (Ioana Bălan's portfolio right).
@@ -37,5 +36,5 @@ const sentence = fill(copy.sentence, { after: formatNumber(f.lcpAfter, lang), be
     ]}
     source={copy.source}
   />
-  <p class="mt-3"><ArrowLink href={localize(lang, getPost('ioanaSpeed').to)}>{copy.link}</ArrowLink></p>
+  <p class="mt-3"><ArrowLink href={postHref(lang, 'ioanaSpeed')}>{copy.link}</ArrowLink></p>
 </aside>

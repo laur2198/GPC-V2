@@ -21,6 +21,8 @@ export const paths = {
   thanks: '/multumim/',
 } as const;
 
+import { articlePath } from './utils/article-routes.mjs';
+
 /** Legal pages have their own slug in each language (see utils/legal-routes.mjs, which the sitemap also reads). */
 export { LEGAL_PATHS } from './utils/legal-routes.mjs';
 
@@ -69,4 +71,17 @@ export function blogPostPath(slug: string): string {
 export function localize(lang: Lang, path: string): string {
   if (lang === 'ro') return path;
   return path === '/' ? `/${lang}/` : `/${lang}${path}`;
+}
+
+/** The thank-you page after the contact form, per language (each has its own slug). */
+export const thanksPath: Record<Lang, string> = { ro: '/multumim/', en: '/en/thank-you/', it: '/it/grazie/' };
+
+type ArticleId = 'ioanaSpeed' | 'pilotMeta' | 'stoneCalculator' | 'duplicateProfiles' | 'pageSpeed100' | 'metaAdsBudget';
+// The live site's own translations of the Facebook Ads budget article (Markdown, `translationKey` cluster).
+const MD_TWINS: Partial<Record<ArticleId, Partial<Record<Lang, string>>>> = {
+  metaAdsBudget: { en: '/en/blog/facebook-ads-budget-2026/', it: '/it/blog/budget-facebook-ads-2026/' },
+};
+/** Link to a Ribalta article in a language (utils/article-routes.mjs); falls back to the blog index if it has no version there. */
+export function postHref(lang: Lang, id: ArticleId): string {
+  return articlePath(id, lang) ?? MD_TWINS[id]?.[lang] ?? localize(lang, paths.blog);
 }

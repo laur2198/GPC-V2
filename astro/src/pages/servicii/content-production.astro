@@ -1,31 +1,6 @@
 ---
-// /servicii/content-production/ — one of the five service pages kept from the live site, on the Revista system (sections/services/ServiceDetail.astro).
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ServiceDetail from '../../sections/services/ServiceDetail.astro';
-import { i18n } from '../../i18n/astro';
-import { serviceDetails } from '../../i18n/ro/serviceDetails';
-import { localize, paths } from '../../paths';
-
-const { lang, t, m } = i18n(Astro.currentLocale);
-const s = serviceDetails.contentProduction;
-const name = m.content.services.content.title;
-const serviceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name,
-  serviceType: name,
-  description: s.meta.description,
-  provider: { '@id': 'https://greenpheonixconcept.com/#organization' },
-  areaServed: { '@type': 'Country', name: 'Romania' },
-};
+// Route (RO). The page itself is src/views/servicii/content-production.astro: one view for RO, EN and IT (language from the URL).
+import View from '../../views/servicii/content-production.astro';
 ---
 
-<BaseLayout
-  title={s.meta.title}
-  description={s.meta.description}
-  locale="ro"
-  breadcrumbs={[{ name: t('nav.services'), href: localize(lang, paths.services) }, { name, href: Astro.url.pathname }]}
-  jsonLd={[serviceSchema]}
->
-  <ServiceDetail detail="contentProduction" serviceId="content" folio="Rubrică" />
-</BaseLayout>
+<View />

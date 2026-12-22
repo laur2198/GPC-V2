@@ -1,5 +1,6 @@
 import { blogPostPath, casePath, caseSlugs, postSlugs } from '../paths';
 import { isShown, type PublishStatus } from './publishing';
+import type { Lang } from '../i18n/types';
 
 // Lemet Stone is not a case study: the firm gave no consent to be named, so its pilot and its calculator are told
 // anonymously, as two articles (data/posts.ts). No name, logo or screenshot of it anywhere on the site.
@@ -105,10 +106,16 @@ export function findCaseBySlug(slug: string | undefined): CaseStudy | undefined 
 }
 
 /** The case after this one among the visible ones; after the last comes the first. Undefined when it is the only one. */
-export function nextCase(id: CaseId): CaseStudy | undefined {
-  if (cases.length < 2) return undefined;
-  const index = cases.findIndex((c) => c.id === id);
-  return cases[(index + 1) % cases.length];
+export function nextCase(id: CaseId, lang: Lang = 'ro'): CaseStudy | undefined {
+  const list = casesIn(lang);
+  if (list.length < 2) return undefined;
+  const index = list.findIndex((c) => c.id === id);
+  return list[(index + 1) % list.length];
+}
+
+/** The cases shown in a language: drafts exist in Romanian only (never in EN/IT, whatever SHOW_DRAFTS says). */
+export function casesIn(lang: Lang): CaseStudy[] {
+  return lang === 'ro' ? cases : cases.filter((c) => c.status === 'publicat');
 }
 
 /** Portfolio filter value: every case, or the cases that include one kind of work. */

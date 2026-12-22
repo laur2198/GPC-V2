@@ -11,7 +11,7 @@ import DraftBadge from './ui/DraftBadge.astro';
 interface Props { study: CaseStudy; headingLevel?: 'h2' | 'h3'; class?: string }
 const { study, headingLevel = 'h3', class: className = '' } = Astro.props;
 const { lang, t, m } = i18n(Astro.currentLocale);
-const text = caseText(m, study);
+const text = caseText(m, study, lang);
 const Heading = headingLevel;
 ---
 <article data-testid="case-study-tile" class:list={['group relative flex h-full flex-col text-ink', className]}>

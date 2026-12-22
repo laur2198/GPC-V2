@@ -1,5 +1,6 @@
 import type { Messages } from '../i18n/ro';
-import { legacyCases } from '../i18n/ro/legacyCases';
+import { legacyCasesFor } from '../i18n/byLang';
+import type { Lang } from '../i18n/types';
 import type { CaseCategory, CaseStudy } from './cases';
 import type { DisciplineId } from './disciplines';
 
@@ -9,9 +10,10 @@ type CaseText = Messages['content']['cases'][keyof Messages['content']['cases']]
  * The text a tile, a cover or "next report" shows for a case: the Ribalta text, or, for a live case kept with its legacy
  * text, the legacy line (client, sector, city, result) and NO metrics (its Ribalta figures are not approved yet).
  */
-export function caseText(m: Messages, study: CaseStudy): CaseText {
+export function caseText(m: Messages, study: CaseStudy, lang: Lang = 'ro'): CaseText {
   const text = m.content.cases[study.id];
   if (!study.legacy) return text;
+  const legacyCases = legacyCasesFor(lang);
   const legacy = legacyCases[study.id as keyof typeof legacyCases];
   return { ...text, ...legacy, metrics: [] } as unknown as CaseText;
 }

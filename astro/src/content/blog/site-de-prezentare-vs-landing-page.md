@@ -1,6 +1,7 @@
 ---
 title: "Site de prezentare vs landing page: ce îți trebuie de fapt ca să aduci clienți"
 description: "Nu știi dacă ai nevoie de un site complet sau de o landing page? Îți explic diferența reală, când folosești fiecare și cum eviți să plătești pentru ce nu-ți trebuie."
+seoDescription: "Site complet sau landing page? Diferența reală, când folosești fiecare și cum eviți să plătești pentru ce nu-ți trebuie."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Web & UX"

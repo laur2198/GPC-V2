@@ -2,6 +2,7 @@
 title: "Pagine locali: come fare SEO locale quando lavori in più province"
 slug: "pagine-locali-seo-locale"
 description: "Un esempio reale dal progetto ioana-balan.ro: 20 pagine locali, una per provincia. Cosa deve contenere una pagina locale per essere indicizzata e come collegarla alla conversione."
+seoDescription: "Un esempio reale da ioana-balan.ro: 20 pagine locali, una per provincia. Cosa serve a una pagina locale per essere indicizzata e portare contatti."
 publishDate: 2026-10-20
 author: "Laurențiu Bogdan"
 category: "Web & UX"

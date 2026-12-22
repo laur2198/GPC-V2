@@ -1,6 +1,7 @@
 ---
 title: "Cum calculezi ROAS-ul corect (și de ce platformele te mint)"
 description: "Ghid pragmatic pentru calcularea ROAS-ului real în 2026: blended view, tracking server-side, GA4 vs Meta vs Google și ce să faci când datele nu se potrivesc."
+seoDescription: "Cum calculezi ROAS-ul real în 2026: blended view, tracking server-side, GA4 vs Meta vs Google și ce faci când datele nu se potrivesc."
 publishDate: 2026-04-22
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

@@ -15,6 +15,12 @@ export const blogPost: Omit<typeof Ro, 'intro' | 'sections' | 'mdMetaTitles'> & 
     'perche-i-tuoi-annunci-non-portano-clienti': 'Perché i tuoi annunci non portano clienti | Ribalta',
     'sito-vetrina-vs-landing-page': 'Sito vetrina o landing page? | Ribalta',
   },
+  /** Meta descriptions of the articles whose excerpt is over 155 characters, written by hand. */
+  metaDescriptions: {
+    ioanaSpeed: 'Il sito di una cantante di musica popolare: punteggio PageSpeed da 61 a 90, contenuto principale in 3,2 secondi, non in 7,9. Cosa ho misurato e cambiato.',
+    pilotMeta: 'Test di traffico a budget ridotto per un’azienda di pietra naturale di Brașov: 855 visite, 0,88 lei a visita. Cosa mostrano i numeri e cosa no.',
+    stoneCalculator: 'Un calcolatore sul sito che dà un prezzo indicativo per piani, camini, scale e davanzali prima del preventivo. Perché l’ho fatto e come funziona.',
+  },
   metaTitles: {
     // Romanian only (never shown in IT).
     metaAdsBudget: 'Buget Facebook Ads în 2026: cât să pui deoparte | Ribalta',

@@ -1,6 +1,7 @@
 ---
 title: "Facebook Ads sau Google Ads pentru afacerea ta mică: cum alegi corect"
 description: "Ghid practic pentru antreprenori: când dau rezultate Google Ads, când Facebook Ads și cum alegi în funcție de industrie și buget, cu exemple reale din România."
+seoDescription: "Când dau rezultate Google Ads, când Facebook Ads și cum alegi în funcție de industrie și buget, cu exemple reale din România."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

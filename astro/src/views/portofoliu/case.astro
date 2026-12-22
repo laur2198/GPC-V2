@@ -71,7 +71,9 @@ const gallery = entry
 const next = nextCase(study.id, lang);
 const nextText = next ? caseText(m, next, lang) : undefined;
 const title = `${copy.documentTitle.replace('{client}', text.client)} | Ribalta Studio`;
-const description = fill(copy.metaDescription, { client: text.client, sector: text.sector, result: text.result });
+// Written by hand per case and language (i18n pages.caseStudy.metaByCase); BaseLayout fails the build above 155.
+const description = copy.metaByCase[study.id];
+if (!description) throw new Error(`Missing meta description for case "${study.id}" (${lang}): add it to i18n/${lang}/pages/caseStudy.ts → metaByCase.`);
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -86,7 +88,7 @@ const articleSchema = {
 
 <BaseLayout
   title={title}
-  description={description.length > 155 ? `${description.slice(0, 152).trimEnd()}…` : description}
+  description={description}
   locale={lang}
   noindex={draft}
   ogType="article"

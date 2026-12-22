@@ -2,6 +2,7 @@
 title: "Anatomia di una landing page che converte"
 slug: "anatomia-landing-page"
 description: "Cosa fa la differenza tra una pagina che vende e una che raccoglie polvere: struttura, copy, social proof, friction point e A/B testing — con esempi concreti."
+seoDescription: "Cosa separa una pagina che vende da una che raccoglie polvere: struttura, copy, social proof, friction point e A/B testing."
 publishDate: 2026-03-14
 author: "Laurențiu Bogdan"
 category: "Web & UX"

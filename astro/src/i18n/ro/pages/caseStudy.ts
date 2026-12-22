@@ -7,7 +7,14 @@ import { stories } from '../cases';
 // Only facts from the documents (design_planning.md §7). A gap stays a visible [placeholder].
 export const caseStudy = {
   /** <meta description> of a case page: "{client}", "{sector}", "{result}". */
-  metaDescription: 'Reportaj Ribalta Studio: {client}, {sector}. {result}. Ce am găsit, ce am făcut și ce s‑a schimbat, cu cifre măsurate.',
+  /** Meta description of each case page, written by hand (≤ 155 characters: the build fails above that). */
+  metaByCase: {
+    kokoro: 'Kokoro Ju Jitsu Academy, Brașov: din club sportiv în academie. Identitate nouă, site WordPress construit de la zero și un plan de conținut pe 14 zile.',
+    ioanaBalan: 'Ioana Bălan, solistă de muzică populară din București: site nou, 20 de pagini de zonă, una pe județ, prețuri publice și rezervare pe WhatsApp.',
+    bygTractari: 'BYG Tractări Sibiu: site nou cu 8 pagini de rută, câte una pentru fiecare țară de pe rutele spre România. Lansat în octombrie 2026.',
+    blazConcept: 'BLAZ Concept, case modulare pe structură metalică: 342 de cereri de ofertă la 2,86 lei fiecare, din prima campanie Meta.',
+    soulReset: 'Soul Reset, salon de masaj din Brașov construit de la zero: identitate, site cu scor 100 în PageSpeed și 19 recenzii Google de 5 stele.',
+  } as Record<string, string>,
   /** Legacy pages (the live site's text): labels of the extra fact rows and the gallery. */
   legacy: { website: 'Site', services: 'Ce am livrat', status: 'Stadiu', gallery: 'Galerie', galleryTitle: 'Proiectul în imagini' },
   /** "{client}" is replaced with the client's name. */

@@ -1,6 +1,7 @@
 ---
 title: "Cum alegi o agenție de marketing (și cum o eviți pe cea proastă)"
 description: "Checklist practic pentru antreprenori: ce întrebări să pui, ce semnale de alarmă să eviți și cum recunoști o agenție de marketing serioasă înainte să semnezi."
+seoDescription: "Checklist practic pentru antreprenori: ce întrebări pui, ce semnale de alarmă eviți și cum recunoști o agenție de marketing serioasă."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Strategy"

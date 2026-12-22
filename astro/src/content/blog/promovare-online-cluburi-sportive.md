@@ -1,6 +1,7 @@
 ---
 title: "Promovare online pentru cluburi sportive și săli: ce funcționează în 2026"
 description: "Ghid practic pentru cluburi de arte marțiale, săli de fitness și școli sportive: cum atragi membri noi online, ce canale folosești și ce greșeli te costă înscrieri."
+seoDescription: "Pentru cluburi de arte marțiale, săli de fitness și școli sportive: cum atragi membri noi online, ce canale folosești, ce greșeli eviți."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

@@ -2,6 +2,7 @@
 title: "Service-area pages: how to do local SEO when you work across several regions"
 slug: "service-area-pages-local-seo"
 description: "A real example from the ioana-balan.ro project: 20 local pages, one per county. What a service-area page needs to get indexed, and how to tie it to conversion."
+seoDescription: "A real example from ioana-balan.ro: 20 local pages, one per county. What a service-area page needs to get indexed, and how to tie it to conversion."
 publishDate: 2026-10-20
 author: "Laurențiu Bogdan"
 category: "Web & UX"

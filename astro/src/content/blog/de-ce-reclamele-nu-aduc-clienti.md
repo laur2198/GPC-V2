@@ -1,6 +1,7 @@
 ---
 title: "De ce reclamele tale nu aduc clienți: e campania sau landing page-ul?"
 description: "Plătești reclame și nu vin clienți? Înainte să dai vina pe Google sau Facebook, verifică unde se rupe lanțul: campania, oferta sau pagina pe care ajung oamenii."
+seoDescription: "Plătești reclame și nu vin clienți? Verifică unde se rupe lanțul: campania, oferta sau pagina pe care ajung oamenii."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

@@ -2,6 +2,7 @@
 title: "Marketing online per club sportivi e palestre: cosa funziona nel 2026"
 slug: "marketing-online-club-sportivi"
 description: "Guida pratica per club di arti marziali, palestre e scuole sportive: come attirare nuovi membri online, quali canali usare e gli errori che ti costano iscrizioni."
+seoDescription: "Per club di arti marziali, palestre e scuole sportive: come attirare nuovi iscritti online, quali canali usare, quali errori evitare."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

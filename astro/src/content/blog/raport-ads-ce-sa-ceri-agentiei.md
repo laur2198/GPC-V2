@@ -1,6 +1,7 @@
 ---
 title: "Raportul tău lunar are cinci rânduri. Nu e un raport, e o chitanță."
 description: "Afișări, click-uri, CPC, buget cheltuit. Dacă raportul se oprește aici, nu afli ce să faci luna viitoare. Ce lipsește și ce decizie deblochează fiecare cifră."
+seoDescription: "Afișări, click-uri, CPC, buget cheltuit. Dacă raportul se oprește aici, nu afli ce să faci luna viitoare. Ce lipsește și ce decizie aduce fiecare cifră."
 publishDate: 2026-10-05
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

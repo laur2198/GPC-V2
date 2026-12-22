@@ -1,6 +1,7 @@
 ---
 title: "Anatomia unui landing page care convertește"
 description: "Ce face diferența între o pagină care vinde și una care colectează praf: structură, copy, social proof, friction points și A/B testing — cu exemple concrete."
+seoDescription: "Ce separă o pagină care vinde de una care colectează praf: structură, copy, social proof, friction points și A/B testing."
 publishDate: 2026-03-14
 author: "Laurențiu Bogdan"
 category: "Web & UX"

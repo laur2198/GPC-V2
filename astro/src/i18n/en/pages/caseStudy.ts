@@ -1,29 +1,34 @@
 import type { caseStudy as Ro } from '../../ro/pages/caseStudy';
 
-// EN: the case study (report) page template labels and the short BYG Tractări page. `stories` (the long case pages)
+// EN: the case study (feature) page template labels and the short BYG Tractări page. `stories` (the long case pages)
 // are drafts and stay Romanian only, so they are not part of this file.
 export const caseStudy: Omit<typeof Ro, 'stories'> = {
-  metaDescription: '{client}, {sector}: {result}. What I found, what I did, what changed.',
+  /** Meta description of each case page, written by hand (≤ 155 characters: the build fails above that). */
+  metaByCase: {
+    kokoro: 'Kokoro Ju Jitsu Academy, Brasov: from sports club to academy. A new identity, a WordPress site built from scratch and a 14-day content plan.',
+    ioanaBalan: 'Ioana Bălan, a folk singer from Bucharest: a new website, 20 area pages (one per county), public prices and booking on WhatsApp.',
+    bygTractari: 'BYG Tractări Sibiu: a new website with 8 route pages, one per country on its towing routes to Romania. Launched in October 2026.',
+  },
   legacy: { website: 'Website', services: 'What I delivered', status: 'Status', gallery: 'Gallery', galleryTitle: 'The project in pictures' },
   documentTitle: '{client} case study',
-  folio: 'Report',
+  folio: 'Feature',
   hero: {
-    rubric: 'Report',
-    openingLabel: 'The report’s opening image',
+    rubric: 'Feature',
+    openingLabel: 'The feature’s opening image',
   },
   facts: {
-    title: 'Report fact sheet',
+    title: 'Feature fact sheet',
     client: 'Client',
     city: 'City',
     services: 'Services',
     period: 'Period',
-    toc: 'In this report',
+    toc: 'In this feature',
   },
   report: {
-    kicker: 'The report’s figure',
+    kicker: 'The feature’s figure',
     source: 'Source',
     period: 'Period',
-    moreTitle: 'More figures from the report',
+    moreTitle: 'More figures from the feature',
     byCase: {
       blazConcept: { source: 'Meta Ads', figurePeriod: '30.10 – 18.12.2026', period: 'September – December 2026' },
       soulReset: { source: 'Google Maps', figurePeriod: 'as of 18.12.2026', period: 'September – December 2026' },
@@ -48,9 +53,9 @@ export const caseStudy: Omit<typeof Ro, 'stories'> = {
     },
   },
   next: {
-    eyebrow: 'Next report',
-    action: 'Read the report',
-    backToAll: 'All reports',
+    eyebrow: 'Next feature',
+    action: 'Read the feature',
+    backToAll: 'All features',
   },
   cases: {
     bygTractari: {

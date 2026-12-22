@@ -17,6 +17,12 @@ export const blogPost = {
     'raport-ads-ce-sa-ceri-agentiei': 'Ce să ceri în raportul lunar de reclame | Ribalta',
     'site-de-prezentare-vs-landing-page': 'Site de prezentare sau landing page? | Ribalta',
   },
+  /** Meta descriptions of the articles whose excerpt is over 155 characters, written by hand. */
+  metaDescriptions: {
+    ioanaSpeed: 'Scorul PageSpeed al site‑ului unei soliste de muzică populară a urcat de la 61 la 90, iar conținutul principal apare în 3,2 secunde, nu în 7,9.',
+    pilotMeta: 'Pilot de trafic cu buget mic pentru o firmă de piatră naturală din Brașov: 855 de vizite, 0,88 lei pe vizită. Ce arată cifrele și ce nu știm.',
+    stoneCalculator: 'Un calculator pe site care dă un preț orientativ pentru blaturi, șeminee, scări și glafuri, înainte de cererea de ofertă. De ce și cum funcționează.',
+  } as Record<string, string>,
   metaTitles: {
     metaAdsBudget: 'Buget Facebook Ads în 2026: cât să pui deoparte | Ribalta',
     ioanaSpeed: 'De la 7,9 la 3,2 secunde: site mai rapid pe mobil | Ribalta',

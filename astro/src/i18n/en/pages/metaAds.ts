@@ -18,7 +18,7 @@ export const metaAds: typeof Ro = {
     pilot: {
       kicker: 'Meta Ads pilot · May 2026',
       sentence: 'website visits from {budget} spent. A visit cost {cost} lei.',
-      link: 'Read the report',
+      link: 'Read the feature',
     },
   },
   deliverables: {
@@ -65,14 +65,14 @@ export const metaAds: typeof Ro = {
     ],
   },
   relatedCase: {
-    folio: 'Report',
-    eyebrow: 'Report · Ads',
+    folio: 'Feature',
+    eyebrow: 'Feature · Ads',
     title: 'What it looks like in practice.',
     intro: 'A traffic pilot for a company in Brașov. The figures are real, with a source and a period.',
     metricsLabel: 'The pilot’s figures',
     reportTitle: '{visits} visits from {budget}.',
     slot: '[Fotografie reală de la client – de adăugat]',
-    read: 'Read the report',
+    read: 'Read the feature',
   },
   faq: {
     folio: 'Questions',

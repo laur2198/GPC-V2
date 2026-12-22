@@ -2,6 +2,7 @@
 title: "Perché i tuoi annunci non portano clienti: è la campagna o la landing page?"
 slug: "perche-i-tuoi-annunci-non-portano-clienti"
 description: "Paghi gli annunci e non arrivano clienti? Prima di dare la colpa a Google o Facebook, controlla dove si spezza la catena: la campagna, l'offerta o la pagina di arrivo."
+seoDescription: "Paghi gli annunci e non arrivano clienti? Controlla dove si spezza la catena: la campagna, l'offerta o la pagina di arrivo."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

@@ -3,7 +3,12 @@ import type { caseStudy as Ro } from '../../ro/pages/caseStudy';
 // IT: the case-study (reportage) page labels and the short BYG Tractări template. `stories` (the long case pages, drafts
 // included) is left out on purpose: it falls back to Romanian. Bracketed [… — de completat] placeholders stay in Romanian.
 export const caseStudy: Omit<typeof Ro, 'stories'> = {
-  metaDescription: 'Reportage Ribalta Studio: {client}, {sector}. {result}. Cosa ho trovato, cosa ho fatto e cosa è cambiato, con numeri misurati.',
+  /** Meta description of each case page, written by hand (≤ 155 characters: the build fails above that). */
+  metaByCase: {
+    kokoro: 'Kokoro Ju Jitsu Academy, Brasov: da club sportivo ad accademia. Nuova identità, sito WordPress fatto da zero e un piano di contenuti di 14 giorni.',
+    ioanaBalan: 'Ioana Bălan, cantante di musica popolare di Bucarest: nuovo sito, 20 pagine locali, una per provincia, prezzi pubblici e prenotazione su WhatsApp.',
+    bygTractari: 'BYG Tractări Sibiu: nuovo sito con 8 pagine di tratta, una per ogni Paese delle sue tratte verso la Romania. Online da ottobre 2026.',
+  },
   legacy: { website: 'Sito', services: 'Cosa ho consegnato', status: 'Stato', gallery: 'Galleria', galleryTitle: 'Il progetto in immagini' },
   documentTitle: '{client} — caso studio',
   folio: 'Reportage',

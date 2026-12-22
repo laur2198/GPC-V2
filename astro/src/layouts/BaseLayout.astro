@@ -95,6 +95,10 @@ const canonical = new URL(Astro.url.pathname, site).toString();
 // Routes (locale-agnostic) that have a programmatically-generated OG image.
 // RO masters live at /og/<route>.png; en/it variants at /og/<locale>/<route>.png
 // — see src/pages/og/[...route].ts.
+// Meta descriptions are written by hand and never cut automatically: one over 155 characters fails the build.
+if (description && description.length > 155) {
+  throw new Error(`Meta description over 155 characters (${description.length}) on ${Astro.url.pathname}: "${description}"`);
+}
 const OG_ROUTES = new Set([
   'index', 'servicii', 'preturi', 'despre', 'procesul', 'contact', 'portofoliu',
   'servicii/meta-ads', 'servicii/google-ads', 'servicii/social-media',

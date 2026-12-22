@@ -2,6 +2,7 @@
 title: "Facebook Ads or Google Ads for your small business: how to choose right"
 slug: "facebook-ads-vs-google-ads"
 description: "A practical guide for entrepreneurs: when Google Ads delivers, when Facebook Ads does, and how to choose based on your industry and budget — with real examples."
+seoDescription: "When Google Ads delivers, when Facebook Ads does, and how to choose based on your industry and budget, with real examples from Romania."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

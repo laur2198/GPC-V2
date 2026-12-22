@@ -2,6 +2,7 @@
 title: "Online marketing for sports clubs and gyms: what works in 2026"
 slug: "online-marketing-sports-clubs"
 description: "A practical guide for martial arts clubs, fitness gyms, and sports schools: how to attract new members online, which channels to use, and the mistakes that cost you sign-ups."
+seoDescription: "For martial arts clubs, gyms and sports schools: how to attract new members online, which channels to use and the mistakes that cost sign-ups."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

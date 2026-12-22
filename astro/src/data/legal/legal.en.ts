@@ -305,7 +305,7 @@ export const terms: LegalDocData = {
 export const cookies: LegalDocData = {
   metaTitle: 'Cookie Policy — Green Pheonix Concept',
   metaDescription:
-    'What cookies we use on greenpheonixconcept.com: necessary, analytics (GA4, Clarity) and marketing (Meta, TikTok), duration, legal basis and how to manage them.',
+    'The cookies on greenpheonixconcept.com: necessary, analytics (GA4, Clarity) and marketing (Meta, TikTok), duration, legal basis and how to manage them.',
   title: 'Cookie Policy',
   subtitle: 'What cookies we use, why, and how you can control them.',
   lastUpdated: '2026-11-25',

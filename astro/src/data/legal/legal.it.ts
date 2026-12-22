@@ -12,7 +12,7 @@ const DISCLAIMER =
 export const privacy: LegalDocData = {
   metaTitle: 'Informativa sulla Privacy — Green Pheonix Concept',
   metaDescription:
-    'Informativa sulla privacy di Green Pheonix Concept SRL: quali dati raccogliamo, base giuridica, destinatari, trasferimenti, conservazione e i tuoi diritti GDPR.',
+    'Informativa privacy di Green Pheonix Concept SRL: quali dati raccogliamo, base giuridica, destinatari, trasferimenti, conservazione, diritti GDPR.',
   title: 'Informativa sulla Privacy',
   subtitle:
     'Come raccogliamo, utilizziamo e proteggiamo i tuoi dati, ai sensi del Regolamento (UE) 2016/679 (GDPR).',
@@ -169,7 +169,7 @@ export const privacy: LegalDocData = {
 export const terms: LegalDocData = {
   metaTitle: 'Termini e Condizioni — Green Pheonix Concept',
   metaDescription:
-    'I termini e le condizioni di utilizzo del sito e dei servizi di Green Pheonix Concept SRL: contrattualizzazione, prezzi, proprietà intellettuale, responsabilità, controversie.',
+    'Termini e condizioni del sito e dei servizi di Green Pheonix Concept SRL: contratti, prezzi, proprietà intellettuale, responsabilità, controversie.',
   title: 'Termini e Condizioni',
   subtitle: 'Le condizioni di utilizzo del sito e dei servizi di Green Pheonix Concept.',
   lastUpdated: '2026-06-02',
@@ -305,7 +305,7 @@ export const terms: LegalDocData = {
 export const cookies: LegalDocData = {
   metaTitle: 'Politica sui Cookie — Green Pheonix Concept',
   metaDescription:
-    'Quali cookie utilizziamo su greenpheonixconcept.com: necessari, analitici (GA4, Clarity) e di marketing (Meta, TikTok), durata, base giuridica e come gestirli.',
+    'I cookie su greenpheonixconcept.com: necessari, analitici (GA4, Clarity) e di marketing (Meta, TikTok), durata, base giuridica e come gestirli.',
   title: 'Politica sui Cookie',
   subtitle: 'Quali cookie utilizziamo, perché e come puoi controllarli.',
   lastUpdated: '2026-11-25',

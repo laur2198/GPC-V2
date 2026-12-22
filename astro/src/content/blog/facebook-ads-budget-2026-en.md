@@ -2,6 +2,7 @@
 title: "What's a starting Facebook Ads budget in 2026?"
 slug: "facebook-ads-budget-2026"
 description: "Concrete recommendations per vertical: DTC e-commerce, B2B lead-gen, local services, medical. Why minimum budget went up in 2026 and how to avoid the learning-phase trap."
+seoDescription: "Recommendations per vertical: DTC e-commerce, B2B lead-gen, local services, medical. Why the minimum budget went up in 2026 and the learning-phase trap."
 publishDate: 2026-02-08
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

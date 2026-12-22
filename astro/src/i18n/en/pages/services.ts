@@ -20,7 +20,7 @@ export const services: typeof Ro = {
     listLabel: 'The four services',
     pilotLine: 'visits from {budget}',
     pilotSource: 'Meta Ads, May 2026',
-    pilotLink: 'Read the report',
+    pilotLink: 'Read the feature',
     slots: {
       reel: { label: '[Cadru din Reels – de adăugat]', note: 'a frame from a real Reel' },
       capture: { label: '[Captură reală – de adăugat]', note: 'a real screenshot from a project' },

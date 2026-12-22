@@ -1,6 +1,7 @@
 ---
 title: "Pagini de zonă: cum construiești SEO local când lucrezi în mai multe județe"
 description: "Exemplu real din proiectul ioana-balan.ro: 20 de pagini locale, una pe județ. Ce trebuie să conțină o pagină de zonă ca să fie indexată și cum o legi de conversie."
+seoDescription: "Exemplu real din ioana-balan.ro: 20 de pagini locale, una pe județ. Ce trebuie să conțină o pagină de zonă ca să fie indexată și să aducă cereri."
 publishDate: 2026-10-20
 author: "Laurențiu Bogdan"
 category: "Web & UX"

@@ -15,6 +15,12 @@ export const blogPost: Omit<typeof Ro, 'intro' | 'sections' | 'mdMetaTitles'> & 
     'what-to-ask-for-in-your-ads-report': 'What to ask for in your monthly ad report | Ribalta',
     'why-your-ads-dont-bring-clients': 'Why your ads don’t bring clients | Ribalta',
   },
+  /** Meta descriptions of the articles whose excerpt is over 155 characters, written by hand. */
+  metaDescriptions: {
+    ioanaSpeed: 'A Romanian folk singer’s website: PageSpeed score up from 61 to 90, main content now visible in 3.2 seconds, not 7.9. What I measured and changed.',
+    pilotMeta: 'A small-budget traffic pilot for a natural-stone company in Brașov: 855 visits, 0.88 lei per visit. What the figures show and what we don’t know.',
+    stoneCalculator: 'A calculator on the website that gives a guide price for worktops, fireplaces, stairs and window sills before a quote request. Why and how it works.',
+  },
   metaTitles: {
     // Romanian only (never shown in English): copied verbatim.
     metaAdsBudget: 'Buget Facebook Ads în 2026: cât să pui deoparte | Ribalta',

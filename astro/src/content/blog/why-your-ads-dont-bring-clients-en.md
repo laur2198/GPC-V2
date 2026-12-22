@@ -2,6 +2,7 @@
 title: "Why your ads don't bring clients: is it the campaign or the landing page?"
 slug: "why-your-ads-dont-bring-clients"
 description: "Paying for ads and no clients show up? Before you blame Google or Facebook, check where the chain breaks: the campaign, the offer, or the page people land on."
+seoDescription: "Paying for ads and no clients show up? Check where the chain breaks: the campaign, the offer or the page people land on."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

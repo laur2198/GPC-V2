@@ -7,6 +7,8 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Hand-written meta description when `description` is longer than 155 characters (the build fails above 155).
+    seoDescription: z.string().max(155).optional(),
     publishDate: z.coerce.date(),
     author: z.string(),
     category: z.string(),

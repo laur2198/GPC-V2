@@ -1,6 +1,7 @@
 ---
 title: "Cu ce buget Facebook Ads pornești în 2026?"
 description: "Recomandări concrete pe vertical: e-commerce DTC, lead-gen B2B, servicii locale, medical. De ce bugetul minim a crescut în 2026 și cum eviți capcana faza de învățare."
+seoDescription: "Recomandări pe vertical: e-commerce DTC, lead-gen B2B, servicii locale, medical. De ce a crescut bugetul minim în 2026 și capcana fazei de învățare."
 publishDate: 2026-02-08
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

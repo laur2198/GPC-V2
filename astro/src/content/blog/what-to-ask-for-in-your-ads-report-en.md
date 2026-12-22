@@ -2,6 +2,7 @@
 title: "Your monthly ad report has five rows. That's a receipt, not a report."
 slug: "what-to-ask-for-in-your-ads-report"
 description: "Impressions, clicks, CPC, spend. If the report stops there, you learn nothing about next month. What's missing from most ad reports, and why each breakdown matters."
+seoDescription: "Impressions, clicks, CPC, spend. If the report stops there, you learn nothing about next month. What most ad reports miss and why each breakdown matters."
 publishDate: 2026-10-05
 author: "Laurențiu Bogdan"
 category: "Performance Marketing"

@@ -2,6 +2,7 @@
 title: "Come scegliere un'agenzia di marketing (e come evitare quella sbagliata)"
 slug: "come-scegliere-agenzia-marketing"
 description: "Checklist pratica per imprenditori: quali domande fare, quali campanelli d'allarme evitare e come riconoscere un'agenzia di marketing seria prima di firmare."
+seoDescription: "Checklist pratica per imprenditori: quali domande fare, quali campanelli d'allarme evitare e come riconoscere un'agenzia seria."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Strategy"

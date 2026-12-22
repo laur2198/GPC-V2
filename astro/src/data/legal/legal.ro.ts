@@ -191,7 +191,7 @@ export const privacy: LegalDocData = {
 export const terms: LegalDocData = {
   metaTitle: 'Termeni și Condiții — Green Pheonix Concept',
   metaDescription:
-    'Termenii și condițiile de utilizare a site-ului și serviciilor Green Pheonix Concept SRL: contractare, prețuri, proprietate intelectuală, răspundere, litigii.',
+    'Termenii de utilizare a site-ului și a serviciilor Green Pheonix Concept SRL: contractare, prețuri, proprietate intelectuală, răspundere, litigii.',
   title: 'Termeni și Condiții',
   subtitle: 'Condițiile de utilizare a site-ului și a serviciilor Green Pheonix Concept.',
   lastUpdated: '2026-06-02',

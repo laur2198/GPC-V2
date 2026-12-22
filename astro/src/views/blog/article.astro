@@ -82,7 +82,7 @@ const quickAfter = !ctaAfter && sections.length >= 3 ? Math.floor((sections.leng
 
 // ---- Head ------------------------------------------------------------------------------------------------------------
 const title = (entry.source === 'ribalta' && id ? (copy.metaTitles as Record<string, string>)[id] : (copy.mdMetaTitles as Record<string, string>)[entry.slug]) ?? `${entry.title} | Ribalta Studio`;
-const description = metaDescription(md?.data.description && entry.source === 'md' ? md.data.description : entry.excerpt);
+const description = metaDescription(entry.source === 'md' && md ? (md.data.seoDescription ?? md.data.description) : ((id && copy.metaDescriptions[id]) ?? entry.excerpt));
 const mdAll = await getCollection('blog');
 const clusters = buildClusters(mdAll.map((p) => ({ slug: p.slug, ...p.data })));
 const twin = mdAll.find((p) => p.slug === entry.slug && p.data.language === lang);

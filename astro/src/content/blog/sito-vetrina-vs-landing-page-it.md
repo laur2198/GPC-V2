@@ -2,6 +2,7 @@
 title: "Sito vetrina vs landing page: cosa ti serve davvero per portare clienti"
 slug: "sito-vetrina-vs-landing-page"
 description: "Non sai se ti serve un sito completo o una landing page? Ti spiego la differenza reale, quando usare ciascuno e come evitare di pagare per ciò che non ti serve."
+seoDescription: "Sito completo o landing page? La differenza reale, quando usare l'uno o l'altra e come non pagare per ciò che non ti serve."
 publishDate: 2026-06-17
 author: "Laurențiu Bogdan"
 category: "Web & UX"

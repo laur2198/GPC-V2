@@ -1,0 +1,149 @@
+url_vechi,limba,tip_pagina,url_nou,actiune,motiv
+/,ro,acasă,/,pastreaza,Coperta Ribalta (sections/home)
+/blog/,ro,blog (listă),/blog/,pastreaza,Ribalta /blog
+/blog/buget-facebook-ads-2026/,ro,articol,/blog/buget-facebook-ads-2026/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/case-study-academia-kokoro/,ro,articol,/portofoliu/academia-kokoro-rebrand/,301,"DE CONFIRMAT: titlul și teza articolului sunt „+595%” (interzis); fără cifră nu rămâne articol; același subiect e acoperit de studiul de caz Kokoro, care rămâne. Alternativa: pastreaza cu titlu și intro rescrise"
+/blog/cum-alegi-agentie-marketing/,ro,articol,/blog/cum-alegi-agentie-marketing/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/cum-calculezi-roas/,ro,articol,/blog/cum-calculezi-roas/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/de-ce-reclamele-nu-aduc-clienti/,ro,articol,/blog/de-ce-reclamele-nu-aduc-clienti/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/facebook-ads-sau-google-ads/,ro,articol,/blog/facebook-ads-sau-google-ads/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/landing-page-care-converteste/,ro,articol,/blog/landing-page-care-converteste/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/pagini-de-zona-seo-local/,ro,articol,/blog/pagini-de-zona-seo-local/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/promovare-online-cluburi-sportive/,ro,articol,/blog/promovare-online-cluburi-sportive/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/raport-ads-ce-sa-ceri-agentiei/,ro,articol,/blog/raport-ads-ce-sa-ceri-agentiei/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/blog/site-de-prezentare-vs-landing-page/,ro,articol,/blog/site-de-prezentare-vs-landing-page/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/contact/,ro,contact,/contact/,pastreaza,Ribalta /contact; formular Formspree mjgznoda păstrat
+/despre/,ro,despre,/despre/,pastreaza,Ribalta /despre
+/en/,en,acasă,/en/,pastreaza,Coperta Ribalta (sections/home)
+/en/blog/,en,blog (listă),/en/blog/,pastreaza,Ribalta /blog
+/en/blog/calculate-roas-correctly/,en,articol,/en/blog/calculate-roas-correctly/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/facebook-ads-budget-2026/,en,articol,/en/blog/facebook-ads-budget-2026/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/facebook-ads-vs-google-ads/,en,articol,/en/blog/facebook-ads-vs-google-ads/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/how-to-choose-marketing-agency/,en,articol,/en/blog/how-to-choose-marketing-agency/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/landing-page-anatomy/,en,articol,/en/blog/landing-page-anatomy/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/online-marketing-sports-clubs/,en,articol,/en/blog/online-marketing-sports-clubs/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/service-area-pages-local-seo/,en,articol,/en/blog/service-area-pages-local-seo/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/website-vs-landing-page/,en,articol,/en/blog/website-vs-landing-page/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/what-to-ask-for-in-your-ads-report/,en,articol,/en/blog/what-to-ask-for-in-your-ads-report/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/blog/why-your-ads-dont-bring-clients/,en,articol,/en/blog/why-your-ads-dont-bring-clients/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/en/contact/,en,contact,/en/contact/,pastreaza,Ribalta /contact; formular Formspree mjgznoda păstrat
+/en/cookie-policy/,en,legal (cookies),/en/cookie-policy/,pastreaza,"decizie: slug actual păstrat, design nou"
+/en/despre/,en,despre,/en/despre/,pastreaza,Ribalta /despre
+/en/portofoliu/,en,portofoliu,/en/portofoliu/,pastreaza,Ribalta /portofoliu
+/en/portofoliu/academia-kokoro-rebrand/,en,studiu de caz,/en/portofoliu/academia-kokoro-rebrand/,pastreaza,"decizie: rămâne public/indexat; text existent în design nou, fără +595% și fără cifre fără sursă (până la varianta Ribalta finală)"
+/en/portofoliu/byg-tractari-sibiu/,en,studiu de caz,/en/portofoliu/byg-tractari-sibiu/,pastreaza,slug vechi păstrat; conținut din Ribalta (layout classic); tradus în faza 4
+/en/portofoliu/ioana-balan-seo-local/,en,studiu de caz,/en/portofoliu/ioana-balan-seo-local/,pastreaza,"decizie: rămâne public/indexat; text existent în design nou, fără cifre fără sursă (până la varianta Ribalta finală)"
+/en/portofoliu/lemet-stone-plugin-marketing/,en,studiu de caz,/en/blog/natural-stone-price-calculator/,301,"Lemet Stone nu se numește; spre articolul anonim despre calculator; scos din sitemap (articolul EN/IT se creează în faza 4; dacă nu se traduce, ținta devine /en/portofoliu/)"
+/en/preturi/,en,prețuri,/en/preturi/,pastreaza,Ribalta /preturi
+/en/privacy-policy/,en,legal (confidențialitate),/en/privacy-policy/,pastreaza,"decizie: slug actual păstrat, design nou"
+/en/procesul/,en,proces,/en/procesul/,pastreaza,Ribalta /procesul (același slug)
+/en/servicii/,en,servicii (Cuprins),/en/servicii/,pastreaza,Ribalta /servicii
+/en/servicii/content-production/,en,pagină de serviciu,/en/servicii/content-production/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/en/servicii/google-ads/,en,pagină de serviciu,/en/servicii/google-ads/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/en/servicii/meta-ads/,en,pagină de serviciu,/en/servicii/meta-ads/,pastreaza,Ribalta Meta Ads (sections/metaAds)
+/en/servicii/social-media/,en,pagină de serviciu,/en/servicii/social-media/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/en/servicii/strategie-audit/,en,pagină de serviciu,/en/servicii/strategie-audit/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/en/servicii/web-development/,en,pagină de serviciu,/en/servicii/web-development/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/en/terms-of-service/,en,legal (termeni),/en/terms-of-service/,pastreaza,"decizie: slug actual păstrat, design nou"
+/it/,it,acasă,/it/,pastreaza,Coperta Ribalta (sections/home)
+/it/blog/,it,blog (listă),/it/blog/,pastreaza,Ribalta /blog
+/it/blog/anatomia-landing-page/,it,articol,/it/blog/anatomia-landing-page/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/budget-facebook-ads-2026/,it,articol,/it/blog/budget-facebook-ads-2026/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/come-calcolare-roas/,it,articol,/it/blog/come-calcolare-roas/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/come-scegliere-agenzia-marketing/,it,articol,/it/blog/come-scegliere-agenzia-marketing/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/cosa-chiedere-nel-report-ads/,it,articol,/it/blog/cosa-chiedere-nel-report-ads/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/facebook-ads-o-google-ads/,it,articol,/it/blog/facebook-ads-o-google-ads/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/marketing-online-club-sportivi/,it,articol,/it/blog/marketing-online-club-sportivi/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/pagine-locali-seo-locale/,it,articol,/it/blog/pagine-locali-seo-locale/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/perche-i-tuoi-annunci-non-portano-clienti/,it,articol,/it/blog/perche-i-tuoi-annunci-non-portano-clienti/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/blog/sito-vetrina-vs-landing-page/,it,articol,/it/blog/sito-vetrina-vs-landing-page/,pastreaza,"decizie: articol existent păstrat; text existent, design nou; verificat 595/1,1M/Lemet"
+/it/contact/,it,contact,/it/contact/,pastreaza,Ribalta /contact; formular Formspree mjgznoda păstrat
+/it/despre/,it,despre,/it/despre/,pastreaza,Ribalta /despre
+/it/informativa-privacy/,it,legal (confidențialitate),/it/informativa-privacy/,pastreaza,"decizie: slug actual păstrat, design nou"
+/it/politica-cookies/,it,legal (cookies),/it/politica-cookies/,pastreaza,"decizie: slug actual păstrat, design nou"
+/it/portofoliu/,it,portofoliu,/it/portofoliu/,pastreaza,Ribalta /portofoliu
+/it/portofoliu/academia-kokoro-rebrand/,it,studiu de caz,/it/portofoliu/academia-kokoro-rebrand/,pastreaza,"decizie: rămâne public/indexat; text existent în design nou, fără +595% și fără cifre fără sursă (până la varianta Ribalta finală)"
+/it/portofoliu/byg-tractari-sibiu/,it,studiu de caz,/it/portofoliu/byg-tractari-sibiu/,pastreaza,slug vechi păstrat; conținut din Ribalta (layout classic); tradus în faza 4
+/it/portofoliu/ioana-balan-seo-local/,it,studiu de caz,/it/portofoliu/ioana-balan-seo-local/,pastreaza,"decizie: rămâne public/indexat; text existent în design nou, fără cifre fără sursă (până la varianta Ribalta finală)"
+/it/portofoliu/lemet-stone-plugin-marketing/,it,studiu de caz,/it/blog/calcolatore-prezzo-pietra-naturale/,301,"Lemet Stone nu se numește; spre articolul anonim despre calculator; scos din sitemap (articolul EN/IT se creează în faza 4; dacă nu se traduce, ținta devine /it/portofoliu/)"
+/it/preturi/,it,prețuri,/it/preturi/,pastreaza,Ribalta /preturi
+/it/procesul/,it,proces,/it/procesul/,pastreaza,Ribalta /procesul (același slug)
+/it/servicii/,it,servicii (Cuprins),/it/servicii/,pastreaza,Ribalta /servicii
+/it/servicii/content-production/,it,pagină de serviciu,/it/servicii/content-production/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/it/servicii/google-ads/,it,pagină de serviciu,/it/servicii/google-ads/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/it/servicii/meta-ads/,it,pagină de serviciu,/it/servicii/meta-ads/,pastreaza,Ribalta Meta Ads (sections/metaAds)
+/it/servicii/social-media/,it,pagină de serviciu,/it/servicii/social-media/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/it/servicii/strategie-audit/,it,pagină de serviciu,/it/servicii/strategie-audit/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/it/servicii/web-development/,it,pagină de serviciu,/it/servicii/web-development/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/it/termini-condizioni/,it,legal (termeni),/it/termini-condizioni/,pastreaza,"decizie: slug actual păstrat, design nou"
+/politica-confidentialitate/,ro,legal (confidențialitate),/politica-confidentialitate/,pastreaza,"decizie: slug actual păstrat, design nou"
+/politica-cookies/,ro,legal (cookies),/politica-cookies/,pastreaza,"decizie: slug actual păstrat, design nou"
+/portofoliu/,ro,portofoliu,/portofoliu/,pastreaza,Ribalta /portofoliu
+/portofoliu/academia-kokoro-rebrand/,ro,studiu de caz,/portofoliu/academia-kokoro-rebrand/,pastreaza,"decizie: rămâne public/indexat; text existent în design nou, fără +595% și fără cifre fără sursă (până la varianta Ribalta finală)"
+/portofoliu/byg-tractari-sibiu/,ro,studiu de caz,/portofoliu/byg-tractari-sibiu/,pastreaza,slug vechi păstrat; conținut din Ribalta (layout classic)
+/portofoliu/ioana-balan-seo-local/,ro,studiu de caz,/portofoliu/ioana-balan-seo-local/,pastreaza,"decizie: rămâne public/indexat; text existent în design nou, fără cifre fără sursă (până la varianta Ribalta finală)"
+/portofoliu/lemet-stone-plugin-marketing/,ro,studiu de caz,/blog/calculator-pret-piatra-naturala/,301,Lemet Stone nu se numește; spre articolul anonim despre calculator; scos din sitemap
+/preturi/,ro,prețuri,/preturi/,pastreaza,Ribalta /preturi
+/procesul/,ro,proces,/procesul/,pastreaza,Ribalta /procesul (același slug)
+/servicii/,ro,servicii (Cuprins),/servicii/,pastreaza,Ribalta /servicii
+/servicii/content-production/,ro,pagină de serviciu,/servicii/content-production/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/servicii/google-ads/,ro,pagină de serviciu,/servicii/google-ads/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/servicii/meta-ads/,ro,pagină de serviciu,/servicii/meta-ads/,pastreaza,Ribalta Meta Ads (sections/metaAds)
+/servicii/social-media/,ro,pagină de serviciu,/servicii/social-media/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/servicii/strategie-audit/,ro,pagină de serviciu,/servicii/strategie-audit/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/servicii/web-development/,ro,pagină de serviciu,/servicii/web-development/,pastreaza,"decizie: rămâne ca pagină; text existent, design nou, prețuri din sursa unică"
+/termeni-conditii/,ro,legal (termeni),/termeni-conditii/,pastreaza,"decizie: slug actual păstrat, design nou"
+/multumim/,ro,mulțumire formular,/multumim/,pastreaza,în afara sitemap (noindex); ținta redirectului Formspree
+/en/thank-you/,en,mulțumire formular,/en/thank-you/,pastreaza,în afara sitemap (noindex)
+/it/grazie/,it,mulțumire formular,/it/grazie/,pastreaza,în afara sitemap (noindex)
+/404.html,—,404,/404.html,pastreaza,Ribalta „Pagina lipsă din revistă”
+/rss.xml,ro,feed,/rss.xml,pastreaza,feed RSS; doar articole publicate
+/en/rss.xml,en,feed,/en/rss.xml,pastreaza,feed RSS
+/it/rss.xml,it,feed,/it/rss.xml,pastreaza,feed RSS
+/llms.txt,ro,llms.txt,/llms.txt,pastreaza,"rescris: Ribalta, prețuri noi, fără Lemet/595"
+/en/llms.txt,en,llms.txt,/en/llms.txt,pastreaza,rescris
+/it/llms.txt,it,llms.txt,/it/llms.txt,pastreaza,rescris
+/sitemap-index.xml,—,sitemap,/sitemap-index.xml,pastreaza,regenerat fără ciorne și fără Lemet
+/index.html,ro,redirect existent,/,301,redirect existent în _redirects; ținta rămâne validă
+/servicii-ads.html,ro,redirect existent,/servicii/meta-ads/,301,redirect existent în _redirects; ținta rămâne validă
+/servicii-web.html,ro,redirect existent,/servicii/web-development/,301,redirect existent în _redirects; ținta rămâne validă
+/portofoliu.html,ro,redirect existent,/portofoliu/,301,redirect existent în _redirects; ținta rămâne validă
+/despre.html,ro,redirect existent,/despre/,301,redirect existent în _redirects; ținta rămâne validă
+/contact.html,ro,redirect existent,/contact/,301,redirect existent în _redirects; ținta rămâne validă
+/politica.html,ro,redirect existent,/politica-confidentialitate/,301,redirect existent în _redirects; ținta rămâne validă
+/blog.html,ro,redirect existent,/blog/,301,redirect existent în _redirects; ținta rămâne validă
+/blog-facebook-ads.html,ro,redirect existent,/blog/buget-facebook-ads-2026/,301,redirect existent în _redirects; ținta rămâne validă
+/blog-roas.html,ro,redirect existent,/blog/cum-calculezi-roas/,301,redirect existent în _redirects; ținta rămâne validă
+/blog-site-conversii.html,ro,redirect existent,/blog/landing-page-care-converteste/,301,redirect existent în _redirects; ținta rămâne validă
+/landing-ecommerce.html,ro,redirect existent,/servicii/web-development/,301,redirect existent în _redirects; ținta rămâne validă
+/landing-horeca.html,ro,redirect existent,/servicii/web-development/,301,redirect existent în _redirects; ținta rămâne validă
+/landing-transportatori.html,ro,redirect existent,/servicii/meta-ads/,301,redirect existent în _redirects; ținta rămâne validă
+/studiu-caz-bpd.html,ro,redirect existent,/portofoliu/,301,redirect existent în _redirects; ținta rămâne validă
+/proiect-detaliu.html,ro,redirect existent,/portofoliu/,301,redirect existent în _redirects; ținta rămâne validă
+/servicii-ads,ro,redirect existent,/servicii/meta-ads/,301,redirect existent în _redirects; ținta rămâne validă
+/servicii-web,ro,redirect existent,/servicii/web-development/,301,redirect existent în _redirects; ținta rămâne validă
+/politica,ro,redirect existent,/politica-confidentialitate/,301,redirect existent în _redirects; ținta rămâne validă
+/en/servicii-ads,en,redirect existent,/en/servicii/meta-ads/,301,redirect existent în _redirects; ținta rămâne validă
+/en/servicii-web,en,redirect existent,/en/servicii/web-development/,301,redirect existent în _redirects; ținta rămâne validă
+/en/politica,en,redirect existent,/en/privacy-policy/,301,redirect existent în _redirects; ținta rămâne validă
+/it/servicii-ads,it,redirect existent,/it/servicii/meta-ads/,301,redirect existent în _redirects; ținta rămâne validă
+/it/servicii-web,it,redirect existent,/it/servicii/web-development/,301,redirect existent în _redirects; ținta rămâne validă
+/it/politica,it,redirect existent,/it/informativa-privacy/,301,redirect existent în _redirects; ținta rămâne validă
+/en/multumim,en,redirect existent,/en/thank-you/,301,redirect existent în _redirects; ținta rămâne validă
+/en/multumim/,en,redirect existent,/en/thank-you/,301,redirect existent în _redirects; ținta rămâne validă
+/it/multumim,it,redirect existent,/it/grazie/,301,redirect existent în _redirects; ținta rămâne validă
+/it/multumim/,it,redirect existent,/it/grazie/,301,redirect existent în _redirects; ținta rămâne validă
+/sitemap.xml,ro,redirect existent,/sitemap-index.xml,301,redirect existent în _redirects; ținta rămâne validă
+,ro,articol nou,/blog/de-la-7-9-la-3-2-secunde-site-solista/,nou,"Ribalta ioanaSpeed (publicat, reportajul de copertă)"
+,ro,articol nou,/blog/855-vizite-din-750-lei-pilot-meta-ads/,nou,"Ribalta pilotMeta (publicat, anonim)"
+,ro,articol nou,/blog/calculator-pret-piatra-naturala/,nou,"Ribalta stoneCalculator (publicat, anonim); ținta 301 Lemet RO"
+,ro,articol nou,/blog/doua-profiluri-google-aceeasi-afacere/,nou,"Ribalta duplicateProfiles (publicat, anonim)"
+,ro,articol nou (ciornă),/blog/scor-100-pagespeed-site-de-servicii/,nou-ciorna,"status ciorna: noindex, fără sitemap, fără liste dacă SHOW_DRAFTS=false"
+,ro,studiu de caz nou (ciornă),/portofoliu/blaz-concept/,nou-ciorna,"status ciorna: noindex, fără sitemap"
+,ro,studiu de caz nou (ciornă),/portofoliu/soul-reset/,nou-ciorna,"status ciorna: noindex, fără sitemap"
+,ro,studiu de caz Ribalta (ciornă),(niciun URL separat),—,Ribalta kokoro/ioana-balan: nu primesc /portofoliu/kokoro/ sau /ioana-balan/; când sunt complete înlocuiesc conținutul la slug-urile vechi
+,ro,articol vechi (ciornă),/blog/5-greseli-landing-page-conversie/,ciorna,draft:true deja; nu e live; rămâne ciornă (noindex)
+,ro,articol vechi (ciornă),/blog/cat-costa-reclame-meta-romania-2026/,ciorna,draft:true deja; nu e live
+,ro,articol vechi (ciornă),/blog/pixel-meta-conversions-api-ghid/,ciorna,draft:true deja; nu e live
+,en,articol nou (faza 4),/en/blog/natural-stone-price-calculator/,nou,traducerea calculatorului; ținta 301 Lemet EN (slug propus)
+,it,articol nou (faza 4),/it/blog/calcolatore-prezzo-pietra-naturale/,nou,traducerea calculatorului; ținta 301 Lemet IT (slug propus)
